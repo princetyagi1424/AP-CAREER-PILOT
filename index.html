@@ -120,6 +120,9 @@
 const KEY='ap-career-pilot-v1';
 const defaults={profile:{name:'',email:'',phone:'',location:'',linkedin:'',github:'',target:'',level:'Student / Fresher',summary:'',skills:'',experience:'',certs:''},education:[],projects:[],resume:{headline:'',summary:'',skills:'',details:''},jobs:[],practice:[],roadmap:[],settings:{supabaseUrl:'',supabaseKey:''}};
 let state=loadState(),currentQuestion='';
+state.settings=state.settings||{};
+state.settings.supabaseUrl=state.settings.supabaseUrl||'https://bxumigrczxntqfaxdvob.supabase.co';
+state.settings.supabaseKey=state.settings.supabaseKey||'sb_publishable_QhPCo1VVQAm22E8T7BwaSw_HomxT9Ns';
 function loadState(){try{return {...structuredClone(defaults),...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return structuredClone(defaults)}}
 function save(){localStorage.setItem(KEY,JSON.stringify(state));renderOverview()}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
