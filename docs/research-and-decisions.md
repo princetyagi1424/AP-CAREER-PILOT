@@ -2,27 +2,36 @@
 
 Research date: 18 December 2026.
 
-## Product benchmark
+## Competitor and feature research
 
-| Benchmark | Publicly described capabilities | CareerPilot decision |
-|---|---|---|
-| Career Copilot (career-copilot.in) | Job URL intake, ATS matching, resume tailoring, interview preparation, application tracking; paid credit packs after a small free allowance | Build the workflow without credits or paid AI dependency |
-| CareerCopilot.in | Resume analysis, job-description matching, mock interview practice; BYOK AI key | Keep core workflow deterministic and private; optional local AI may be added |
-| Career Pilot open-source reference | Resume studio, interview simulation, job tracker, portfolio studio, career tools | Use categories as product benchmarks; do not copy code or brand assets |
+| Product | Publicly described features | Pricing / limits signal | CareerPilot product decision |
+|---|---|---|---|
+| Jobscan | Resume builder, ATS scan, JD keyword matching, job tracker, resume manager, interview resources | Free plan lists 5 resume scans/month; advanced optimization and unlimited scans are paid | Keep our own explainable ATS checklist unlimited; never label it an actual ATS vendor score |
+| Teal | Resume builder, multiple resume versions, job tracker, job-description keyword matching, resume analysis, cover letters | Core resume builder and job tracker are advertised as free; advanced analysis and design features are paid | Combine profile → resume → job → application workflow without paid gates |
+| Huntr | Resume builder, job-tailored resumes, job matching/scoring, job tracker, document uploads | Basic tier has job tracking limits and limited tailored resumes; AI-heavy features are Pro | Provide unlimited local records within browser storage, with no AI-credit dependency |
+| Simplify | Job discovery, job matching, application tracker, profile-based autofill, resume tailoring | Job search, matching, Copilot autofill and tracker are described as free; Autopilot is paid | Start with user-controlled manual job capture; no auto-submit or bulk applications |
+| Career Copilot | Job URL intake, ATS matching, resume tailoring, interview preparation and application tracking | Public pricing shows credit packs and a small free allowance | Keep core tools available without credits |
+| CareerCopilot.in | Resume analysis, JD matching and mock interviews | BYOK AI key is required for its AI features | Make offline/local mode the default; do not require a user API key |
 
-Sources:
-- https://www.career-copilot.in/
-- https://www.careercopilot.in/
-- https://github.com/anurag3407/career-pilot
+Sources (product pages and public pricing/help pages, checked 18 Dec 2026):
+- Jobscan pricing: https://app.jobscan.co/plan
+- Jobscan resume scanner: https://www.jobscan.co/resume-scanner
+- Jobscan resume builder: https://www.jobscan.co/resume-builder
+- Teal pricing: https://www.tealhq.com/pricing
+- Teal resume builder: https://www.tealhq.com/tools/resume-builder
+- Huntr plan comparison: https://help.huntr.co/en/articles/10714568-plan-types-and-pricing
+- Simplify: https://simplify.jobs/
+- Career Copilot: https://www.career-copilot.in/
+- CareerCopilot.in: https://www.careercopilot.in/
 
-Competitor websites are marketing material, not independently verified performance evidence. Do not repeat testimonials, user counts, ATS score claims, or hiring outcomes as facts.
+These pages describe vendors' own products and claims; they are not independent evidence of hiring outcomes or product quality. Do not copy their code, brand assets, testimonials, or performance claims.
 
 ## Zero-spend platform decision
 
 ### Cloudflare Pages Free
 - Current documentation lists up to 500 builds/month on Free.
 - Static asset delivery is free; Functions count against Workers quotas.
-- Do not enable paid Workers features or upgrade plans.
+- Workers Free currently lists a daily request quota; avoid paid Workers features or upgrades.
 - https://developers.cloudflare.com/pages/platform/limits/
 - https://developers.cloudflare.com/pages/functions/pricing/
 - https://developers.cloudflare.com/workers/platform/limits/
@@ -53,3 +62,4 @@ Competitor websites are marketing material, not independently verified performan
 - Google OAuth requires provider configuration and an allowlisted redirect URL.
 - User-owned database tables use RLS and ownership predicates.
 - The included migration is optional and has not been applied to any database.
+- Google OAuth UI is a configuration foundation only; cloud record sync and protected-route enforcement are not implemented in this first release.
