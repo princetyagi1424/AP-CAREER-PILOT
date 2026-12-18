@@ -1,0 +1,10 @@
+{
+  "name": "AP CareerPilot",
+  "short_name": "CareerPilot",
+  "description": "A private, local-first career workspace.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": []
+}
