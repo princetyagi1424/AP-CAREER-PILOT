@@ -3,6 +3,7 @@ import vm from 'node:vm';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const serviceWorker = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+const browserSmoke = readFileSync(new URL('./browser-smoke.mjs', import.meta.url), 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/);
 if (!script) throw new Error('Inline application script not found');
 new vm.Script(script[1], { filename: 'index.html:inline-script' });
@@ -14,7 +15,8 @@ const required = [
   'resumeQuality', 'renderResumeQuality', 'analyseJobDescription',
   'skillTaxonomy', 'exportResumeRtf', 'resumeToRtf',
   'deleteResumeVersion', 'PROFESSIONAL SUMMARY', 'CERTIFICATIONS',
-  'sourceLabel', 'containsTerm', 'companyQuestions', 'iCompany'
+  'sourceLabel', 'containsTerm', 'companyQuestions', 'iCompany',
+  'normalizeState', 'safeHttpUrl', 'aria-live="polite"'
 ];
 for (const label of required) {
   if (!html.includes(label)) throw new Error('Missing required module/control: ' + label);
@@ -37,7 +39,10 @@ if (html.includes("supabaseUrl=state.settings.supabaseUrl||'https://") || html.i
 if (!html.includes('does not sync, back up or restore your profile') || !html.includes('Your career data stays in this browser in this release.')) {
   throw new Error('Sign-in and data-storage limitations must be explicit in the UI');
 }
-if (!serviceWorker.includes("const CACHE = 'ap-careerpilot-static-v4'") || !serviceWorker.includes('fetch(event.request).then(response =>')) {
+if (!serviceWorker.includes("const CACHE = 'ap-careerpilot-static-v4'") || !serviceWorker.includes("'./favicon.svg'") || !serviceWorker.includes('fetch(event.request).then(response =>')) {
   throw new Error('Service worker must use a versioned cache and network-first updates');
 }
-console.log('AP CareerPilot static checks passed (JS syntax, modules, unique IDs, privacy and PWA update safeguards).');
+if (!browserSmoke.includes('serviceWorkers: \'block\'') || !browserSmoke.includes('Unsafe link')) {
+  throw new Error('Browser smoke tests must cover local app flows and unsafe imported links');
+}
+console.log('AP CareerPilot static checks passed (JS syntax, modules, unique IDs, privacy, accessibility and PWA update safeguards).');
