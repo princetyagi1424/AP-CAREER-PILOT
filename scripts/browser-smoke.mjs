@@ -152,7 +152,7 @@ export function createClient() {
   assert.ok((await page.locator('#upcomingActions').innerText()).includes('Follow-up'));
   await page.locator('#nav [data-page="jobs"]').click();
   await page.locator('#fetchRemoteJobs').click();
-  await page.getByText('Software Engineering Intern', { exact: false }).waitFor();
+  await page.locator('#jobsTable').getByText('Software Engineering Intern', { exact: false }).waitFor();
   assert.ok((await page.locator('#jobsTable').innerText()).includes('Example Remote'));
   assert.ok((await page.locator('#jobsTable').innerText()).includes('Likely eligible'));
   await page.locator('#fetchRemoteJobs').click();
