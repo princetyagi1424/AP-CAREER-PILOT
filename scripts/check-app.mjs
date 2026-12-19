@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const serviceWorker = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/);
 if (!script) throw new Error('Inline application script not found');
 new vm.Script(script[1], { filename: 'index.html:inline-script' });
@@ -30,4 +31,13 @@ if (!html.includes('CareerPilot does not claim access to private selected-candid
   throw new Error('Missing research integrity notice');
 }
 
-console.log('AP CareerPilot static checks passed (inline JS syntax, modules, resume tools, research notice and unique IDs).');
+if (html.includes("supabaseUrl=state.settings.supabaseUrl||'https://") || html.includes("supabaseKey=state.settings.supabaseKey||'sb_publishable_')) {
+  throw new Error('Supabase project credentials must not be prefilled in the public app');
+}
+if (!html.includes('does not sync, back up or restore your profile') || !html.includes('Your career data stays in this browser in this release.')) {
+  throw new Error('Sign-in and data-storage limitations must be explicit in the UI');
+}
+if (!serviceWorker.includes("const CACHE = 'ap-careerpilot-static-v2'") || !serviceWorker.includes('fetch(event.request).then(response =>')) {
+  throw new Error('Service worker must use a versioned cache and network-first updates');
+}
+console.log('AP CareerPilot static checks passed (JS syntax, modules, unique IDs, privacy and PWA update safeguards).');
