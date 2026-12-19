@@ -23,6 +23,36 @@ try {
   browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: true });
   const page = await context.newPage();
+  await page.route('https://esm.sh/@supabase/supabase-js@2', route => route.fulfill({
+    status: 200,
+    contentType: 'application/javascript',
+    body: `let session = null;
+let row = null;
+let listener = null;
+globalThis.__mockSupabase = { get row() { return row; } };
+export function createClient() {
+  return {
+    auth: {
+      onAuthStateChange(callback) { listener = callback; return { data: { subscription: { unsubscribe() {} } } }; },
+      async getSession() { return { data: { session }, error: null }; },
+      async getUser() { return { data: { user: session?.user || null }, error: null }; },
+      async signInWithOAuth() { session = { user: { id: 'smoke-user', email: 'smoke@example.com' } }; listener?.('SIGNED_IN', session); return { error: null }; },
+      async signOut() { session = null; listener?.('SIGNED_OUT', null); return { error: null }; }
+    },
+    from(table) {
+      if (table !== 'career_profiles') throw new Error('Unexpected table: ' + table);
+      let userId = null;
+      const query = {
+        select() { return query; },
+        eq(column, value) { if (column === 'user_id') userId = value; return query; },
+        async maybeSingle() { return { data: row && row.user_id === userId ? { profile: row.profile, updated_at: row.updated_at } : null, error: null }; },
+        async upsert(value) { row = value; return { error: null }; }
+      };
+      return query;
+    }
+  };
+}`
+  }));
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
   await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
@@ -136,6 +166,34 @@ try {
   await page.evaluate(() => { Storage.prototype.setItem = window.__originalSetItem; });
   await page.locator('#saveProfile').click();
   assert.ok((await page.locator('#toast').innerText()).includes('Profile saved'));
+
+  // Supabase auth and manual cloud backup/restore use the user's RLS-protected row.
+  await page.locator('[data-page="settings"]').click();
+  await page.waitForFunction(() => !!window.__mockSupabase);
+  await page.locator('#googleLogin').click();
+  await page.locator('#cloudPush').waitFor({ state: 'visible' });
+  await page.locator('[data-page="profile"]').click();
+  await page.locator('#pName').fill('Cloud Backup Source');
+  await page.locator('#saveProfile').click();
+  await page.locator('[data-page="settings"]').click();
+  await page.locator('#cloudPush').click();
+  await page.waitForFunction(() => !!window.__mockSupabase?.row);
+  const cloudRow = await page.evaluate(() => window.__mockSupabase.row);
+  assert.equal(cloudRow.user_id, 'smoke-user');
+  assert.equal(cloudRow.profile.profile.name, 'Cloud Backup Source');
+  assert.equal(cloudRow.profile.settings.supabaseKey, '', 'Cloud backup must not include local project keys');
+
+  await page.locator('[data-page="profile"]').click();
+  await page.locator('#pName').fill('Local Overwrite');
+  await page.locator('#saveProfile').click();
+  await page.locator('[data-page="settings"]').click();
+  page.once('dialog', dialog => dialog.accept());
+  await page.locator('#cloudRestore').click();
+  await page.locator('[data-page="profile"]').click();
+  assert.equal(await page.locator('#pName').inputValue(), 'Cloud Backup Source');
+  await page.locator('[data-page="settings"]').click();
+  await page.locator('#googleLogout').click();
+  await page.locator('#googleLogin').waitFor({ state: 'visible' });
   assert.deepEqual(pageErrors, [], 'No uncaught browser errors should occur during smoke flows');
 
   // Small-screen navigation should remain reachable.
