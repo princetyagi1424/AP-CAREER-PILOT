@@ -232,7 +232,7 @@ export function createClient() {
   await page.locator('#nav [data-page="assessments"]').click();
   await page.locator('#assessmentCategory').selectOption('Aptitude');
   await page.locator('#startAssessment').click();
-  assert.equal(await page.locator('[data-assessment-answer]').count(), 25);
+  assert.equal(await page.locator('[data-assessment-answer]').count(), 20);
   await page.locator('[data-assessment-answer][data-question="0"][value="1"]').check();
   await page.locator('#submitAssessment').click();
   assert.ok((await page.locator('#assessmentResult').innerText()).includes('Result: 1/5 (20%)'));
