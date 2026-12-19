@@ -14,7 +14,7 @@ const required = [
   'resumeQuality', 'renderResumeQuality', 'analyseJobDescription',
   'skillTaxonomy', 'exportResumeRtf', 'resumeToRtf',
   'deleteResumeVersion', 'PROFESSIONAL SUMMARY', 'CERTIFICATIONS',
-  'sourceLabel', 'containsTerm'
+  'sourceLabel', 'containsTerm', 'companyQuestions', 'iCompany'
 ];
 for (const label of required) {
   if (!html.includes(label)) throw new Error('Missing required module/control: ' + label);
