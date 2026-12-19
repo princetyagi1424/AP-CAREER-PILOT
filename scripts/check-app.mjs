@@ -17,7 +17,8 @@ const required = [
   'skillTaxonomy', 'exportResumeRtf', 'resumeToRtf',
   'deleteResumeVersion', 'PROFESSIONAL SUMMARY', 'CERTIFICATIONS',
   'sourceLabel', 'containsTerm', 'companyQuestions', 'iCompany',
-  'normalizeState', 'safeHttpUrl', 'safeOriginUrl', 'aria-live="polite"'
+  'normalizeState', 'safeHttpUrl', 'safeOriginUrl', 'aria-live="polite"',
+  'cloudSnapshot', 'uploadCloudBackup', 'restoreCloudBackup', 'career_profiles', 'signInWithOAuth', 'DEFAULT_SUPABASE_URL'
 ];
 for (const label of required) {
   if (!html.includes(label)) throw new Error('Missing required module/control: ' + label);
@@ -37,8 +38,8 @@ if (!html.includes('CareerPilot does not claim access to private selected-candid
 if (html.includes("supabaseUrl=state.settings.supabaseUrl||'https://") || html.includes("supabaseKey=state.settings.supabaseKey||'sb_publishable_")) {
   throw new Error('Supabase project credentials must not be prefilled in the public app');
 }
-if (!html.includes('does not sync, back up or restore your profile') || !html.includes('Your career data stays in this browser in this release.')) {
-  throw new Error('Sign-in and data-storage limitations must be explicit in the UI');
+if (!html.includes('Each account can access only its own data through database Row Level Security.') || !html.includes('Your data stays on this device unless you upload a cloud backup.')) {
+  throw new Error('Cloud backup ownership and local-first storage rules must be explicit in the UI');
 }
 if (!serviceWorker.includes("const CACHE = 'ap-careerpilot-static-v4'") || !serviceWorker.includes("'./favicon.svg'") || !serviceWorker.includes('fetch(event.request).then(response =>')) {
   throw new Error('Service worker must use a versioned cache and network-first updates');
