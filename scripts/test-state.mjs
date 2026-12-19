@@ -52,7 +52,7 @@ assert.equal(result.settings.supabaseKey, 'sb_publishable_QhPCo1VVQAm22E8T7BwaSw
 assert.equal(result.roadmap[0].done, false, 'Only boolean completion flags may be imported');
 assert.equal(result.roadmap[0].week, 1, 'Roadmap weeks must be clamped to a positive range');
 assert.equal(result.schemaVersion, 2, 'Normalized state must carry a schema version');
-const assessmentState = vm.runInNewContext(source + '\\nnormalizeState({assessmentHistory:[{category:"DSA",correct:4,total:5,score:80,durationSeconds:125,date:"2026-12-19"},{category:"Invalid",correct:99,score:150,durationSeconds:9999}]})', { URL });
+const assessmentState = vm.runInNewContext(source + '\nnormalizeState({assessmentHistory:[{category:"DSA",correct:4,total:5,score:80,durationSeconds:125,date:"2026-12-19"},{category:"Invalid",correct:99,score:150,durationSeconds:9999}]})', { URL });
 assert.equal(assessmentState.assessmentHistory.length, 2, 'Assessment history must survive local backup normalization');
 assert.equal(assessmentState.assessmentHistory[0].score, 80);
 assert.equal(assessmentState.assessmentHistory[1].correct, 5, 'Assessment correct counts must be clamped');
