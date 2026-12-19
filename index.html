@@ -1,639 +1,251 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1020"><meta name="description" content="AP CareerPilot — your free, private, local-first career workspace.">
-<title>AP CareerPilot — Career workspace</title>
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:dark;--bg:#0b1020;--panel:#111a2e;--panel2:#151f35;--line:#24314b;--text:#eef3ff;--muted:#8d9ab4;--accent:#8b9cff;--accent2:#67e8d5;--good:#54d6a0;--warn:#f5c66b;--bad:#ff8795;--radius:18px;--shadow:0 18px 55px #02061766}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#27335b 0,transparent 36%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer}.app{display:grid;grid-template-columns:252px minmax(0,1fr);min-height:100vh}.sidebar{border-right:1px solid var(--line);padding:25px 16px;position:sticky;top:0;height:100vh;background:#0c1324d9;backdrop-filter:blur(18px);display:flex;flex-direction:column;z-index:4}.brand{display:flex;align-items:center;gap:11px;padding:0 10px 28px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#9aa7ff,#5ce0ce);color:#091323;display:grid;place-items:center;font:800 17px 'Space Grotesk';box-shadow:0 8px 24px #8b9cff40}.brand b{font:700 17px 'Space Grotesk';letter-spacing:-.5px}.brand small{display:block;color:var(--muted);font-size:10px;margin-top:2px;letter-spacing:1.8px;text-transform:uppercase}.nav-label{font-size:10px;color:#687792;text-transform:uppercase;letter-spacing:1.5px;padding:13px 12px 8px;font-weight:700}.nav{display:grid;gap:4px}.nav button{border:0;color:#a9b5cd;background:transparent;text-align:left;padding:11px 12px;border-radius:11px;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600;transition:.18s}.nav button:hover{background:#1a2740;color:white}.nav button.active{background:linear-gradient(100deg,#8b9cff26,#67e8d514);color:#dfe5ff;box-shadow:inset 2px 0 #9aa7ff}.nav .ico{width:19px;text-align:center;font-size:16px}.side-bottom{margin-top:auto}.local-note{padding:13px;border:1px solid #31405d;background:#111d32;border-radius:13px;font-size:11px;color:#9cabc5;line-height:1.55}.local-note strong{color:var(--accent2);display:block;margin-bottom:4px}.main{min-width:0;padding:26px clamp(18px,3.3vw,48px) 50px;max-width:1600px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:30px}.crumb{color:var(--muted);font-size:12px}.crumb strong{color:#e7edff;font-weight:600}.top-actions{display:flex;align-items:center;gap:10px}.icon-btn,.avatar{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:12px;width:40px;height:40px;display:grid;place-items:center}.avatar{background:linear-gradient(135deg,#8b9cff,#67e8d5);color:#0b1020;font-weight:800;border:0}.page{display:none;animation:fade .25s ease}.page.active{display:block}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}h1,h2,h3,p{margin-top:0}h1{font:700 clamp(25px,3vw,34px) 'Space Grotesk';letter-spacing:-1.2px;margin-bottom:9px}h2{font:700 19px 'Space Grotesk';letter-spacing:-.4px;margin-bottom:8px}h3{font-size:14px;margin-bottom:8px}.sub{color:var(--muted);font-size:13px;line-height:1.65}.eyebrow{color:var(--accent2);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:2px;margin-bottom:11px}.hero{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:25px}.btn{border:0;border-radius:11px;padding:11px 15px;background:linear-gradient(110deg,#9ba8ff,#6fe5d3);color:#081321;font-size:12px;font-weight:800;box-shadow:0 7px 22px #6f9aff26;transition:.18s}.btn:hover{transform:translateY(-1px);filter:brightness(1.07)}.btn.secondary{background:#1a2740;color:#dce5ff;border:1px solid #30405f;box-shadow:none}.btn.ghost{background:transparent;border:1px solid var(--line);color:#c6d1e7;box-shadow:none}.btn.danger{background:#472331;color:#ffbdc5;border:1px solid #70404e;box-shadow:none}.btn.small{padding:8px 11px;font-size:11px}.grid{display:grid;gap:15px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:17px}.card{background:linear-gradient(145deg,#141f35,#10192b);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow)}.stat-label{color:var(--muted);font-size:11px;font-weight:600}.stat-value{font:700 27px 'Space Grotesk';margin:8px 0 4px}.stat-foot{color:#8392ad;font-size:10px}.stat-icon{float:right;width:34px;height:34px;border-radius:11px;background:#8798ff1b;display:grid;place-items:center;font-size:16px}.two{grid-template-columns:1.25fr .75fr}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:26px 0 13px}.section-head h2{margin:0}.quick-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.quick{padding:16px;border:1px solid var(--line);background:#121d31;border-radius:15px;text-align:left;color:var(--text);transition:.2s}.quick:hover{border-color:#7e91ec;transform:translateY(-2px)}.quick .qico{font-size:19px;margin-bottom:12px}.quick b{font-size:12px;display:block;margin-bottom:5px}.quick span{font-size:10px;color:var(--muted);line-height:1.45}.progress{height:7px;background:#27334b;border-radius:9px;overflow:hidden}.progress i{height:100%;display:block;background:linear-gradient(90deg,#9ba8ff,#67e8d5);border-radius:9px}.list{display:grid;gap:9px}.list-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #26334a}.list-row:last-child{border:0}.muted{color:var(--muted)}.tiny{font-size:10px}.pill{display:inline-flex;align-items:center;padding:5px 8px;border-radius:99px;font-size:9px;font-weight:800;letter-spacing:.3px;background:#283652;color:#cbd6ed}.pill.good{background:#173b36;color:#6ee7b7}.pill.warn{background:#463a22;color:#f5d18a}.pill.bad{background:#472632;color:#ff9daa}.field{display:grid;gap:6px;margin-bottom:13px}.field label{font-size:11px;color:#aab7ce;font-weight:700}.field input,.field textarea,.field select,.search{width:100%;background:#0d1628;border:1px solid #2b3a56;border-radius:10px;padding:11px 12px;color:#edf2ff;outline:none;font-size:12px}.field textarea{min-height:100px;resize:vertical;line-height:1.55}.field input:focus,.field textarea:focus,.field select:focus{border-color:#8b9cff;box-shadow:0 0 0 3px #8b9cff19}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 13px}.toolbar{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.toolbar .search{max-width:280px}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed #34425d;border-radius:14px;font-size:12px;line-height:1.6}.resume-paper{background:#f8fafc;color:#152033;border-radius:9px;padding:26px;min-height:460px;font-family:Arial,sans-serif;box-shadow:0 12px 35px #0004}.resume-paper h2{color:#111827;font:700 22px Arial;margin-bottom:4px}.resume-paper h4{color:#263a60;border-bottom:1px solid #cbd5e1;padding-bottom:4px;margin:18px 0 8px;font-size:11px;text-transform:uppercase;letter-spacing:1px}.resume-paper p{font-size:10px;line-height:1.55;margin:4px 0;color:#334155}.resume-paper .contact{font-size:9px;color:#64748b}.resume-paper ul{padding-left:16px;margin:5px 0}.resume-paper li{font-size:10px;line-height:1.5;color:#334155}.score-ring{width:115px;height:115px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#72e2d0 var(--score,0%),#27354d 0);position:relative;margin:8px auto 12px}.score-ring:before{content:'';position:absolute;inset:8px;border-radius:50%;background:#121d31}.score-ring b{position:relative;font:700 27px 'Space Grotesk'}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:540px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid #27344c;font-size:11px}th{color:#8594ae;font-size:9px;text-transform:uppercase;letter-spacing:1px}td{color:#dce5f5}.kanban{display:grid;grid-template-columns:repeat(4,minmax(180px,1fr));gap:12px;overflow:auto;padding-bottom:8px}.kanban-col{background:#0f192b;border:1px solid var(--line);border-radius:14px;padding:12px;min-height:210px}.kanban-title{font-size:11px;font-weight:800;margin-bottom:12px;display:flex;justify-content:space-between}.job-card{background:#17233a;border:1px solid #2a3955;border-radius:11px;padding:12px;margin-bottom:8px}.job-card b{font-size:11px;display:block}.job-card small{font-size:10px;color:var(--muted)}.job-card select{margin-top:9px;width:100%;background:#0d1628;color:#dce5ff;border:1px solid #30405e;border-radius:8px;padding:7px;font-size:10px}.callout{padding:14px;border-radius:13px;background:#1b2b3a;border:1px solid #2d4b58;color:#a7c8d0;font-size:11px;line-height:1.6}.callout strong{color:#73e3d1}.toast{position:fixed;bottom:22px;right:22px;padding:12px 16px;border-radius:11px;background:#d9fff4;color:#08251e;font-size:12px;font-weight:800;box-shadow:var(--shadow);z-index:10;opacity:0;transform:translateY(12px);transition:.2s;pointer-events:none}.toast.show{opacity:1;transform:none}.modal-back{position:fixed;inset:0;background:#030712b8;display:none;place-items:center;padding:20px;z-index:20}.modal-back.show{display:grid}.modal{width:min(600px,100%);max-height:90vh;overflow:auto;background:#121d31;border:1px solid #34425f;border-radius:18px;padding:22px;box-shadow:var(--shadow)}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.close{border:0;background:#26344f;color:#dce5ff;border-radius:9px;width:30px;height:30px}.split{display:grid;grid-template-columns:1fr 1fr;gap:14px}.tag-list{display:flex;flex-wrap:wrap;gap:6px}.tag{font-size:10px;background:#253451;color:#c8d4eb;padding:6px 9px;border-radius:99px}.mobile-menu{display:none}.foot{margin-top:35px;color:#63718a;font-size:10px;text-align:center}.hide{display:none!important}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #8b9cff;outline-offset:3px}@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
-@media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.quick-grid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:720px){.app{grid-template-columns:1fr}.sidebar{position:fixed;left:-270px;width:252px;transition:.25s;box-shadow:var(--shadow)}.sidebar.open{left:0}.main{padding:18px 15px 40px}.mobile-menu{display:grid}.topbar{margin-bottom:22px}.hero{align-items:flex-start;flex-direction:column}.stats{gap:9px}.card{padding:15px}.stat-value{font-size:23px}.quick-grid,.three{grid-template-columns:1fr 1fr}.form-grid,.split{grid-template-columns:1fr}.kanban{grid-template-columns:repeat(4,190px)}}
-@media(max-width:420px){.source-links{grid-template-columns:1fr}.quick-grid,.three{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat-foot{font-size:9px}}
-
-/* Resume Studio refinement */
-.resume-workspace{display:grid;grid-template-columns:minmax(320px,.9fr) minmax(360px,1.1fr);gap:18px;align-items:start}
-.resume-editor{display:grid;gap:13px}.resume-editor .field{margin:0}.resume-paper{background:#fff!important;color:#172033!important;border:1px solid #dbe2ee!important;border-radius:8px!important;box-shadow:0 14px 45px #0005!important;padding:34px 38px!important;min-height:720px!important;font-family:Arial,Helvetica,sans-serif!important;line-height:1.45!important;overflow-wrap:anywhere}
-.resume-paper h2{font:700 25px Arial,sans-serif!important;color:#111827!important;margin:0 0 3px!important;letter-spacing:.2px}
-.resume-paper h4{font:700 11px Arial,sans-serif!important;text-transform:uppercase!important;letter-spacing:1px!important;border-bottom:1px solid #9ca3af!important;color:#111827!important;margin:17px 0 7px!important;padding-bottom:4px!important}
-.resume-paper p,.resume-paper li{font:10.5px/1.45 Arial,sans-serif!important;color:#263244!important;margin:3px 0!important}
-.resume-paper ul{padding-left:17px!important;margin:5px 0!important}.resume-paper .contact{font-size:9px!important;color:#4b5563!important}
-.resume-paper.template-compact{padding:25px 29px!important}.resume-paper.template-modern{border-top:6px solid #344b79!important}
-.resume-toolbar{display:flex;flex-wrap:wrap;gap:8px}.resume-toolbar .btn{min-height:40px}
-.resume-tip{font-size:12px;color:var(--muted);line-height:1.6}
-@media(max-width:950px){.resume-workspace{grid-template-columns:1fr}.resume-paper{min-height:560px!important;padding:24px!important}}
-@media print{body *{visibility:hidden!important}.resume-paper,.resume-paper *{visibility:visible!important}.resume-paper{position:absolute!important;left:0!important;top:0!important;width:100%!important;min-height:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:12mm 14mm!important}.app{display:block!important}.sidebar,.topbar,.hero,.card:not(:has(#resumePreview)),#toast{display:none!important}@page{size:A4;margin:0}}
-
-/* Phase 1 — student-first dashboard and legibility */
-.sub{font-size:14px;line-height:1.7}.nav button{font-size:14px;padding:12px}.field label{font-size:12px}.field input,.field textarea,.field select,.search{font-size:13px}.stat-label{font-size:12px}.stat-foot{font-size:11px}.quick b{font-size:13px}.quick span{font-size:12px}.tiny{font-size:11px}.cockpit-row{margin:16px 0 8px;grid-template-columns:repeat(3,minmax(0,1fr))}.source-hub{margin:12px 0 16px}.source-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.source-links a{display:grid;gap:4px;padding:12px;border:1px solid var(--line);border-radius:11px;background:#101a2d;color:var(--text);text-decoration:none}.source-links a:hover{border-color:var(--accent)}.source-links b{font-size:12px}.source-links span{font-size:11px;color:var(--muted);line-height:1.4}.cockpit-card{min-height:190px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}.cockpit-card h2{font-size:20px}.cockpit-card .sub{margin-bottom:17px}.snapshot-list{width:100%;display:grid;gap:0}.snapshot-list .list-row{font-size:12px}.snapshot-list .list-row b{font-size:12px;text-align:right;max-width:60%;overflow-wrap:anywhere}
-@media(max-width:1050px){.cockpit-row{grid-template-columns:1fr 1fr}.cockpit-row .cockpit-card:last-child{grid-column:1/-1}}@media(max-width:700px){.source-links{grid-template-columns:1fr 1fr}.cockpit-row{grid-template-columns:1fr}.cockpit-card{min-height:0}.main{padding-left:15px;padding-right:15px}}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="AP CareerPilot — free local-first resume builder for Indian students. Company and role selective.">
+<title>AP CareerPilot</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./css/design-system.css">
 </head>
 <body>
 <div class="app">
-<aside class="sidebar" id="sidebar">
- <div class="brand"><div class="logo">AP</div><div><b>CareerPilot</b><small>your career workspace</small></div></div>
- <div class="nav-label">Workspace</div>
- <nav class="nav" id="nav" aria-label="Primary navigation">
-  <button class="active" data-page="overview"><span class="ico">⌂</span>Overview</button>
-  <button data-page="profile"><span class="ico">◉</span>Master profile</button>
-  <button data-page="resume"><span class="ico">▤</span>Resume studio</button>
-  <button data-page="companies"><span class="ico">▣</span>MNC playbook</button>
-  <button data-page="ats"><span class="ico">◎</span>ATS checker</button>
-  <button data-page="jobs"><span class="ico">⌕</span>Job discovery</button>
-  <button data-page="tracker"><span class="ico">▦</span>Application tracker</button>
-  <button data-page="cover"><span class="ico">✉</span>Cover letter</button>
-  <button data-page="interview"><span class="ico">◌</span>Interview practice</button>
-  <button data-page="assessments"><span class="ico">▣</span>Aptitude & DSA</button>
-  <button data-page="roadmap"><span class="ico">⌁</span>Career roadmap</button>
-  <button data-page="portfolio"><span class="ico">◇</span>Portfolio builder</button>
- </nav>
- <div class="nav-label">Preferences</div><nav class="nav"><button data-page="settings"><span class="ico">⚙</span>Settings & sync</button></nav>
- <div class="side-bottom"><div class="local-note"><strong>◉ Private by default</strong>Free-first workspace. Your data stays local unless you choose a cloud backup.</div></div>
-</aside>
-<main class="main">
- <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button class="icon-btn mobile-menu" id="menuBtn" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false">☰</button><div class="crumb">AP CareerPilot <span class="muted">/</span> <strong id="crumb">Overview</strong></div></div><div class="top-actions"><button class="icon-btn" id="themeBtn" type="button" title="Toggle theme" aria-label="Toggle color theme" aria-pressed="false">☼</button><div class="avatar" id="avatar" aria-hidden="true">P</div></div></header>
- <section class="page active" id="page-overview">
-  <div class="hero"><div><div class="eyebrow">Career command centre</div><h1>Build your next move.</h1><p class="sub">Your student profile, placement pipeline, internship search and interview preparation in one workspace.</p></div><button class="btn" data-go="profile">Complete my profile ↗</button></div>
-  <div class="grid stats">
-   <div class="card"><span class="stat-icon">▤</span><div class="stat-label">Resume readiness</div><div class="stat-value" id="statResume">0%</div><div class="stat-foot">Based on profile completeness</div></div>
-   <div class="card"><span class="stat-icon">⌕</span><div class="stat-label">Saved opportunities</div><div class="stat-value" id="statJobs">0</div><div class="stat-foot">Your tracked job leads</div></div>
-   <div class="card"><span class="stat-icon">▦</span><div class="stat-label">Applications</div><div class="stat-value" id="statApps">0</div><div class="stat-foot">Across all stages</div></div>
-   <div class="card"><span class="stat-icon">◌</span><div class="stat-label">Interview practice</div><div class="stat-value" id="statPractice">0</div><div class="stat-foot">Answers saved on this device</div></div>
-  </div>
-  <div class="grid two"><div class="card"><div class="section-head" style="margin:0 0 16px"><h2>Career profile strength</h2><span class="pill" id="profilePill">Getting started</span></div><div class="progress"><i id="profileProgress" style="width:0%"></i></div><div class="list" style="margin-top:12px" id="profileChecklist"></div></div>
-   <div class="card"><div class="section-head" style="margin:0 0 12px"><h2>Application pipeline</h2><button class="btn ghost small" data-go="tracker">Open tracker</button></div><div id="pipeline" class="list"></div></div></div>
-  <div class="grid two cockpit-row">
-   <div class="card cockpit-card"><div class="eyebrow">Your next best action</div><h2 id="nextActionTitle">Complete your student profile</h2><p class="sub" id="nextActionText">Add your academic details and placement preference to unlock better opportunity matching.</p><button class="btn small" id="nextActionButton" data-go="profile">Continue profile ↗</button></div>
-   <div class="card cockpit-card"><div class="eyebrow">Student placement profile</div><h2 id="studentSnapshotTitle">Add your university details</h2><div class="snapshot-list" id="studentSnapshot"><div class="list-row"><span class="muted">University</span><b>Not added</b></div></div></div>
-   <div class="card cockpit-card"><div class="eyebrow">Deadlines & follow-ups</div><h2>Upcoming actions</h2><div class="snapshot-list" id="upcomingActions"><div class="tiny muted">No deadlines yet. Add a deadline or follow-up to a saved opportunity.</div></div><button class="btn ghost small" data-go="tracker" style="margin-top:12px">Open tracker ↗</button></div>
-  </div>
-  <div class="section-head"><h2>Career tools</h2><span class="muted tiny">Pick up where you need help</span></div>
-  <div class="grid quick-grid">
-   <button class="quick" data-go="resume"><div class="qico">▤</div><b>Build a resume</b><span>Create an editable, clean resume from your master profile.</span></button>
-   <button class="quick" data-go="ats"><div class="qico">◎</div><b>Check ATS compatibility</b><span>Run a transparent keyword and structure analysis.</span></button>
-   <button class="quick" data-go="jobs"><div class="qico">⌕</div><b>Explore opportunities</b><span>Save job links and compare role requirements.</span></button>
-   <button class="quick" data-go="cover"><div class="qico">✉</div><b>Write a cover letter</b><span>Generate a draft using only your verified details.</span></button>
-   <button class="quick" data-go="interview"><div class="qico">◌</div><b>Practice interviews</b><span>Prepare for HR, behavioural and technical rounds.</span></button>
-   <button class="quick" data-go="roadmap"><div class="qico">⌁</div><b>Plan your next skills</b><span>Turn a target role into a practical learning plan.</span></button>
-  </div>
- </section>
- <section class="page" id="page-profile">
-  <div class="hero"><div><div class="eyebrow">Your source of truth</div><h1>Master profile</h1><p class="sub">Add your academic details and verified experience once. CareerPilot will use them for resume drafts and future opportunity eligibility checks.</p></div><button class="btn" id="saveProfile">Save profile</button></div>
-  <div class="grid two"><div class="card"><h2>Personal details</h2><div class="form-grid">
-   <div class="field"><label>Full name</label><input id="pName" placeholder="Your full name"></div><div class="field"><label>Email</label><input id="pEmail" type="email" placeholder="you@example.com"></div>
-   <div class="field"><label>Phone</label><input id="pPhone" placeholder="+91 ..."></div><div class="field"><label>Location</label><input id="pLocation" placeholder="City, Country"></div>
-   <div class="field"><label>LinkedIn URL</label><input id="pLinkedin" placeholder="https://linkedin.com/in/..."></div><div class="field"><label>GitHub / Website</label><input id="pGithub" placeholder="https://github.com/..."></div>
-   <div class="field"><label>Target role</label><input id="pTarget" placeholder="e.g. Software Engineer"></div><div class="field"><label>Experience level</label><select id="pLevel"><option>Student / Fresher</option><option>0–2 years</option><option>2–5 years</option><option>5+ years</option></select></div>
-  </div><div class="section-head"><h2>University & placement details</h2><span class="tiny muted">Used for eligibility checks; keep it accurate</span></div><div class="form-grid">
-   <div class="field"><label>University / college</label><input id="pUniversity" placeholder="Your university"></div><div class="field"><label>Degree / course</label><input id="pCourse" placeholder="e.g. B.Tech"></div>
-   <div class="field"><label>Branch / specialization</label><input id="pBranch" placeholder="e.g. CSE / AI & DS"></div><div class="field"><label>Current year</label><select id="pCurrentYear"><option value="">Select year</option><option>1st year</option><option>2nd year</option><option>3rd year</option><option>4th year</option><option>Final year</option><option>Graduated</option></select></div>
-   <div class="field"><label>Expected graduation year</label><input id="pGraduationYear" inputmode="numeric" placeholder="e.g. 2029"></div><div class="field"><label>Current CGPA (optional)</label><input id="pCgpa" inputmode="decimal" placeholder="e.g. 7.8"></div>
-   <div class="field"><label>Active backlogs (optional)</label><input id="pBacklogs" inputmode="numeric" placeholder="e.g. 0"></div><div class="field"><label>Opportunity type</label><select id="pOpportunityType"><option value="">Select preference</option><option>Internship</option><option>Placement / Full-time</option><option>Both internship and placement</option></select></div>
-   <div class="field"><label>Preferred locations</label><input id="pPreferredLocations" placeholder="e.g. Bengaluru, Hyderabad, Remote"></div>
-  </div><div class="field"><label>Professional summary</label><textarea id="pSummary" placeholder="Write a factual 2–3 line introduction. Avoid claims you cannot support."></textarea></div></div>
-  <div class="card"><h2>Education</h2><div id="educationList"></div><button class="btn secondary small" id="addEducation">+ Add education</button><div class="section-head"><h2>Skills</h2></div><div class="field"><label>Skills (comma separated)</label><textarea id="pSkills" placeholder="Java, SQL, React, Communication..."></textarea></div><div class="section-head"><h2>Projects</h2></div><div id="projectList"></div><button class="btn secondary small" id="addProject">+ Add project</button></div></div>
-  <div class="card" style="margin-top:15px"><div class="section-head" style="margin-top:0"><h2>Experience & certifications</h2><span class="tiny muted">Leave empty if not applicable</span></div><div class="form-grid"><div class="field"><label>Experience (one entry per line)</label><textarea id="pExperience" placeholder="Role | Company | Dates | What you did"></textarea></div><div class="field"><label>Certifications (one per line)</label><textarea id="pCerts" placeholder="Certificate name | Issuer | Year"></textarea></div></div></div>
- </section>
- <section class="page" id="page-resume">
-  <div class="hero"><div><div class="eyebrow">Resume studio</div><h1>Make your experience readable.</h1><p class="sub">Generate an editable resume draft from your master profile. Review every line before using it.</p></div><button class="btn" id="printResumeTop">Export / Save PDF ↗</button></div>
-  <div class="card" style="margin-bottom:15px"><div class="form-grid">
-   <div class="field"><label>Target company</label><select id="rCompany"><option>General / All companies</option><option>Google</option><option>Microsoft</option><option>Amazon</option><option>Meta</option><option>Apple</option><option>NVIDIA</option><option>Adobe</option><option>Salesforce</option><option>IBM</option><option>Atlassian</option></select></div>
-   <div class="field"><label>Resume layout</label><select id="rTemplate"><option value="classic">Classic ATS (recommended)</option><option value="compact">Compact one-page</option><option value="modern">Modern clean</option></select></div>
-   <div class="field"><label>Target role</label><input id="rTargetRole" placeholder="e.g. Software Engineer Intern"></div>
-   <div class="field"><label>Job description URL (optional)</label><input id="rJobUrl" placeholder="Paste official job posting URL"></div>
-  </div>
-  <div class="field"><label>Paste the exact job description</label><textarea id="rJobDescription" rows="5" placeholder="Paste responsibilities, required skills and qualifications. CareerPilot will compare this against your evidence."></textarea></div>
-  <div class="toolbar"><button class="btn" id="tailorResume">Analyze fit & tailor</button><button class="btn secondary" id="saveResumeVersion">Save resume version</button><button class="btn ghost" id="exportResumeText">Export plain text</button><button class="btn ghost" id="exportResumeRtf">Export Word-compatible RTF</button></div>
-  <div id="tailorResults" class="callout">Tailoring will reorder emphasis and identify gaps. It will not add skills, metrics or experience you have not supplied.</div>
-  <div class="field" style="margin-top:12px"><label>Saved versions</label><select id="resumeVersions"><option value="">No saved versions</option></select><button class="btn danger small" id="deleteResumeVersion" type="button">Delete selected version</button></div>
- </div>
-  <div class="resume-workspace"><div class="card resume-editor"><h2>Build your resume</h2><p class="resume-tip">Use clear facts and evidence. Add one achievement or project contribution per bullet. The preview is text-based and designed for clean printing.</p><div class="field"><label>Resume headline</label><input id="rHeadline" placeholder="e.g. Computer Science Student"></div><div class="field"><label>Professional summary</label><textarea id="rSummary" rows="4"></textarea></div><div class="field"><label>Technical skills</label><textarea id="rSkills" rows="3"></textarea></div><div class="field"><label>Projects / experience details (one evidence point per line)</label><textarea id="rDetails" rows="9" placeholder="Action + technology + what you built/improved + verified result. Never invent numbers."></textarea></div><button class="btn secondary" id="refreshResume">Update preview</button></div>
-   <div class="card"><div class="section-head" style="margin-top:0"><h2>Live resume preview</h2><span class="pill good">Text-first</span></div><div class="resume-toolbar" style="margin-bottom:12px"><button class="btn" id="printResume">Print / Save PDF</button><button class="btn secondary" id="copyResumeText">Copy text</button></div><div id="resumePreview" class="resume-paper"></div><div class="section-head"><h2>Resume quality review</h2><span class="pill" id="resumeQualityCount">Not checked</span></div><div id="resumeQuality" class="list"><div class="empty">Complete your profile, then review missing evidence here.</div></div></div></div>
- </section>
- <section class="page" id="page-companies">
-  <div class="hero"><div><div class="eyebrow">Evidence-led company preparation</div><h1>MNC playbook</h1><p class="sub">Use official hiring guidance and the actual job description. These are preparation signals, not guaranteed selection criteria.</p></div></div>
-  <div class="callout"><strong>Research rule:</strong> CareerPilot does not claim access to private selected-candidate resumes or unpublished recruiter preferences. Company guidance varies by role, level, geography and team. Always verify the live job posting.</div>
-  <div class="grid three" id="companyCards" style="margin-top:15px"></div>
-  <div class="card" style="margin-top:15px"><h2>Role-specific evidence checklist</h2><div id="companyChecklist" class="list"></div></div>
- </section>
- <section class="page" id="page-ats">
-  <div class="hero"><div><div class="eyebrow">Transparent resume analysis</div><h1>Resume readiness review.</h1><p class="sub">A heuristic review of structure and job-description keywords—not an employer's actual ATS score or hiring prediction.</p></div><button class="btn" id="runAts">Analyze resume</button></div>
-  <div class="grid two"><div class="card"><h2>Resume text</h2><div class="field"><label>Paste resume text</label><textarea id="atsResume" rows="13" placeholder="Paste your resume text here, or use your Resume Studio draft."></textarea></div><div class="field"><label>Target job description (optional)</label><textarea id="atsJob" rows="8" placeholder="Paste the job description to check keyword overlap."></textarea></div><button class="btn secondary" id="useResumeText">Use Resume Studio content</button></div>
-   <div class="card"><h2>Analysis</h2><div class="score-ring" id="atsRing" style="--score:0%"><b id="atsScore">—</b></div><p class="tiny muted" style="text-align:center">Transparent checklist indicator</p><div id="atsResults" class="list" aria-live="polite"><div class="empty">Run an analysis to see actionable findings.</div></div></div></div>
- </section>
- <section class="page" id="page-jobs">
-  <div class="hero"><div><div class="eyebrow">Opportunity intelligence</div><h1>Find internships and jobs.</h1><p class="sub">Search a free public remote-jobs feed or save opportunities from any trusted career portal.</p></div><button class="btn" id="addJobBtn">+ Add opportunity</button></div>
-  <div class="callout"><strong>Source transparency:</strong> Jobicy's public feed is free and remote-only. Listings link to Jobicy, may be up to 7 days old, and are not guaranteed to remain open. Eligibility badges are rule-based hints—not an employer decision—and only compare requirements explicitly found in the saved description. Always verify the employer's original requirements before applying.</div>
-  <div class="toolbar"><input class="search" id="jobSearch" placeholder="Search title, company or skill..."><select class="search" id="feedGeo" style="max-width:155px"><option value="apac">APAC / Asia-Pacific</option><option value="">Any region</option><option value="europe">Europe</option><option value="usa">USA</option></select><button class="btn secondary" id="fetchRemoteJobs">Find remote roles ↻</button><button class="btn ghost small hide" id="loadMoreJobs">Load more</button><button class="btn ghost small" id="checkJobicyStatus">Check Jobicy status</button><button class="btn ghost small" id="enableJobReminders">Enable reminders</button><button class="btn ghost small" id="checkJobReminders">Check reminders</button><button class="btn ghost small" id="exportJobCalendar">Export calendar (.ics)</button><select class="search" id="jobAvailabilityFilter" style="max-width:155px"><option value="all">All listing states</option><option value="active">Active</option><option value="closed">Closed</option><option value="unknown">Unknown</option><option value="unchecked">Not checked</option></select><select class="search" id="jobFilter" style="max-width:160px"><option value="all">All statuses</option><option>Saved</option><option>Applied</option><option>Interested</option><option>Assessment</option><option>Interview</option><option>Offer</option><option>Rejected</option></select><select class="search" id="jobTypeFilter" style="max-width:155px"><option value="all">All types</option><option value="internship">Internship</option><option value="full-time">Full-time</option><option value="part-time">Part-time</option><option value="contract">Contract</option></select></div>
-  <p class="tiny muted" id="feedStatus" aria-live="polite">Remote feed has not been checked in this session. Results are imported only when you request them.</p>
-  <div class="card source-hub"><div class="section-head" style="margin:0 0 10px"><h2>India student opportunity portals</h2><span class="tiny muted">Open trusted sources in a new tab</span></div><div class="source-links"><a href="https://internship.aicte-india.org/internships" target="_blank" rel="noopener noreferrer"><b>AICTE National Internship Portal ↗</b><span>Government-verified internships · free for students</span></a><a href="https://ncs.gov.in/" target="_blank" rel="noopener noreferrer"><b>National Career Service ↗</b><span>Government jobs, internships, career centres and job fairs</span></a><a href="https://student-career-portal.aicte-india.org/" target="_blank" rel="noopener noreferrer"><b>AICTE Career Portal ↗</b><span>Jobs, internships, resume tools and interview preparation</span></a><a href="https://www.naukri.com/internship-jobs" target="_blank" rel="noopener noreferrer"><b>Naukri internships ↗</b><span>Private-sector internship search</span></a><a href="https://www.linkedin.com/jobs/internship-jobs/" target="_blank" rel="noopener noreferrer"><b>LinkedIn internships ↗</b><span>Internship search and company pages</span></a><a href="https://internshala.com/" target="_blank" rel="noopener noreferrer"><b>Internshala ↗</b><span>Internship and fresher opportunities</span></a></div><p class="tiny muted" style="margin:10px 0 0">These portals open directly; CareerPilot does not scrape them. Add a role manually to track it here.</p></div>
-  <div class="card"><div class="table-wrap"><table><thead><tr><th>Role / Company</th><th>Location / Type</th><th>Eligibility</th><th>Skill fit</th><th>Source</th><th>Application stage</th><th>Listing availability</th><th>Deadline</th><th></th></tr></thead><tbody id="jobsTable"></tbody></table></div><div id="jobsEmpty" class="empty">No opportunities yet. Search the public remote feed or add a role manually.</div></div>
- </section>
- <section class="page" id="page-tracker">
-  <div class="hero"><div><div class="eyebrow">Application pipeline</div><h1>Keep every application moving.</h1><p class="sub">Track each opportunity from first interest through the final outcome.</p></div><button class="btn" data-go="jobs">Add a job ↗</button></div>
-  <div class="kanban" id="kanban"></div>
- </section>
- <section class="page" id="page-cover">
-  <div class="hero"><div><div class="eyebrow">Application writing</div><h1>Draft a focused cover letter.</h1><p class="sub">CareerPilot creates a starting draft from details you provide. Verify company facts and edit before sending.</p></div><button class="btn" id="makeLetter">Generate draft</button></div>
-  <div class="grid two"><div class="card"><h2>Role details</h2><div class="field"><label>Company</label><input id="cCompany" placeholder="Company name"></div><div class="field"><label>Job title</label><input id="cRole" placeholder="Role you are applying for"></div><div class="field"><label>Why this company / role?</label><textarea id="cWhy" placeholder="Add a genuine reason. Do not invent company facts."></textarea></div><div class="field"><label>Relevant evidence from your experience</label><textarea id="cEvidence" placeholder="Mention a project, skill or achievement that supports your fit."></textarea></div></div><div class="card"><div class="section-head" style="margin-top:0"><h2>Letter draft</h2><button class="btn ghost small" id="copyLetter">Copy</button></div><textarea id="letterOutput" style="min-height:440px" placeholder="Your cover letter will appear here."></textarea></div></div>
- </section>
- <section class="page" id="page-interview">
-  <div class="hero"><div><div class="eyebrow">Practice room</div><h1>Prepare with deliberate practice.</h1><p class="sub">Practice common HR, behavioural and technical questions. Save your answers and self-review.</p></div><button class="btn" id="newQuestion">New question ↻</button></div>
-  <div class="grid two"><div class="card"><div class="field"><label>Interview category</label><select id="iCategory"><option>Behavioural</option><option>HR</option><option>Technical - Software</option><option>Data & Analytics</option><option>Project discussion</option></select></div><div class="field"><label>Company practice mode</label><select id="iCompany"><option value="">General / no company selected</option><option>Google</option><option>Microsoft</option><option>Amazon</option><option>Meta</option><option>Apple</option><option>NVIDIA</option><option>Adobe</option><option>Salesforce</option><option>IBM</option><option>Atlassian</option></select></div><div class="field"><label>Target role</label><input id="iRole" placeholder="e.g. Software Engineer"></div><div class="callout" id="questionBox" role="status" aria-live="polite"><strong>Your question will appear here.</strong><br>Select a category and generate a question.</div><p class="tiny muted">Company prompts are practice questions based on public hiring guidance, not actual or leaked interview questions. Always follow the current role-specific recruiter instructions.</p><div class="field" style="margin-top:15px"><label>Your answer</label><textarea id="iAnswer" rows="8" placeholder="Write your answer. For behavioural questions, use Situation, Task, Action, Result."></textarea></div><button class="btn" id="saveAnswer">Save practice answer</button></div>
-   <div class="card"><h2>Answer review guide</h2><div id="reviewGuide" class="list"><div class="list-row"><span>Did you answer the exact question?</span><span class="pill">Check</span></div><div class="list-row"><span>Did you give a specific example?</span><span class="pill">Check</span></div><div class="list-row"><span>Did you explain your own contribution?</span><span class="pill">Check</span></div><div class="list-row"><span>Did you state the outcome honestly?</span><span class="pill">Check</span></div></div><div class="section-head"><h2>Practice history</h2></div><div id="practiceHistory" class="list"></div></div></div>
- </section>
- <section class="page" id="page-assessments">
-  <div class="hero"><div><div class="eyebrow">Placement preparation · Phase 3</div><h1>Aptitude & technical assessments.</h1><p class="sub">Attempt short, timed practice sets. Scores are saved only in this browser and are for self-assessment.</p></div></div>
-  <div class="grid two"><div class="card"><h2>Start a practice test</h2><div class="field"><label>Practice track</label><select id="assessmentCategory"><option value="Aptitude">Quantitative aptitude</option><option value="DSA">Data structures & algorithms</option><option value="CS Fundamentals">Core CS fundamentals</option></select></div><div class="callout">Each set contains 5 questions and has a 10-minute time limit. Questions are original practice material, not company interview questions.</div><div class="toolbar"><button class="btn" id="startAssessment">Start 10-minute test</button><button class="btn secondary" id="submitAssessment" disabled>Submit answers</button><span class="pill" id="assessmentTimer">10:00</span></div><div id="assessmentQuestions" class="list" aria-live="polite"><div class="empty">Choose a track and start a test.</div></div><div id="assessmentResult" class="callout hide" role="status" aria-live="polite"></div></div><div class="card"><div class="section-head"><h2>Preparation progress</h2><span class="pill" id="assessmentCount">0 attempts</span></div><div class="grid stats"><div><div class="stat-label">Tests attempted</div><div class="stat-value" id="assessmentAttempts">0</div></div><div><div class="stat-label">Average score</div><div class="stat-value" id="assessmentAverage">—</div></div></div><div class="section-head"><h2>Recent attempts</h2></div><div id="assessmentHistory" class="list"><div class="empty">Your completed tests will appear here.</div></div></div></div>
- </section>
- <section class="page" id="page-roadmap">
-  <div class="hero"><div><div class="eyebrow">Skill development</div><h1>Build a realistic career roadmap.</h1><p class="sub">Choose a target role and turn its common skills into a checklist. Adjust it to your actual goals.</p></div><button class="btn" id="generateRoadmap">Create roadmap</button></div>
-  <div class="grid two"><div class="card"><h2>Your target</h2><div class="field"><label>Target role</label><input id="roadRole" placeholder="e.g. Frontend Developer"></div><div class="field"><label>Current skills</label><textarea id="roadSkills" placeholder="React, JavaScript, CSS..."></textarea></div><div class="field"><label>Weekly learning time</label><select id="roadHours"><option value="3">3 hours</option><option value="5" selected>5 hours</option><option value="8">8 hours</option><option value="12">12 hours</option></select></div></div><div class="card"><h2>Roadmap checklist</h2><div id="roadmapList" class="list"><div class="empty">Generate a roadmap to create your learning checklist.</div></div></div></div>
- </section>
- <section class="page" id="page-portfolio">
-  <div class="hero"><div><div class="eyebrow">Personal brand</div><h1>Portfolio content builder.</h1><p class="sub">Create a concise portfolio introduction and project cards from your master profile.</p></div><button class="btn" id="buildPortfolio">Generate content</button></div>
-  <div class="grid two"><div class="card"><h2>Portfolio preview</h2><div id="portfolioPreview" class="resume-paper"><div class="empty">Generate content from your profile to preview a simple portfolio.</div></div></div><div class="card"><h2>Share-ready content</h2><textarea id="portfolioText" rows="22" placeholder="Your portfolio copy will appear here."></textarea><button class="btn secondary small" id="copyPortfolio" style="margin-top:10px">Copy content</button></div></div>
- </section>
- <section class="page" id="page-settings">
-  <div class="hero"><div><div class="eyebrow">Privacy & configuration</div><h1>Settings and sync.</h1><p class="sub">Private by default. Manage your profile, local backups and optional manual cloud backup.</p></div></div>
-  <div class="grid two"><div class="card"><h2>Local data</h2><p class="sub">Your profile, resume, job list and practice history are saved in this browser on this device. Export a backup regularly.</p><div class="toolbar"><button class="btn secondary" id="exportData">Export backup (.json)</button><label class="btn ghost" for="importFile">Import backup</label><input type="file" id="importFile" accept="application/json" class="hide"></div><button class="btn danger small" id="clearData">Delete all local data</button></div>
-   <div class="card"><h2>Account & cloud backup</h2><div class="callout" style="margin-bottom:15px">Sign in with Google to keep a private cloud backup of your CareerPilot workspace. Each account can access only its own data through database Row Level Security. Upload and restore are manual so one device cannot silently overwrite another. The project uses the public publishable key only; never paste a service-role key here. Google OAuth must be enabled in the Supabase Auth provider settings.</div><div class="field"><label>Supabase project URL</label><input id="sUrl" placeholder="https://your-project.supabase.co"></div><div class="field"><label>Supabase publishable key (safe for browser)</label><input id="sKey" placeholder="sb_publishable_..."></div><button class="btn secondary" id="saveSupabase">Save configuration</button><button class="btn" id="googleLogin" style="margin-left:6px">Continue with Google</button><button class="btn secondary hide" id="cloudPush" style="margin-left:6px">Upload local backup</button><button class="btn secondary hide" id="cloudRestore" style="margin-left:6px">Restore cloud backup</button><button class="btn ghost hide" id="googleLogout" style="margin-left:6px">Sign out</button><p class="tiny muted" id="syncStatus" style="margin-top:13px" role="status" aria-live="polite">Not signed in. Local mode is active.</p><p class="tiny muted">If Google sign-in reports that the provider is disabled, <a href="https://supabase.com/dashboard/project/bxumigrczxntqfaxdvob/auth/providers" target="_blank" rel="noopener noreferrer">enable Google in Supabase Auth settings</a> and add this site's origin to the Auth redirect allowlist. <a href="https://supabase.com/docs/guides/auth/social-sign-in/auth-google" target="_blank" rel="noopener noreferrer">Google setup guide</a>.</p></div></div>
-  <div class="card" style="margin-top:15px"><h2>Zero-cost operating rules</h2><div class="list"><div class="list-row"><span>AI generation</span><span class="pill good">Offline templates / optional local model</span></div><div class="list-row"><span>Storage</span><span class="pill good">Browser local storage</span></div><div class="list-row"><span>Job discovery</span><span class="pill warn">Manual links until a permitted free source is configured</span></div><div class="list-row"><span>Hosting</span><span class="pill good">Static free-tier compatible</span></div><div class="list-row"><span>Payments / paid APIs</span><span class="pill good">Not used</span></div></div></div>
- </section>
- <footer class="foot">AP CareerPilot · Local-first career workspace · Your data stays on this device unless you upload a cloud backup.</footer>
-</main>
+  <header class="topbar">
+    <button class="icon-btn mobile-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
+    <div class="brand"><div class="brand-mark">AP</div> CareerPilot</div>
+    <nav class="tabs" aria-label="Main">
+      <button class="tab active" data-page="resume" type="button">Resume</button>
+      <button class="tab" data-page="profile" type="button">Profile</button>
+      <button class="tab" data-page="home" type="button">Home</button>
+      <button class="tab" data-page="prep" type="button">Prep</button>
+    </nav>
+    <div class="top-right">
+      <span class="save-dot" id="saveDot"></span>
+      <button class="icon-btn" data-page="settings" type="button" title="Settings">⚙</button>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobileNav">
+    <button data-page="resume" type="button">Resume</button>
+    <button data-page="profile" type="button">Profile</button>
+    <button data-page="home" type="button">Home</button>
+    <button data-page="prep" type="button">Prep</button>
+    <button data-page="settings" type="button">Settings</button>
+  </nav>
+
+  <main class="main">
+
+    <section class="page active" data-page="resume">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:18px;flex-wrap:wrap">
+        <div>
+          <h2 style="font-size:18px;font-weight:600">Resume for a company and role</h2>
+          <p class="muted" style="margin-top:2px">Uses only what you put in Profile. Nothing invented.</p>
+        </div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-outline btn-sm" id="btnSample" type="button">Load sample profile</button>
+          <button class="btn btn-dark btn-sm" id="btnPrint" type="button">Print / PDF</button>
+        </div>
+      </div>
+
+      <div class="split">
+        <div>
+          <div class="card" style="margin-bottom:12px">
+            <div class="field">
+              <label for="rsCompany">Company</label>
+              <input id="rsCompany" list="companies" placeholder="Google, TCS, or any name">
+              <datalist id="companies">
+                <option value="Google"><option value="Microsoft"><option value="Amazon">
+                <option value="Adobe"><option value="Meta"><option value="Apple">
+                <option value="NVIDIA"><option value="Salesforce"><option value="Atlassian">
+                <option value="TCS"><option value="Infosys"><option value="Wipro">
+                <option value="Accenture"><option value="Cognizant">
+              </datalist>
+            </div>
+            <div class="field">
+              <label for="rsRole">Role</label>
+              <input id="rsRole" list="roles" placeholder="Software Development Engineer">
+              <datalist id="roles">
+                <option value="Software Development Engineer">
+                <option value="SDE Intern">
+                <option value="Frontend Developer">
+                <option value="Backend Developer">
+                <option value="Full Stack Developer">
+                <option value="Data Analyst">
+                <option value="Data Scientist">
+                <option value="QA Engineer">
+                <option value="DevOps Engineer">
+                <option value="Campus Fresher / Graduate">
+              </datalist>
+            </div>
+            <div class="field">
+              <label for="rsJD">Job description (optional)</label>
+              <textarea id="rsJD" rows="7" placeholder="Paste JD here. Keywords matched in your browser only."></textarea>
+            </div>
+            <button class="btn btn-dark" id="btnBuild" type="button" style="width:100%">Build resume</button>
+          </div>
+
+          <div class="card" id="matchPanel" style="display:none">
+            <div class="score-box">
+              <div class="score-num" id="matchScore">—</div>
+              <div>
+                <div style="font-weight:550;font-size:13px">Keyword match</div>
+                <div class="tiny" id="matchNote">Based on skills and project text vs JD</div>
+              </div>
+            </div>
+            <div class="tiny" style="margin-bottom:4px">Matched</div>
+            <div class="tag-list" id="matchedTags"></div>
+            <div class="tiny" style="margin:10px 0 4px">In JD, not clearly in your profile (click to add only if you have it)</div>
+            <div class="tag-list" id="missingTags"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="tiny" style="margin-bottom:8px">Live preview · single column · ATS-safe</div>
+          <div class="resume-sheet" id="preview">
+            <p style="color:#999;text-align:center;margin-top:60px;font-family:var(--font);font-size:13px">
+              Fill Profile or load sample, then choose company and role and click Build resume.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" data-page="profile">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+        <div>
+          <h2 style="font-size:18px;font-weight:600">Your profile</h2>
+          <p class="muted">Saved on this device. Used only for resume building.</p>
+        </div>
+        <span class="tiny" id="readyBadge">0% filled</span>
+      </div>
+
+      <div class="acc" id="profileAcc">
+        <div class="acc-item open">
+          <button class="acc-head" type="button"><span style="display:flex;align-items:center"><span class="acc-num">1</span> Personal</span><span>▾</span></button>
+          <div class="acc-body">
+            <div class="row-2">
+              <div class="field"><label>Full name</label><input id="pfName" data-k="name"></div>
+              <div class="field"><label>Email</label><input id="pfEmail" data-k="email" type="email"></div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label>Phone</label><input id="pfPhone" data-k="phone"></div>
+              <div class="field"><label>Location</label><input id="pfLocation" data-k="location"></div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label>LinkedIn</label><input id="pfLinkedin" data-k="linkedin"></div>
+              <div class="field"><label>GitHub</label><input id="pfGithub" data-k="github"></div>
+            </div>
+            <div class="field"><label>Target role</label><input id="pfTarget" data-k="target" placeholder="SDE, Data Analyst…"></div>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head" type="button"><span style="display:flex;align-items:center"><span class="acc-num">2</span> Academics</span><span>▾</span></button>
+          <div class="acc-body">
+            <div class="row-2">
+              <div class="field"><label>University / College</label><input id="pfUniversity" data-k="university"></div>
+              <div class="field"><label>Degree</label><input id="pfCourse" data-k="course" placeholder="B.Tech"></div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label>Branch</label><input id="pfBranch" data-k="branch"></div>
+              <div class="field"><label>Year</label>
+                <select id="pfYear" data-k="currentYear">
+                  <option value="">—</option>
+                  <option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>Graduated</option>
+                </select>
+              </div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label>Graduation year</label><input id="pfGrad" data-k="graduationYear"></div>
+              <div class="field"><label>Backlogs</label><input id="pfBacklogs" data-k="backlogs" placeholder="0"></div>
+            </div>
+            <div class="row-2">
+              <div class="field"><label>CGPA</label><input id="pfCgpa" data-k="cgpa" type="number" step="0.01"></div>
+              <div class="field"><label>Scale</label>
+                <select id="pfScale" data-k="cgpaScale"><option value="10">/ 10</option><option value="4">/ 4</option></select>
+              </div>
+            </div>
+            <div class="field" style="max-width:180px">
+              <label>Approx %</label>
+              <input id="pfPct" data-k="percentage" readonly placeholder="CGPA × 9.5">
+            </div>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head" type="button"><span style="display:flex;align-items:center"><span class="acc-num">3</span> Skills and summary</span><span>▾</span></button>
+          <div class="acc-body">
+            <div class="field"><label>Skills (comma separated)</label><textarea id="pfSkills" data-k="skills" rows="3"></textarea></div>
+            <div class="field"><label>Summary</label><textarea id="pfSummary" data-k="summary" rows="3" placeholder="2–4 honest lines"></textarea></div>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head" type="button"><span style="display:flex;align-items:center"><span class="acc-num">4</span> Projects</span><span>▾</span></button>
+          <div class="acc-body">
+            <div id="projList"></div>
+            <button class="btn btn-outline btn-sm" id="addProj" type="button" style="margin-top:8px">+ Project</button>
+          </div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head" type="button"><span style="display:flex;align-items:center"><span class="acc-num">5</span> Experience and education</span><span>▾</span></button>
+          <div class="acc-body">
+            <div class="field"><label>Internships / experience</label><textarea id="pfExp" data-k="experience" rows="4"></textarea></div>
+            <div class="field"><label>Certifications</label><textarea id="pfCerts" data-k="certs" rows="2"></textarea></div>
+            <div id="eduList" style="margin-top:8px"></div>
+            <button class="btn btn-outline btn-sm" id="addEdu" type="button" style="margin-top:8px">+ Education row</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" data-page="home">
+      <h2 style="font-size:18px;font-weight:600;margin-bottom:6px">Home</h2>
+      <p class="muted" style="margin-bottom:18px">Free, local-first. Resume stays in your browser.</p>
+      <div class="card" style="margin-bottom:12px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+          <span style="font-weight:550">Profile filled</span>
+          <span id="homeScore" style="font-weight:700;font-size:20px">0%</span>
+        </div>
+        <div class="bar"><i id="homeBar" style="width:0%"></i></div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn btn-dark" data-page="resume" type="button">Open Resume</button>
+        <button class="btn btn-outline" data-page="profile" type="button">Edit profile</button>
+        <button class="btn btn-ghost" id="btnSample2" type="button">Load sample</button>
+      </div>
+      <div class="card" style="margin-top:16px" id="homeSnap"></div>
+    </section>
+
+    <section class="page" data-page="prep">
+      <h2 style="font-size:18px;font-weight:600;margin-bottom:6px">Placement prep</h2>
+      <p class="muted" style="margin-bottom:14px">Short helpers. Main product is the resume.</p>
+      <div class="card" style="margin-bottom:12px">
+        <div style="font-weight:550;margin-bottom:8px">Referral / cold email draft</div>
+        <div class="field"><label>Company</label><input id="outCompany" placeholder="Company name"></div>
+        <button class="btn btn-outline btn-sm" id="btnOutreach" type="button">Generate from profile</button>
+        <textarea id="outDraft" rows="8" style="margin-top:10px;width:100%;padding:10px;border:1px solid var(--border-strong);border-radius:6px" readonly></textarea>
+      </div>
+      <div class="card">
+        <div style="font-weight:550;margin-bottom:8px">Portfolio HTML</div>
+        <p class="tiny" style="margin-bottom:10px">Single file from your profile. Host on GitHub Pages free.</p>
+        <button class="btn btn-outline btn-sm" id="btnPortfolio" type="button">Download portfolio.html</button>
+      </div>
+    </section>
+
+    <section class="page" data-page="settings">
+      <h2 style="font-size:18px;font-weight:600;margin-bottom:6px">Settings</h2>
+      <p class="muted" style="margin-bottom:14px">Data stays in this browser unless you export.</p>
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;gap:8px">
+          <button class="btn btn-dark btn-sm" id="btnExport" type="button">Export JSON</button>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer">Import JSON<input type="file" id="importFile" accept=".json" hidden></label>
+          <button class="btn btn-ghost btn-sm" id="btnClear" type="button" style="color:var(--bad)">Clear all</button>
+        </div>
+      </div>
+    </section>
+  </main>
 </div>
-<div class="modal-back" id="jobModal"><div class="modal"><div class="modal-head"><h2 id="jobModalTitle">Add opportunity</h2><button class="close" id="closeJob">×</button></div><div class="form-grid"><div class="field"><label>Job title</label><input id="jTitle" placeholder="Frontend Developer"></div><div class="field"><label>Company</label><input id="jCompany" placeholder="Company name"></div><div class="field"><label>Location</label><input id="jLocation" placeholder="Remote / City"></div><div class="field"><label>Source URL</label><input id="jUrl" placeholder="https://..."></div><div class="field"><label>Opportunity type</label><select id="jType"><option value="">Not specified</option><option>Internship</option><option>Full-time</option><option>Part-time</option><option>Contract</option></select></div><div class="field"><label>Application deadline</label><input id="jDeadline" type="date"></div><div class="field"><label>Follow-up date</label><input id="jFollowUp" type="date"></div></div><div class="field"><label>Job description / requirements</label><textarea id="jDesc" placeholder="Paste the job description or key requirements."></textarea></div><div class="field"><label>Application notes</label><textarea id="jNotes" placeholder="Recruiter contact, referral, assessment details or next step."></textarea></div><div class="field"><label>Status</label><select id="jStatus"><option>Interested</option><option>Saved</option><option>Applied</option><option>Assessment</option><option>Interview</option><option>Offer</option><option>Rejected</option></select></div><button class="btn" id="saveJob">Save opportunity</button></div></div>
-<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-<script>
-const KEY='ap-career-pilot-v1';
-const DEFAULT_SUPABASE_URL='https://bxumigrczxntqfaxdvob.supabase.co';
-const DEFAULT_SUPABASE_KEY='sb_publishable_QhPCo1VVQAm22E8T7BwaSw_HomxT9Ns';
-const defaults={schemaVersion:2,profile:{name:'',email:'',phone:'',location:'',linkedin:'',github:'',target:'',level:'Student / Fresher',university:'',course:'',branch:'',currentYear:'',graduationYear:'',cgpa:'',backlogs:'',opportunityType:'',preferredLocations:'',summary:'',skills:'',experience:'',certs:''},education:[],projects:[],resume:{headline:'',summary:'',skills:'',details:'',company:'General / All companies',template:'classic',targetRole:'',jobUrl:'',jobDescription:''},resumeVersions:[],jobs:[],practice:[],assessmentHistory:[],roadmap:[],settings:{supabaseUrl:DEFAULT_SUPABASE_URL,supabaseKey:DEFAULT_SUPABASE_KEY,cloudDisabled:false}};
-const isRecord=value=>!!value&&typeof value==='object'&&!Array.isArray(value);
-const textValue=value=>typeof value==='string'?value:'';
-function safeHttpUrl(value){try{const url=new URL(String(value||''));return ['http:','https:'].includes(url.protocol)&&!url.username&&!url.password?url.href:''}catch{return ''}}
-function safeOriginUrl(value){try{const url=new URL(safeHttpUrl(value));return url.protocol==='https:'?url.origin:''}catch{return ''}}
-function normalizeRows(value,fields){return Array.isArray(value)?value.slice(0,500).filter(isRecord).map(item=>Object.fromEntries(fields.map(key=>[key,textValue(item[key])]))):[]}
-function normalizeState(value){
- const source=isRecord(value)?value:{},profile={...defaults.profile,...(isRecord(source.profile)?source.profile:{})};
- for(const key of Object.keys(defaults.profile))profile[key]=textValue(profile[key]);
- const resume={...defaults.resume,...(isRecord(source.resume)?source.resume:{})};
- for(const key of Object.keys(defaults.resume))resume[key]=textValue(resume[key]);
- if(!['classic','compact','modern'].includes(resume.template))resume.template='classic';
- const jobs=normalizeRows(source.jobs,['id','title','company','location','url','description','status','date','source','sourceId','jobType','jobLevel','publishedAt','lastChecked','salary','deadline','followUpDate','notes','availabilityStatus','statusCheckedAt']).map(job=>({...job,url:safeHttpUrl(job.url),status:['Interested','Saved','Applied','Assessment','Interview','Offer','Rejected'].includes(job.status)?job.status:'Interested',availabilityStatus:['active','closed','unknown'].includes(job.availabilityStatus)?job.availabilityStatus:'',statusCheckedAt:typeof job.statusCheckedAt==='string'?job.statusCheckedAt:''}));
- const versions=Array.isArray(source.resumeVersions)?source.resumeVersions.slice(0,100).filter(v=>isRecord(v)&&/^[A-Za-z0-9_-]{1,64}$/.test(String(v.id??''))).map(v=>({id:textValue(String(v.id??'')),name:textValue(v.name),company:textValue(v.company),template:['classic','compact','modern'].includes(v.template)?v.template:'classic',createdAt:textValue(v.createdAt),resume:{...defaults.resume,...(isRecord(v.resume)?Object.fromEntries(Object.keys(defaults.resume).map(k=>[k,textValue(v.resume[k])])):{})}})):[];
- const settings={...defaults.settings,...(isRecord(source.settings)?source.settings:{})};
- settings.cloudDisabled=settings.cloudDisabled===true;settings.supabaseUrl=safeOriginUrl(settings.supabaseUrl)||(settings.cloudDisabled?'':DEFAULT_SUPABASE_URL);settings.supabaseKey=textValue(settings.supabaseKey)||(settings.cloudDisabled?'':DEFAULT_SUPABASE_KEY);
- return {schemaVersion:2,profile,education:normalizeRows(source.education,['degree','school','year','detail']),projects:normalizeRows(source.projects,['name','link','detail']).map(p=>({...p,link:safeHttpUrl(p.link)})),resume,resumeVersions:versions,jobs,practice:normalizeRows(source.practice,['question','answer','category','company','role','date']),assessmentHistory:Array.isArray(source.assessmentHistory)?source.assessmentHistory.slice(0,100).filter(isRecord).map(x=>({category:textValue(x.category),correct:Math.max(0,Math.min(5,Number(x.correct)||0)),total:5,score:Math.max(0,Math.min(100,Number(x.score)||0)),durationSeconds:Math.max(0,Math.min(600,Number(x.durationSeconds)||0)),date:textValue(x.date)})):[],roadmap:Array.isArray(source.roadmap)?source.roadmap.slice(0,500).filter(isRecord).map((item,index)=>({id:index,task:textValue(item.task),done:item.done===true,week:Number.isFinite(Number(item.week))?Math.max(1,Math.min(520,Number(item.week))):1})):[],settings};
-}
-let state=loadState(),currentQuestion='',storageUnavailable=false;
-function loadState(){try{return normalizeState(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{return normalizeState(defaults)}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageUnavailable=false;if(cloudUser)cloudDirty=true;renderOverview();return true}catch(error){storageUnavailable=true;return false}}
-function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function toast(m){if(storageUnavailable&&/\b(saved|imported|updated|created|deleted|configured)\b/i.test(m))m='Changes are in memory only; browser storage is unavailable. Export a backup before leaving.';const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
-function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+page).classList.add('active');document.querySelectorAll('#sidebar [data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.getElementById('crumb').textContent=page.charAt(0).toUpperCase()+page.slice(1);document.getElementById('sidebar').classList.remove('open');document.getElementById('menuBtn').setAttribute('aria-expanded','false');if(page==='profile')fillProfile();if(page==='resume')renderResume();if(page==='companies')renderCompanies();if(page==='jobs')renderJobs();if(page==='tracker')renderKanban();if(page==='interview')renderPractice();if(page==='assessments')renderAssessments();if(page==='settings'){fillSettings();initCloudAuth()}}
-document.getElementById('sidebar').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
-document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
-document.getElementById('menuBtn').onclick=()=>{const open=document.getElementById('sidebar').classList.toggle('open');document.getElementById('menuBtn').setAttribute('aria-expanded',String(open));document.getElementById('menuBtn').setAttribute('aria-label',open?'Close navigation':'Open navigation')};
-document.getElementById('avatar').textContent=(state.profile.name||'P').trim().charAt(0).toUpperCase();
-function profileScore(){const p=state.profile;const checks=[p.name&&p.email,p.target,p.summary,p.skills,state.education.length,state.projects.length,p.linkedin||p.github,p.university,p.course,p.graduationYear,p.opportunityType];return Math.round(checks.filter(Boolean).length/checks.length*100)}
-function renderOverview(){const p=state.profile;document.getElementById('statResume').textContent=profileScore()+'%';document.getElementById('statJobs').textContent=state.jobs.length;document.getElementById('statApps').textContent=state.jobs.filter(j=>!['Interested','Saved'].includes(j.status)).length;document.getElementById('statPractice').textContent=state.practice.length;document.getElementById('avatar').textContent=(p.name||'P').trim().charAt(0).toUpperCase();const score=profileScore();document.getElementById('profileProgress').style.width=score+'%';document.getElementById('profilePill').textContent=score>=80?'Strong foundation':score>=40?'In progress':'Getting started';const labels=['Add your name and email','Choose a target role','Add university / college','Add degree and branch','Set expected graduation year','Choose internship / placement preference','Write a factual summary','Add skills','Add education','Add at least one project','Add a professional link'];const vals=[p.name&&p.email,p.target,p.university,p.course&&p.branch,p.graduationYear,p.opportunityType,p.summary,p.skills,state.education.length,state.projects.length,p.linkedin||p.github];document.getElementById('profileChecklist').innerHTML=labels.map((x,i)=>'<div class="list-row"><span class="tiny">'+x+'</span><span class="pill '+(vals[i]?'good':'')+'">'+(vals[i]?'Done':'To do')+'</span></div>').join('');const nextIndex=vals.findIndex(v=>!v),nextTitles=['Add your contact details','Choose your target role','Add your university','Add your degree and branch','Set your graduation year','Choose internship or placement','Write your professional summary','Add your skills','Add your education','Add a project','Add LinkedIn or GitHub'];const nextRoutes=labels.map(()=> 'profile');document.getElementById('nextActionTitle').textContent=nextIndex<0?'Your student profile is ready':'Next: '+nextTitles[nextIndex];document.getElementById('nextActionText').textContent=nextIndex<0?'Your core profile is complete. Next, build a role-specific resume and start tracking suitable opportunities.':'Complete this step to strengthen your placement profile. CareerPilot will use verified details for future role matching.';document.getElementById('nextActionButton').textContent=nextIndex<0?'Build your resume ↗':'Update profile ↗';document.getElementById('nextActionButton').dataset.go=nextIndex<0?'resume':nextRoutes[nextIndex];document.getElementById('studentSnapshotTitle').textContent=p.name?p.name+' · '+(p.target||'Student profile'):'Add your university details';const snapshot=[['University',p.university],['Degree / branch',[p.course,p.branch].filter(Boolean).join(' · ')],['Year / graduation',[p.currentYear,p.graduationYear].filter(Boolean).join(' · ')],['Opportunity preference',p.opportunityType],['Preferred locations',p.preferredLocations]];document.getElementById('studentSnapshot').innerHTML=snapshot.map(([label,value])=>'<div class="list-row"><span class="muted">'+label+'</span><b>'+esc(value||'Not added')+'</b></div>').join('');const today=new Date();today.setHours(0,0,0,0);const actions=state.jobs.flatMap(job=>[['Deadline',job.deadline],['Follow-up',job.followUpDate]].filter(([,date])=>date).map(([kind,date])=>({kind,date,title:job.title,company:job.company}))).map(item=>({...item,dayDelta:Math.round((new Date(item.date+'T00:00:00').getTime()-today.getTime())/86400000)})).filter(item=>Number.isFinite(item.dayDelta)&&item.dayDelta<=14).sort((a,b)=>a.dayDelta-b.dayDelta).slice(0,4);document.getElementById('upcomingActions').innerHTML=actions.length?actions.map(item=>'<div class="list-row"><span><b>'+esc(item.kind)+'</b><br><span class="tiny muted">'+esc(item.title)+' · '+esc(item.company)+'</span></span><span class="pill '+(item.dayDelta<0?'warn':'')+'">'+(item.dayDelta<0?Math.abs(item.dayDelta)+'d overdue':item.dayDelta===0?'Today':item.dayDelta+'d')+'</span></div>').join(''):'<div class="tiny muted">No deadlines in the next 14 days. Add a deadline or follow-up to a saved opportunity.</div>';const stages=['Interested','Saved','Applied','Assessment','Interview','Offer','Rejected'];document.getElementById('pipeline').innerHTML=stages.map(s=>{const n=state.jobs.filter(j=>j.status===s).length;return '<div class="list-row"><span class="tiny">'+s+'</span><b>'+n+'</b></div>'}).join('')}
-function fillProfile(){const p=state.profile;for(const [k,id] of Object.entries({name:'pName',email:'pEmail',phone:'pPhone',location:'pLocation',linkedin:'pLinkedin',github:'pGithub',target:'pTarget',level:'pLevel',university:'pUniversity',course:'pCourse',branch:'pBranch',currentYear:'pCurrentYear',graduationYear:'pGraduationYear',cgpa:'pCgpa',backlogs:'pBacklogs',opportunityType:'pOpportunityType',preferredLocations:'pPreferredLocations',summary:'pSummary',skills:'pSkills',experience:'pExperience',certs:'pCerts'}))document.getElementById(id).value=p[k]||'';renderEducation();renderProjects()}
-function readProfile(){for(const [k,id] of Object.entries({name:'pName',email:'pEmail',phone:'pPhone',location:'pLocation',linkedin:'pLinkedin',github:'pGithub',target:'pTarget',level:'pLevel',university:'pUniversity',course:'pCourse',branch:'pBranch',currentYear:'pCurrentYear',graduationYear:'pGraduationYear',cgpa:'pCgpa',backlogs:'pBacklogs',opportunityType:'pOpportunityType',preferredLocations:'pPreferredLocations',summary:'pSummary',skills:'pSkills',experience:'pExperience',certs:'pCerts'}))state.profile[k]=document.getElementById(id).value.trim()}
-document.getElementById('saveProfile').onclick=()=>{readProfile();save();document.getElementById('avatar').textContent=(state.profile.name||'P').charAt(0).toUpperCase();toast('Profile saved on this device')};
-function renderEducation(){document.getElementById('educationList').innerHTML=state.education.map((x,i)=>'<div class="field"><label>Education '+(i+1)+'</label><div class="form-grid"><input data-edu="'+i+'" data-k="degree" value="'+esc(x.degree)+'" placeholder="Degree / course"><input data-edu="'+i+'" data-k="school" value="'+esc(x.school)+'" placeholder="Institution"><input data-edu="'+i+'" data-k="year" value="'+esc(x.year)+'" placeholder="Year"><input data-edu="'+i+'" data-k="detail" value="'+esc(x.detail)+'" placeholder="Grade / details"></div><button class="btn ghost small" data-remove-edu="'+i+'">Remove</button></div>').join('')}
-function renderProjects(){document.getElementById('projectList').innerHTML=state.projects.map((x,i)=>'<div class="field"><label>Project '+(i+1)+'</label><input data-proj="'+i+'" data-k="name" value="'+esc(x.name)+'" placeholder="Project name"><input data-proj="'+i+'" data-k="link" value="'+esc(x.link)+'" placeholder="Project URL"><textarea data-proj="'+i+'" data-k="detail" placeholder="What did you build?">'+esc(x.detail)+'</textarea><button class="btn ghost small" data-remove-proj="'+i+'">Remove</button></div>').join('')}
-document.getElementById('addEducation').onclick=()=>{readProfile();state.education.push({degree:'',school:'',year:'',detail:''});renderEducation()};
-document.getElementById('addProject').onclick=()=>{readProfile();state.projects.push({name:'',link:'',detail:''});renderProjects()};
-document.addEventListener('input',e=>{if(e.target.dataset.edu!==undefined)state.education[+e.target.dataset.edu][e.target.dataset.k]=e.target.value;if(e.target.dataset.proj!==undefined)state.projects[+e.target.dataset.proj][e.target.dataset.k]=e.target.value});
-document.addEventListener('click',e=>{if(e.target.dataset.removeEdu!==undefined){state.education.splice(+e.target.dataset.removeEdu,1);renderEducation()}if(e.target.dataset.removeProj!==undefined){state.projects.splice(+e.target.dataset.removeProj,1);renderProjects()}});
-function buildResumeText(){const p=state.profile,r=state.resume;return [p.name,r.headline,p.email,p.phone,p.location,p.linkedin,p.github,r.summary,r.skills,...state.education.map(x=>[x.degree,x.school,x.year,x.detail].filter(Boolean).join(' | ')),...state.projects.map(x=>[x.name,x.detail,x.link].filter(Boolean).join(' | ')),r.details,p.experience,p.certs].filter(Boolean).join('\n')}
+<div class="toast" id="toast"></div>
 
-// Company playbook is grounded in public company guidance; job descriptions always take precedence.
-const companyPlaybooks=[
- {name:'Google',focus:'Public internship guidance is dated; use the exact current role, location and graduation eligibility. Be ready to substantiate every resume claim.',url:'https://careers.google.com/',source:'https://services.google.com/fh/files/misc/preparing_for_google_technical_internship_interviews.pdf',sourceLabel:'Technical internship guide (2018; historical) ',check:['Map each required qualification to a project, course or experience example.','Explain assumptions, problem-solving steps and technical trade-offs.','Be prepared to defend every listed language and project claim.']},
- {name:'Microsoft',focus:'Official guidance highlights problem solving, design, coding quality and testing; the process varies by role.',url:'https://careers.microsoft.com/',source:'https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing',sourceLabel:'Technical interview guidance',check:['Clarify ambiguous requirements before coding.','Practise algorithms, data structures and complexity.','Test edge cases, boundaries, security and failure conditions.']},
- {name:'Amazon',focus:'University SDE guidance describes coding assessments and workstyle evaluation; country and role affect the process.',url:'https://www.amazon.jobs/',source:'https://www.amazon.jobs/content/en/how-we-hire/university/sde-oa',sourceLabel:'University SDE assessment',check:['Prepare coding and core CS fundamentals.','Prepare authentic behavioural examples tied to Leadership Principles.','Check the actual assessment invitation for structure and timing.']},
- {name:'Meta',focus:'A publicly available interview guide describes problem solving, coding and verification; the guide is not a current universal hiring policy.',url:'https://www.metacareers.com/',source:'https://d3no4ktch0fdq4.cloudfront.net/public/course/files/Meta_SWE_full_loop_guide.pdf',sourceLabel:'Public SWE interview guide (verify current role)',check:['Explain reasoning and compare alternative solutions.','Write executable, organized code and test edge cases.','Use the language in which you can demonstrate strongest problem-solving.']},
- {name:'Apple',focus:'Team and role-specific requirements matter most. The public careers portal is the reliable starting point; no universal interview loop is claimed.',url:'https://www.apple.com/careers/',source:'https://www.apple.com/careers/',sourceLabel:'Official careers portal',check:['Tailor evidence to the exact team and posting.','Show your personal contribution to projects.','Verify location, degree and graduation requirements before applying.']},
- {name:'NVIDIA',focus:'Match the exact software, systems, AI, hardware or performance scope. Do not add specialist skills without project evidence.',url:'https://www.nvidia.com/en-us/about-nvidia/careers/',source:'https://www.nvidia.com/en-us/about-nvidia/careers/',sourceLabel:'Official careers portal',check:['Identify the role domain before selecting projects.','Show measurable performance only when benchmarked.','Explain technical depth, design decisions and trade-offs.']},
- {name:'Adobe',focus:'Adobe publishes a multi-step process with talent conversation, hiring-manager discussion and role-dependent assessments.',url:'https://careers.adobe.com/',source:'https://careers.adobe.com/us/en/hiring-process',sourceLabel:'How Adobe hires',check:['Tailor the application to the exact role.','Show work and impact; include GitHub or portfolio for technical roles.','Prepare for coding, system design or portfolio review when relevant.']},
- {name:'Salesforce',focus:'Use the exact live posting and official careers portal. CareerPilot does not infer a universal entry-level interview rubric.',url:'https://careers.salesforce.com/',source:'https://careers.salesforce.com/',sourceLabel:'Official careers portal',check:['Match each required qualification with evidence.','Prepare examples of collaboration and customer impact.','Verify role level, location and degree eligibility.']},
- {name:'IBM',focus:'IBM describes role-dependent coding, video and structured/behavioural assessments; process varies by region and role.',url:'https://www.ibm.com/careers/',source:'https://www.ibm.com/in-en/careers/application-process',sourceLabel:'Application steps and FAQs',check:['Prepare technical assessment in the language you know best.','Use specific behavioural examples and explain outcomes.','Check role-specific skills rather than generic company-wide lists.']},
- {name:'Atlassian',focus:'Its early-career guide describes role-dependent coding assessments and craft-specific plus leadership/values interviews.',url:'https://www.atlassian.com/company/careers',source:'https://www.atlassian.com/company/careers/resources/applying/early-careers-interview-guide',sourceLabel:'Early careers interview guide',check:['Keep resume concise, tailored and reverse chronological.','Practise craft-specific questions and explain project decisions.','Prepare STAR examples and questions for the interview team.']}
-];
-function renderCompanies(){const el=document.getElementById('companyCards');if(!el)return;el.innerHTML=companyPlaybooks.map(c=>'<article class="card"><div class="eyebrow">Public-source playbook</div><h2>'+esc(c.name)+'</h2><p class="sub">'+esc(c.focus)+'</p><div class="toolbar"><a href="'+c.url+'" target="_blank" rel="noopener" style="color:#aab6ff;font-size:11px">Careers portal ↗</a><a href="'+c.source+'" target="_blank" rel="noopener" style="color:#73e3d1;font-size:11px">'+esc(c.sourceLabel)+' ↗</a></div></article>').join('');document.getElementById('companyChecklist').innerHTML=companyPlaybooks.map(c=>'<div class="list-row"><div><b>'+esc(c.name)+'</b><div class="tiny muted">'+c.check.map(esc).join(' · ')+'</div></div></div>').join('')}
-
-function renderResume(){const p=state.profile,r=state.resume;document.getElementById('rCompany').value=r.company||'General / All companies';document.getElementById('rTemplate').value=r.template||'classic';document.getElementById('rHeadline').value=r.headline||p.target||'';document.getElementById('rSummary').value=r.summary||p.summary||'';document.getElementById('rSkills').value=r.skills||p.skills||'';document.getElementById('rDetails').value=r.details||'';document.getElementById('rTargetRole').value=r.targetRole||p.target||'';document.getElementById('rJobUrl').value=r.jobUrl||'';document.getElementById('rJobDescription').value=r.jobDescription||'';updateResumePreview()}
-function updateResumePreview(){state.resume={...state.resume,headline:document.getElementById('rHeadline').value,summary:document.getElementById('rSummary').value,skills:document.getElementById('rSkills').value,details:document.getElementById('rDetails').value,company:document.getElementById('rCompany').value,template:document.getElementById('rTemplate').value,targetRole:document.getElementById('rTargetRole').value,jobUrl:document.getElementById('rJobUrl').value,jobDescription:document.getElementById('rJobDescription').value};const p=state.profile,r=state.resume;const lines=r.details.split('\n').filter(Boolean);document.getElementById('resumePreview').className='resume-paper template-'+(r.template||'classic');document.getElementById('resumePreview').innerHTML='<h2>'+esc(p.name||'Your Name')+'</h2><p><b>'+esc(r.headline)+'</b></p><p class="contact">'+[p.email,p.phone,p.location,p.linkedin,p.github].filter(Boolean).map(esc).join(' · ')+'</p>'+(r.summary?'<h4>Professional Summary</h4><p>'+esc(r.summary)+'</p>':'')+(state.education.length?'<h4>Education</h4>'+state.education.map(x=>'<p><b>'+esc(x.degree)+'</b> — '+esc(x.school)+' · '+esc(x.year)+'<br>'+esc(x.detail)+'</p>').join(''):'')+(r.details?'<h4>Experience & Projects</h4><ul>'+lines.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(r.skills?'<h4>Skills</h4><p>'+esc(r.skills)+'</p>':'')}
-
-function renderResumeQuality(){
- const p=state.profile,r=state.resume;
- const checks=[
- ['Name and contact',!!(p.name&&p.email),'Add your full name and a professional email.'],
- ['Phone or professional contact',!!(p.phone||p.linkedin),'Add a recruiter-friendly contact route.'],
- ['Targeted headline',!!(r.headline||p.target),'State the role you are targeting.'],
- ['Professional summary',!!(r.summary||p.summary),'Write 2–3 factual lines; avoid generic claims.'],
- ['Education with dates',state.education.some(x=>x.degree&&x.school&&x.year),'Add degree, institution and expected graduation year.'],
- ['Project evidence',state.projects.some(x=>x.name&&x.detail),'Describe what you personally built and the technologies used.'],
- ['Technical skills',!!(r.skills||p.skills),'List only skills you can discuss in an interview.'],
- ['Professional links',!!(p.github||p.linkedin),'Add a working GitHub, LinkedIn or portfolio URL.'],
- ['Experience / leadership',!!(p.experience||p.certs||r.details),'Include verified experience, certifications or meaningful evidence; leave out if none.'],
- ['Outcome and verification',/\b(increased|reduced|improved|measured|users|tests|latency|accuracy|performance|deployed|implemented)\b/i.test(buildResumeText()),'Where truthful, state an outcome or how you tested the work. Never invent metrics.']
- ];
- const done=checks.filter(x=>x[1]).length;
- document.getElementById('resumeQualityCount').textContent=done+'/'+checks.length+' checks';
- document.getElementById('resumeQuality').innerHTML=checks.map(x=>'<div class="list-row"><span class="tiny">'+esc(x[0])+'<br><span class="muted">'+esc(x[1]?'Looks present':x[2])+'</span></span><span class="pill '+(x[1]?'good':'warn')+'">'+(x[1]?'Present':'Review')+'</span></div>').join('')+'<p class="tiny muted">This is a content checklist, not an ATS score. A resume can be strong without every optional item.</p>';
-}
-function resumeText(){updateResumePreview();return buildResumeText()}
-const skillTaxonomy=['Java','Python','C','C++','JavaScript','TypeScript','SQL','HTML','CSS','React','Angular','Vue','Node.js','Express','Spring Boot','REST API','GraphQL','MongoDB','PostgreSQL','MySQL','Firebase','Supabase','AWS','Azure','GCP','Docker','Kubernetes','Git','GitHub','Linux','Data Structures','Algorithms','Object-Oriented Programming','OOP','System Design','Operating Systems','Computer Networks','DBMS','Machine Learning','Deep Learning','OpenCV','YOLO','Pandas','NumPy','TensorFlow','PyTorch','Unit Testing','Jest','Playwright','CI/CD','Agile','Microservices'];
-function analyseJobDescription(jd,evidence){
- const normalize=x=>String(x||'').toLowerCase().replace(/\s+/g,' ').trim();
- const containsTerm=(haystack,term)=>{
-  const escaped=String(term).replace(/[.*+?^$()|[\]\\]/g,'\\$&');
-  if(String(term).toLowerCase()==='c')return /(^|[^a-z0-9+#])c([^a-z0-9+#]|$)/i.test(haystack);
-  return new RegExp('(^|[^a-z0-9])'+escaped+'(?=$|[^a-z0-9])','i').test(haystack);
- };
- const text=normalize(jd),profile=normalize(evidence);
- const found=[],missing=[];
- for(const term of skillTaxonomy){if(containsTerm(text,term)){(containsTerm(profile,term)?found:missing).push(term)}}
- const sentences=String(jd||'').split(/[.!?;\n]+/).map(x=>x.trim()).filter(Boolean);
- const required=sentences.filter(x=>/\b(required|must have|minimum qualification|basic qualification|you have|need to have|requirements?)\b/i.test(x)).slice(0,8);
- const preferred=sentences.filter(x=>/\b(preferred|nice to have|bonus|good to have|desirable)\b/i.test(x)).slice(0,8);
- const eligibility=sentences.filter(x=>/\b(graduat|degree|bachelor|master|work authorization|visa|location|internship dates|expected to graduate|enrolled|currently pursuing)\b/i.test(x)).slice(0,8);
- return {found,missing,required,preferred,eligibility};
-}
-document.getElementById('tailorResume').onclick=()=>{updateResumePreview();const jd=document.getElementById('rJobDescription').value.trim();if(!jd){toast('Paste the exact job description first');return}const a=analyseJobDescription(jd,buildResumeText());const list=(xs)=>xs.length?'<ul>'+xs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="tiny muted">No clear items detected.</p>';document.getElementById('tailorResults').innerHTML='<strong>Role evidence comparison</strong><p class="tiny muted">Detected only '+(a.found.length+a.missing.length)+' known technical terms from a curated list. No ATS score is calculated.</p><h3>Evidence found in your profile ('+a.found.length+')</h3><div class="tag-list">'+a.found.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div><h3 style="margin-top:12px">Potential gaps to verify ('+a.missing.length+')</h3><div class="tag-list">'+a.missing.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div><h3 style="margin-top:12px">Required language in posting</h3>'+list(a.required)+'<h3>Preferred language</h3>'+list(a.preferred)+'<h3>Eligibility / education details to check</h3>'+list(a.eligibility)+'<p class="tiny muted">A missing term is not a recommendation to add it. Add it only if you can prove it. Check graduation year, location, degree, dates and work authorization against the actual posting.</p>';state.resume.company=document.getElementById('rCompany').value;save();toast('Job description analysed locally')};
-document.getElementById('saveResumeVersion').onclick=()=>{updateResumePreview();const name=prompt('Name this resume version (e.g. Amazon SDE Intern)');if(!name)return;state.resumeVersions=state.resumeVersions||[];state.resumeVersions.unshift({id:Date.now(),name,company:state.resume.company,template:state.resume.template,resume:{...state.resume},createdAt:new Date().toISOString()});save();renderResumeVersions();toast('Resume version saved locally')};
-function renderResumeVersions(){const sel=document.getElementById('resumeVersions');if(!sel)return;sel.innerHTML='<option value="">Select saved version</option>'+(state.resumeVersions||[]).map(v=>'<option value="'+v.id+'">'+esc(v.name)+'</option>').join('')}
-document.getElementById('resumeVersions').onchange=e=>{const v=(state.resumeVersions||[]).find(x=>String(x.id)===e.target.value);if(v){state.resume={...v.resume};renderResume();save();toast('Version loaded')}};
-document.getElementById('exportResumeText').onclick=()=>{const blob=new Blob([resumeText()],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='resume.txt';a.click();URL.revokeObjectURL(a.href);toast('Plain-text resume exported')};
-
-renderResumeVersions();
-document.getElementById('printResume').onclick=()=>{updateResumePreview();window.print()};
-document.getElementById('copyResumeText').onclick=async()=>{try{await navigator.clipboard.writeText(resumeText());toast('Resume text copied')}catch{toast('Clipboard unavailable; use Export plain text')}};
-document.getElementById('refreshResume').onclick=()=>{updateResumePreview();save();toast('Preview updated')};
-document.getElementById('printResume').onclick=()=>{updateResumePreview();const content=document.getElementById('resumePreview').innerHTML;const w=window.open('','_blank');if(!w){toast('Allow pop-ups to print');return}w.document.write('<html><head><title>Resume</title><style>body{font-family:Arial;padding:35px;color:#152033}h2{font-size:22px}h4{border-bottom:1px solid #ccd4df;padding-bottom:5px;margin-top:18px;font-size:11px;text-transform:uppercase}p,li{font-size:11px;line-height:1.5}.contact{color:#64748b;font-size:10px}</style></head><body>'+content+'</body></html>');w.document.close();w.focus();w.print()};
-document.getElementById('useResumeText').onclick=()=>{updateResumePreview();document.getElementById('atsResume').value=buildResumeText();toast('Resume text added')};
-function analyzeAts(){
- const text=document.getElementById('atsResume').value.trim(),jd=document.getElementById('atsJob').value.trim();
- if(!text){toast('Paste resume text first');return}
- const containsTerm=(haystack,term)=>{
-  const escaped=String(term).replace(/[.*+?^$()|[\]\\]/g,'\\$&');
-  if(String(term).toLowerCase()==='c')return /(^|[^a-z0-9+#])c([^a-z0-9+#]|$)/i.test(haystack);
-  return new RegExp('(^|[^a-z0-9])'+escaped+'(?=$|[^a-z0-9])','i').test(haystack);
- };
- const words=text.match(/[a-z0-9+#.]{2,}/gi)||[];
- const checks=[
-  ['Contact details',/\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b/i.test(text)||/\+?\d[\d ()-]{7,}/.test(text),12],
-  ['Recognizable section headings',/(education|experience|skills|projects)/i.test(text),15],
-  ['Dedicated skills section',/\bskills\b/i.test(text),10],
-  ['Education section',/\beducation\b/i.test(text),8],
-  ['Projects or experience evidence',/(projects|experience)/i.test(text),12],
-  ['Readable text length',words.length>=100&&words.length<=1100,10],
-  ['Action-oriented language',/\b(built|developed|created|implemented|designed|improved|led|analyzed|automated|tested)\b/i.test(text),10],
-  ['Professional links',/(https?:\/\/|linkedin|github)/i.test(text),8],
-  ['Simple text formatting',!/[|]{3,}|[★◆●]{3,}/.test(text),5]
- ];
- const checklistPoints=checks.reduce((sum,item)=>sum+(item[1]?item[2]:0),0);
- const checklistMax=checks.reduce((sum,item)=>sum+item[2],0);
- let score=Math.round(checklistPoints/checklistMax*100),matches=[],missing=[],terms=[];
- if(jd){
-  terms=skillTaxonomy.filter(term=>containsTerm(jd,term));
-  matches=terms.filter(term=>containsTerm(text,term));
-  missing=terms.filter(term=>!containsTerm(text,term));
-  score=Math.round((checklistPoints/checklistMax*70)+(terms.length?(matches.length/terms.length)*30:15));
- }
- score=Math.max(0,Math.min(100,score));
- document.getElementById('atsScore').textContent=score;
- document.getElementById('atsRing').style.setProperty('--score',score+'%');
- let rows=checks.map(x=>'<div class="list-row"><span class="tiny">'+x[0]+'</span><span class="pill '+(x[1]?'good':'warn')+'">'+(x[1]?'Present':'Review')+'</span></div>').join('');
- if(jd){
-  rows+='<div class="section-head"><h3>Known technical skills in the job description</h3></div><p class="tiny muted">Matched '+matches.length+' of '+terms.length+' terms from CareerPilot’s curated skill list. This does not assess proficiency or eligibility.</p><div class="tag-list">'+matches.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div><p class="tiny muted" style="margin-top:12px">Potential gaps to verify</p><div class="tag-list">'+missing.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div>';
-  if(!terms.length)rows+='<p class="tiny muted">No known technical skills were detected in the pasted job description. Review it manually.</p>';
- }
- document.getElementById('atsResults').innerHTML=rows+'<div class="callout" style="margin-top:14px"><strong>Interpretation:</strong> This is a transparent resume-structure checklist and, when a job description is supplied, a curated skill-overlap heuristic. It is not an ATS vendor score, a qualification check or a hiring prediction. Add missing terms only when they accurately describe your experience.</div>';
-}
-document.getElementById('runAts').onclick=analyzeAts;
-function eligibilityFor(job){
- const p=state.profile,d=(job.description||'').toLowerCase(),checks=[],fails=[];
- const type=(job.jobType||'').toLowerCase();
- if(type&&p.opportunityType){
-  const wantsIntern=p.opportunityType.toLowerCase().includes('internship'),wantsFull=p.opportunityType.toLowerCase().includes('placement');
-  if((type.includes('intern')&&!wantsIntern)||(type.includes('full')&&!wantsFull)){fails.push('Opportunity type differs from your preference')}else checks.push('Opportunity type reviewed');
- }
- const yearRule=d.match(/(?:class of|graduating in|graduation year|batch of)\s*(20\d{2})(?:\s*(?:-|to)\s*(20\d{2}))?/i);
- if(yearRule&&p.graduationYear){const y=Number(p.graduationYear),a=Number(yearRule[1]),b=Number(yearRule[2]||yearRule[1]);if(y<a||y>b)fails.push('Graduation year does not match stated cohort');else checks.push('Graduation cohort matches')}
- const cgpaRule=d.match(/(?:minimum|min\.?|at least)\s*(?:cgpa|gpa)?\s*[:>=]?\s*(\d(?:\.\d{1,2})?)/i)||d.match(/(?:cgpa|gpa)\s*(?:of|:|>=|at least)\s*(\d(?:\.\d{1,2})?)/i);
- if(cgpaRule&&p.cgpa){const need=Number(cgpaRule[1]),have=Number(p.cgpa);if(Number.isFinite(have)){if(have<need)fails.push('CGPA is below the stated minimum');else checks.push('CGPA meets stated minimum')}}
- if(/no active backlogs|zero backlogs|no backlogs|backlogs? (?:are )?not allowed/i.test(d)&&p.backlogs!==''){if(Number(p.backlogs)>0)fails.push('Active backlogs conflict with stated requirement');else checks.push('Backlog requirement met')}
- const degreeRule=d.match(/\b(b\.?tech|b\.?e\.?|bachelor(?:'s)?|master(?:'s)?)\b/i);
- if(degreeRule&&p.course){const courseKey=p.course.toLowerCase().replace(/[^a-z]/g,''),degreeKey=degreeRule[1].toLowerCase().replace(/[^a-z]/g,'');if(courseKey.includes(degreeKey)||degreeKey.includes(courseKey))checks.push('Degree keyword matches');else fails.push('Degree keyword may not match')}
- return {status:fails.length?'Potential mismatch':checks.length?'Likely eligible':'Needs manual review',details:[...fails,...checks].join(' · ')||'No explicit eligibility rule could be verified from the saved description.'};
-}
-function renderJobs(){
- const q=(document.getElementById('jobSearch').value||'').toLowerCase(),status=document.getElementById('jobFilter').value,typeFilter=document.getElementById('jobTypeFilter').value,availability=document.getElementById('jobAvailabilityFilter').value;
- const arr=state.jobs.filter(j=>(status==='all'||j.status===status)&&(availability==='all'||(availability==='unchecked'?!j.availabilityStatus:j.availabilityStatus===availability))&&(!q||[j.title,j.company,j.location,j.description,j.jobType].join(' ').toLowerCase().includes(q))&&(typeFilter==='all'||(j.jobType||'').toLowerCase().includes(typeFilter)));
- const profileEvidence=[state.profile.skills,state.profile.experience,...state.projects.map(p=>p.name+' '+p.detail),...state.education.map(e=>e.degree+' '+e.detail)].join(' ');
- document.getElementById('jobsTable').innerHTML=arr.map(j=>{const fit=eligibilityFor(j),skillFit=analyseJobDescription(j.description,profileEvidence),skillCount=skillFit.found.length+skillFit.missing.length,skillPercent=skillCount?Math.round(skillFit.found.length/skillCount*100):null,source=j.source==='Jobicy'?'Jobicy · '+(j.lastChecked?new Date(j.lastChecked).toLocaleDateString():'feed'):j.source||'Manual';return '<tr><td><b>'+esc(j.title)+'</b><br><span class="muted tiny">'+esc(j.company)+'</span>'+(j.publishedAt?'<br><span class="tiny muted">Published: '+esc(new Date(j.publishedAt).toLocaleDateString())+'</span>':'')+'</td><td>'+esc(j.location||'—')+'<br><span class="tiny muted">'+esc(j.jobType||'Type not listed')+(j.jobLevel?' · '+esc(j.jobLevel):'')+'</span>'+(j.salary?'<br><span class="tiny muted">'+esc(j.salary)+'</span>':'')+'</td><td><span class="pill '+(fit.status==='Likely eligible'?'good':fit.status==='Potential mismatch'?'warn':'')+'" title="'+esc(fit.details)+'">'+esc(fit.status)+'</span></td><td>'+(skillPercent===null?'<span class="tiny muted">No skill signals</span>':'<span class="pill">'+skillPercent+'% match</span><br><span class="tiny muted">'+skillFit.missing.length+' potential gaps</span>')+'</td><td>'+(safeHttpUrl(j.url)?'<a href="'+esc(safeHttpUrl(j.url))+'" target="_blank" rel="noopener noreferrer" style="color:#aab6ff">'+esc(source)+' ↗</a>':esc(source))+'</td><td><span class="pill">'+esc(j.status)+'</span></td><td><span class="pill '+(j.availabilityStatus==='active'?'good':j.availabilityStatus==='closed'?'warn':'')+'">'+esc(j.availabilityStatus?j.availabilityStatus[0].toUpperCase()+j.availabilityStatus.slice(1):'Not checked')+'</span>'+(j.statusCheckedAt?'<br><span class="tiny muted">'+esc(new Date(j.statusCheckedAt).toLocaleDateString())+'</span>':'')+'</td><td>'+esc(j.deadline||'—')+(j.followUpDate?'<br><span class="tiny muted">Follow up: '+esc(j.followUpDate)+'</span>':'')+'</td><td><button class="btn ghost small" data-edit-job="'+esc(j.id)+'">Edit</button> <button class="btn ghost small" data-delete-job="'+esc(j.id)+'">Delete</button></td></tr>'}).join('');
- document.getElementById('jobsEmpty').classList.toggle('hide',arr.length>0);
-}
-let jobFeedCursor=null,jobFeedParams='';
-async function fetchRemoteJobs(loadMore=false){
- const button=document.getElementById('fetchRemoteJobs'),more=document.getElementById('loadMoreJobs'),status=document.getElementById('feedStatus'),params=new URLSearchParams(loadMore&&jobFeedParams?jobFeedParams:{count:'100',industry:'engineering'});
- if(!loadMore){const geo=document.getElementById('feedGeo').value,query=document.getElementById('jobSearch').value.trim();if(geo)params.set('geo',geo);if(query)params.set('tag',query);jobFeedParams=params.toString();jobFeedCursor=null}
- if(loadMore&&jobFeedCursor)params.set('cursor',jobFeedCursor);
- button.disabled=true;more.disabled=true;button.textContent='Searching…';status.textContent='Checking Jobicy public remote-jobs feed…';
- try{
-  const cacheKey='apcp-jobicy-cache:'+params.toString();let data=null;
-  try{const cached=JSON.parse(sessionStorage.getItem(cacheKey)||'null');if(cached&&Date.now()-cached.savedAt<60000)data=cached.payload}catch{}
-  if(!data){
-   let lastRequest=0;try{lastRequest=Number(sessionStorage.getItem('apcp-jobicy-last-request')||0)}catch{}const wait=Math.max(0,1000-(Date.now()-lastRequest));
-   if(wait)await new Promise(resolve=>setTimeout(resolve,wait));
-   try{sessionStorage.setItem('apcp-jobicy-last-request',String(Date.now()))}catch{}
-   const response=await fetch('https://jobicy.com/api/jobs?'+params.toString(),{headers:{Accept:'application/json'}});
-   data=await response.json();if(!response.ok||data.success===false){const retry=response.headers.get('Retry-After');throw new Error((data.error||'Feed returned HTTP '+response.status)+(retry?'. Retry after '+retry+' seconds.':''))}
-   try{sessionStorage.setItem(cacheKey,JSON.stringify({savedAt:Date.now(),payload:data}))}catch{}
-  }
-  const seen=new Set(state.jobs.filter(j=>j.source==='Jobicy').map(j=>j.sourceId)),now=new Date().toISOString();let added=0;
-  for(const item of Array.isArray(data.jobs)?data.jobs:[]){
-   const sourceId=String(item.id??'');if(!sourceId||seen.has(sourceId))continue;
-   const url=safeHttpUrl(item.url);if(!url)continue;
-   const types=Array.isArray(item.jobType)?item.jobType.join(', '):String(item.jobType||'');
-   const salary=item.salaryMin||item.salaryMax?[item.salaryMin||'',item.salaryMax||''].filter(Boolean).join('–')+' '+String(item.salaryCurrency||'')+' '+String(item.salaryPeriod||''): '';
-   const description=String(item.jobExcerpt||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,1800);
-   state.jobs.unshift({id:'jobicy-'+sourceId,sourceId,source:'Jobicy',title:String(item.jobTitle||'Untitled role').slice(0,180),company:String(item.companyName||'Employer not listed').slice(0,160),location:String(item.jobGeo||'Remote'),url,description,status:'Interested',date:new Date().toLocaleDateString(),jobType:types,jobLevel:String(item.jobLevel||''),publishedAt:String(item.pubDate||''),lastChecked:now,salary,deadline:'',followUpDate:'',notes:''});
-   seen.add(sourceId);added++;
-  }
-  jobFeedCursor=data.nextCursor||null;more.classList.toggle('hide',!jobFeedCursor);
-  save();renderJobs();renderKanban();status.textContent='Feed checked '+new Date(now).toLocaleString()+'. '+added+' new listings added; '+(data.jobCount||0)+' returned by Jobicy. Listings are recent-feed results, not guaranteed open.';
-  if(!added)toast('No new listings found. Existing feed results were kept.');
-  else toast(added+' remote opportunities added');
- }catch(error){status.textContent='Remote feed unavailable: '+(error.message||'network or CORS error')+'. You can still add roles manually.';toast('Could not load remote feed')}
- finally{button.disabled=false;more.disabled=false;button.textContent='Find remote roles ↻'}
-}
-document.getElementById('fetchRemoteJobs').onclick=()=>fetchRemoteJobs(false);
-document.getElementById('loadMoreJobs').onclick=()=>fetchRemoteJobs(true);
-async function checkJobicyStatuses(){
- const button=document.getElementById('checkJobicyStatus'),status=document.getElementById('feedStatus'),records=state.jobs.filter(j=>j.source==='Jobicy'&&/^\d+$/.test(String(j.sourceId||'')));
- if(!records.length){status.textContent='No imported Jobicy listings are available to check yet.';return}
- button.disabled=true;button.textContent='Checking status…';let checked=0,active=0,closed=0,unknown=0;
- try{
-  for(let start=0;start<records.length;start+=100){
-   if(start)await new Promise(resolve=>setTimeout(resolve,1000));
-   const batch=records.slice(start,start+100),ids=batch.map(j=>j.sourceId).join(','),response=await fetch('https://jobicy.com/api/jobs/status?ids='+encodeURIComponent(ids),{headers:{Accept:'application/json'}});
-   let payload;try{payload=await response.json()}catch{throw new Error('Status service returned an unreadable response')}
-   if(!response.ok||payload.success===false)throw new Error(payload.error||'Status check returned HTTP '+response.status);
-   const results=Array.isArray(payload.jobs)?payload.jobs:[],byId=new Map(results.map(item=>[String(item.id),String(item.status||'unknown').toLowerCase()]));
-   for(const job of batch){const value=byId.get(String(job.sourceId))||'unknown';if(!['active','closed','unknown'].includes(value))continue;job.availabilityStatus=value;job.statusCheckedAt=new Date().toISOString();checked++;if(value==='active')active++;else if(value==='closed')closed++;else unknown++}
-  }
-  save();renderJobs();status.textContent='Jobicy status check complete: '+active+' active, '+closed+' closed, '+unknown+' unknown. Checked '+checked+' saved listings. This does not change your application stage.';toast('Listing availability updated');
- }catch(error){status.textContent='Status check incomplete: '+(error.message||'network or CORS error')+'. Existing availability labels were retained for unchecked records.';toast('Could not complete status check')}
- finally{button.disabled=false;button.textContent='Check Jobicy status'}
-}
-document.getElementById('checkJobicyStatus').onclick=checkJobicyStatuses;
-document.getElementById('jobSearch').oninput=renderJobs;document.getElementById('jobFilter').onchange=renderJobs;document.getElementById('jobTypeFilter').onchange=renderJobs;document.getElementById('jobAvailabilityFilter').onchange=renderJobs;
-function calendarEscape(value){return String(value||'').replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;')}
-function exportOpportunityCalendar(){
- const events=[];for(const job of state.jobs){for(const [field,label] of [['deadline','Application deadline'],['followUpDate','Application follow-up']]){const date=String(job[field]||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(date))continue;const next=new Date(date+'T00:00:00Z');if(Number.isNaN(next.getTime()))continue;const end=new Date(next.getTime()+86400000).toISOString().slice(0,10).replace(/-/g,'');events.push('BEGIN:VEVENT','UID:'+calendarEscape(job.id+'-'+field+'@ap-career-pilot'),'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'').replace(/Z$/,'Z'),'DTSTART;VALUE=DATE:'+date.replace(/-/g,''),'DTEND;VALUE=DATE:'+end,'SUMMARY:'+calendarEscape(label+': '+job.title+' — '+job.company),'DESCRIPTION:'+calendarEscape((job.notes||'')+(job.url?'\n'+job.url:'')),'END:VEVENT')}}
- if(!events.length){toast('Add a deadline or follow-up date before exporting');return}
- const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//AP CareerPilot//Opportunity Tracker//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH',...events,'END:VCALENDAR'].join('\r\n');const blob=new Blob([ics],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download='ap-careerpilot-opportunities.ics';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Calendar exported');
-}
-function reminderCandidates(){const today=new Date();today.setHours(0,0,0,0);const limit=new Date(today);limit.setDate(limit.getDate()+7);const items=[];for(const job of state.jobs){for(const [field,label] of [['deadline','Deadline'],['followUpDate','Follow-up']]){const date=String(job[field]||'');if(!/^\d{4}-\d{2}-\d{2}$/.test(date))continue;const due=new Date(date+'T00:00:00');if(Number.isNaN(due.getTime())||due>limit)continue;items.push({job,label,date,overdue:due<today})}}return items.sort((a,b)=>a.date.localeCompare(b.date))}
-document.getElementById('enableJobReminders').onclick=async()=>{if(!('Notification' in window)){document.getElementById('feedStatus').textContent='Browser notifications are not supported here. Export the calendar to use your device reminders.';return}try{const permission=await Notification.requestPermission();document.getElementById('feedStatus').textContent=permission==='granted'?'Browser reminders enabled while CareerPilot is open. Use Check reminders to review upcoming actions.': 'Notification permission was not granted. You can still export the calendar.'}catch{document.getElementById('feedStatus').textContent='Could not request notification permission. Calendar export remains available.'}};
-document.getElementById('checkJobReminders').onclick=()=>{const items=reminderCandidates(),status=document.getElementById('feedStatus');if(!items.length){status.textContent='No deadlines or follow-ups due in the next 7 days.';toast('No upcoming reminders');return}const overdue=items.filter(x=>x.overdue).length,summary=items.length+' upcoming application actions'+(overdue?' · '+overdue+' overdue':'');status.textContent=summary+'. Reminders are local to this browser and only checked while the app is open.';if('Notification' in window&&Notification.permission==='granted'){new Notification('AP CareerPilot reminders',{body:items.slice(0,5).map(x=>x.label+': '+x.job.title+' ('+x.date+')').join('\n')+(items.length>5?'\\n+'+(items.length-5)+' more':''),tag:'ap-careerpilot-reminders'})}toast(summary)};
-document.getElementById('exportJobCalendar').onclick=exportOpportunityCalendar;
-
-let editingJobId=null;
-function resetJobEditor(){editingJobId=null;for(const id of ['jTitle','jCompany','jLocation','jUrl','jDesc','jDeadline','jFollowUp','jNotes'])document.getElementById(id).value='';document.getElementById('jType').value='';document.getElementById('jStatus').value='Interested';document.getElementById('jobModalTitle').textContent='Add opportunity';document.getElementById('saveJob').textContent='Save opportunity'}
-document.getElementById('addJobBtn').onclick=()=>{resetJobEditor();document.getElementById('jobModal').classList.add('show')};document.getElementById('closeJob').onclick=()=>{resetJobEditor();document.getElementById('jobModal').classList.remove('show')};
-function openJobEditor(job){editingJobId=job.id;for(const [id,value] of Object.entries({jTitle:job.title,jCompany:job.company,jLocation:job.location,jUrl:job.url,jDesc:job.description,jType:job.jobType,jDeadline:job.deadline,jFollowUp:job.followUpDate,jNotes:job.notes,jStatus:job.status}))document.getElementById(id).value=value||'';document.getElementById('jobModalTitle').textContent='Edit opportunity';document.getElementById('saveJob').textContent='Update opportunity';document.getElementById('jobModal').classList.add('show')}
-document.getElementById('saveJob').onclick=()=>{const title=document.getElementById('jTitle').value.trim(),company=document.getElementById('jCompany').value.trim();if(!title||!company){toast('Add a job title and company');return}const url=document.getElementById('jUrl').value.trim();if(url&&!safeHttpUrl(url)){toast('Enter a valid http(s) URL');return}const record={id:editingJobId||Date.now().toString(),title,company,location:document.getElementById('jLocation').value.trim(),url,description:document.getElementById('jDesc').value.trim(),status:document.getElementById('jStatus').value,date:editingJobId?(state.jobs.find(j=>j.id===editingJobId)?.date||new Date().toLocaleDateString()):new Date().toLocaleDateString(),source:url?new URL(safeHttpUrl(url)).hostname.replace(/^www\./,''):'Manual',sourceId:'',jobType:document.getElementById('jType').value,jobLevel:'',publishedAt:'',lastChecked:'',salary:'',deadline:document.getElementById('jDeadline').value,followUpDate:document.getElementById('jFollowUp').value,notes:document.getElementById('jNotes').value.trim()};if(editingJobId){const index=state.jobs.findIndex(j=>j.id===editingJobId);if(index>=0)state.jobs[index]={...state.jobs[index],...record,source:state.jobs[index].source||record.source,sourceId:state.jobs[index].sourceId||'',jobLevel:state.jobs[index].jobLevel||'',publishedAt:state.jobs[index].publishedAt||'',lastChecked:state.jobs[index].lastChecked||'',salary:state.jobs[index].salary||''}}else state.jobs.unshift(record);editingJobId=null;save();renderJobs();renderKanban();document.getElementById('jobModal').classList.remove('show');resetJobEditor();toast('Opportunity saved')};
-document.addEventListener('click',e=>{if(e.target.dataset.deleteJob){state.jobs=state.jobs.filter(j=>j.id!==e.target.dataset.deleteJob);save();renderJobs();renderKanban()}if(e.target.dataset.editJob){const job=state.jobs.find(j=>j.id===e.target.dataset.editJob);if(job)openJobEditor(job)}});
-function renderKanban(){const stages=['Interested','Saved','Applied','Assessment','Interview','Offer','Rejected'];document.getElementById('kanban').innerHTML=stages.map(s=>'<div class="kanban-col"><div class="kanban-title"><span>'+s+'</span><span class="muted">'+state.jobs.filter(j=>j.status===s).length+'</span></div>'+state.jobs.filter(j=>j.status===s).map(j=>'<div class="job-card"><b>'+esc(j.title)+'</b><small>'+esc(j.company)+'</small>'+(j.deadline?'<small class="muted">Deadline: '+esc(j.deadline)+'</small>':'')+(j.followUpDate?'<small class="muted">Follow-up: '+esc(j.followUpDate)+'</small>':'')+(j.notes?'<small class="muted">Notes: '+esc(j.notes)+'</small>':'')+'<select data-stage="'+esc(j.id)+'">'+stages.map(v=>'<option '+(v===s?'selected':'')+'>'+v+'</option>').join('')+'</select></div>').join('')+'</div>').join('')}
-document.addEventListener('change',e=>{if(e.target.dataset.stage){const j=state.jobs.find(x=>x.id===e.target.dataset.stage);if(j){j.status=e.target.value;save();renderKanban()}}});
-document.getElementById('makeLetter').onclick=()=>{const p=state.profile,company=document.getElementById('cCompany').value.trim(),role=document.getElementById('cRole').value.trim(),why=document.getElementById('cWhy').value.trim(),evidence=document.getElementById('cEvidence').value.trim();if(!company||!role){toast('Add company and job title');return}const draft='Dear Hiring Team,\n\nI am writing to express my interest in the '+role+' opportunity at '+company+'. '+(why?'I am interested in this role because '+why+'.':'I would welcome the opportunity to contribute to your team and learn more about the work.')+'\n\n'+(evidence?'A relevant example from my background is '+evidence+'.':'My background includes '+(p.skills||'skills and projects relevant to this role')+'.')+'\n\nI would appreciate the opportunity to discuss how my skills and experience align with the requirements of this position. Thank you for your time and consideration.\n\nSincerely,\n'+(p.name||'[Your Name]');document.getElementById('letterOutput').value=draft;toast('Draft generated — review all details')};
-document.getElementById('copyLetter').onclick=()=>copyText(document.getElementById('letterOutput').value);
-function copyText(t){if(!t){toast('Nothing to copy');return}navigator.clipboard?.writeText(t).then(()=>toast('Copied')).catch(()=>toast('Clipboard permission unavailable'))}
-const questions={'Behavioural':['Tell me about a time you faced a difficult problem. How did you approach it?','Describe a situation where you had to learn something quickly.','Tell me about a time you received critical feedback. What changed afterward?'],'HR':['Walk me through your background and what you are looking for next.','Why are you interested in this role?','What is one strength you can demonstrate with an example?'],'Technical - Software':['Explain how you would debug a slow API endpoint.','What is the difference between an array and a linked list? When would you use each?','How would you design a simple URL shortener?'],'Data & Analytics':['How would you handle missing values in a dataset?','Explain the difference between precision and recall.','How would you validate a predictive model?'],'Project discussion':['Explain one project you built, the problem it solves and your contribution.','What was the hardest technical decision in your project?','If you had another week, what would you improve?']};
-const companyQuestions={
- Google:['Explain a data-structures or algorithms problem, your approach, complexity and edge cases.','Choose a project and defend every technical claim, assumption and design decision.','Describe how you would test and maintain a software feature after deployment.'],
- Microsoft:['Clarify an ambiguous coding problem, propose an approach, implement it and test boundary cases.','Compare two data structures for a workload and explain time/space trade-offs.','Design a small service and discuss reliability, security, scaling and failure handling.'],
- Amazon:['Describe a time you took ownership of a difficult problem and the measurable result you can verify.','Solve a coding problem aloud, including edge cases and tests for invalid input.','Tell me about a time you disagreed with a teammate or changed your approach after feedback.'],
- Meta:['Solve a coding problem, then improve its time and space complexity and validate the result.','Explain a project where you made a technical trade-off under time or resource constraints.','How would you test a feature that must work reliably for many different user inputs?'],
- Apple:['Explain a project you built and how you considered usability, quality and privacy.','Describe a technical detail you are particularly proud of and how you verified it.','How would you adapt your solution to a specific product team’s constraints?'],
- NVIDIA:['Describe a performance bottleneck you identified and how you measured whether your change helped.','Explain a systems or AI project, including the data flow, resource constraints and trade-offs.','How would you investigate a slow or unreliable compute-intensive workload?'],
- Adobe:['Walk through a project or portfolio piece and explain your personal contribution and design choices.','Describe how you balance product usability, implementation quality and delivery constraints.','Explain how you would test a complex feature before releasing it to users.'],
- Salesforce:['Choose a data structure for a real problem and explain the trade-offs and complexity.','Design a small service, covering API boundaries, data model, security and reliability.','Describe how you build quality into code through tests, reviews, logging and monitoring.'],
- IBM:['Explain how your skills map to a specific role requirement using a real project example.','Describe a technical challenge, the steps you took and the outcome using STAR.','How do you learn an unfamiliar technology and verify that your implementation works?'],
- Atlassian:['Explain a project end-to-end, including your contribution, architecture and lessons learned.','Describe how you would approach a timed coding assessment and verify edge cases.','Tell me about a time you collaborated, handled disagreement or improved a team process.']
-};
-function nextQuestion(){const cat=document.getElementById('iCategory').value,company=document.getElementById('iCompany').value;const pool=company?companyQuestions[company]:questions[cat];currentQuestion=pool[Math.floor(Math.random()*pool.length)];document.getElementById('questionBox').innerHTML='<strong>'+esc(currentQuestion)+'</strong><br><span class="tiny muted">'+(company?esc(company)+'-oriented practice prompt':'General '+esc(cat.toLowerCase())+' practice')+'. Use a specific, truthful example and explain your reasoning.</span>';document.getElementById('iAnswer').value=''}
-document.getElementById('newQuestion').onclick=nextQuestion;
-document.getElementById('saveAnswer').onclick=()=>{const answer=document.getElementById('iAnswer').value.trim(),company=document.getElementById('iCompany').value;if(!currentQuestion||!answer){toast('Generate a question and write your answer');return}state.practice.unshift({question:currentQuestion,answer,category:document.getElementById('iCategory').value,company,role:document.getElementById('iRole').value,date:new Date().toLocaleDateString()});save();renderPractice();toast('Practice answer saved')};
-function renderPractice(){document.getElementById('practiceHistory').innerHTML=state.practice.slice(0,8).map(x=>'<div class="list-row"><div><b class="tiny">'+esc(x.company?x.category+' · '+x.company:x.category)+'</b><div class="tiny muted">'+esc(x.question)+'</div></div><span class="pill good">'+esc(x.date)+'</span></div>').join('')||'<div class="empty">No saved practice answers yet.</div>'}
-
-const assessmentBank={
- Aptitude:[
-  {q:'A product costs ₹800 after a 20% discount. What was its marked price?',o:['₹960','₹1,000','₹1,040','₹1,200'],a:1,e:'800 is 80% of marked price, so 800 ÷ 0.8 = 1,000.'},
-  {q:'A train travels 180 km in 3 hours. What is its average speed?',o:['45 km/h','50 km/h','60 km/h','90 km/h'],a:2,e:'Average speed = distance ÷ time = 180 ÷ 3 = 60 km/h.'},
-  {q:'The average of 12, 18 and 24 is:',o:['16','18','20','22'],a:1,e:'(12 + 18 + 24) ÷ 3 = 18.'},
-  {q:'If 5 workers finish a task in 12 days, how many days would 10 workers take at the same rate?',o:['3','6','12','24'],a:1,e:'Total work is 5 × 12 = 60 worker-days; 60 ÷ 10 = 6 days.'},
-  {q:'A number increases from 80 to 100. What is the percentage increase?',o:['20%','25%','30%','40%'],a:1,e:'Increase = 20; (20 ÷ 80) × 100 = 25%.'},
-  {q:'A bag has 3 red and 2 blue balls. Probability of drawing a blue ball is:',o:['1/5','2/5','3/5','1/2'],a:1,e:'2 blue outcomes out of 5 total outcomes = 2/5.'}
- ],
- DSA:[
-  {q:'Which data structure follows LIFO?',o:['Queue','Stack','Linked list','Heap'],a:1,e:'A stack removes the most recently inserted item first (Last In, First Out).'},
-  {q:'What is the time complexity of binary search on a sorted array?',o:['O(1)','O(log n)','O(n)','O(n log n)'],a:1,e:'The search interval is halved at each step.'},
-  {q:'Which traversal of a BST returns keys in sorted order?',o:['Preorder','Postorder','Inorder','Level order'],a:2,e:'Inorder traversal visits left subtree, root, then right subtree.'},
-  {q:'Which structure is commonly used for BFS?',o:['Stack','Queue','Min heap','Hash set'],a:1,e:'BFS explores nodes level by level using a FIFO queue.'},
-  {q:'What is the worst-case search time in an unbalanced BST with n nodes?',o:['O(1)','O(log n)','O(n)','O(n log n)'],a:2,e:'A skewed BST can behave like a linked list.'},
-  {q:'Which technique is most suitable for shortest paths in an unweighted graph?',o:['DFS','BFS','Merge sort','Binary search'],a:1,e:'BFS discovers vertices in nondecreasing edge distance.'}
- ],
- 'CS Fundamentals':[
-  {q:'Which OS component decides which ready process gets CPU time?',o:['Compiler','Scheduler','Linker','Loader'],a:1,e:'The CPU scheduler selects a process from the ready queue.'},
-  {q:'Which SQL clause filters groups after aggregation?',o:['WHERE','ORDER BY','HAVING','DISTINCT'],a:2,e:'HAVING filters grouped rows after GROUP BY aggregation.'},
-  {q:'Which protocol provides reliable, ordered byte-stream delivery?',o:['UDP','IP','TCP','DNS'],a:2,e:'TCP provides reliable, ordered delivery using acknowledgements and retransmission.'},
-  {q:'What does a primary key guarantee?',o:['Duplicate values','Unique, non-null row identity','Sorted rows','Encrypted values'],a:1,e:'A primary key uniquely identifies each row and cannot be NULL.'},
-  {q:'Which memory is typically volatile?',o:['SSD','ROM','RAM','Blu-ray'],a:2,e:'RAM loses its contents when power is removed.'},
-  {q:'What is the purpose of a deadlock-avoidance algorithm?',o:['Increase file size','Prevent unsafe resource allocation states','Encrypt processes','Remove all scheduling'],a:1,e:'Avoidance grants requests only when the resulting state remains safe.'}
- ]
-};
-let activeAssessment=null,assessmentTicker=null;
-function renderAssessments(){
- const h=state.assessmentHistory||[],avg=h.length?Math.round(h.reduce((n,x)=>n+x.score,0)/h.length):null;
- document.getElementById('assessmentCount').textContent=h.length+' attempts';
- document.getElementById('assessmentAttempts').textContent=h.length;
- document.getElementById('assessmentAverage').textContent=avg===null?'—':avg+'%';
- document.getElementById('assessmentHistory').innerHTML=h.slice(0,8).map(x=>'<div class="list-row"><div><b class="tiny">'+esc(x.category)+'</b><div class="tiny muted">'+esc(x.date)+' · '+Math.floor(x.durationSeconds/60)+'m '+(x.durationSeconds%60)+'s</div></div><span class="pill '+(x.score>=70?'good':'warn')+'">'+x.score+'% ('+x.correct+'/5)</span></div>').join('')||'<div class="empty">Your completed tests will appear here.</div>';
-}
-function finishAssessment(auto=false){
- if(!activeAssessment)return;
- if(assessmentTicker){clearInterval(assessmentTicker);assessmentTicker=null}
- const elapsed=Math.min(600,Math.round((Date.now()-activeAssessment.startedAt)/1000));
- const answers=[...document.querySelectorAll('[data-assessment-answer]:checked')];
- const correct=answers.filter(x=>Number(x.value)===activeAssessment.questions[Number(x.dataset.question)].a).length;
- const score=Math.round(correct/5*100);
- state.assessmentHistory.unshift({category:activeAssessment.category,correct,total:5,score,durationSeconds:elapsed,date:new Date().toLocaleDateString()});
- save();
- const explanations=activeAssessment.questions.map((q,i)=>'<div class="list-row"><div><b class="tiny">Q'+(i+1)+'. '+esc(q.q)+'</b><div class="tiny muted">'+esc(q.e)+'</div></div><span class="pill">'+(Number(document.querySelector('[data-assessment-answer][data-question="'+i+'"]:checked')?.value)===q.a?'Correct':'Answer: '+esc(q.o[q.a]))+'</span></div>').join('');
- document.getElementById('assessmentResult').classList.remove('hide');
- document.getElementById('assessmentResult').innerHTML='<strong>'+(auto?'Time is up. ':'')+'Result: '+correct+'/5 ('+score+'%)</strong><p class="tiny muted">Review the explanations below. This is a practice score, not a placement prediction.</p>'+explanations;
- document.getElementById('assessmentQuestions').querySelectorAll('input').forEach(x=>x.disabled=true);
- document.getElementById('submitAssessment').disabled=true;
- document.getElementById('startAssessment').disabled=false;
- activeAssessment=null;renderAssessments();toast('Practice test saved');
-}
-document.getElementById('startAssessment').onclick=()=>{
- if(assessmentTicker)clearInterval(assessmentTicker);
- const category=document.getElementById('assessmentCategory').value;
- const pool=assessmentBank[category];
- const questions=pool.slice(0,5);
- activeAssessment={category,questions,startedAt:Date.now()};
- document.getElementById('assessmentResult').classList.add('hide');
- document.getElementById('assessmentQuestions').innerHTML=questions.map((q,i)=>'<div class="list-row" style="display:block"><b class="tiny">Q'+(i+1)+'. '+esc(q.q)+'</b>'+q.o.map((o,j)=>'<label style="display:flex;gap:8px;align-items:center;margin:9px 0;font-size:12px"><input type="radio" name="assessment-'+i+'" data-assessment-answer data-question="'+i+'" value="'+j+'">'+esc(o)+'</label>').join('')+'</div>').join('');
- document.getElementById('startAssessment').disabled=true;document.getElementById('submitAssessment').disabled=false;
- const tick=()=>{if(!activeAssessment)return;const remaining=Math.max(0,600-Math.floor((Date.now()-activeAssessment.startedAt)/1000));document.getElementById('assessmentTimer').textContent=Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');if(!remaining)finishAssessment(true)};
- tick();assessmentTicker=setInterval(tick,1000);
-};
-document.getElementById('submitAssessment').onclick=()=>finishAssessment(false);
-
-document.getElementById('generateRoadmap').onclick=()=>{const role=document.getElementById('roadRole').value.trim()||state.profile.target||'Your target role',skills=(document.getElementById('roadSkills').value||state.profile.skills).toLowerCase(),hrs=+document.getElementById('roadHours').value;const common=['Read 5 job descriptions and list repeated requirements','Review core programming / domain fundamentals','Build one small project that demonstrates a target skill','Write a clear README and document your decisions','Practice explaining your project in a 3-minute walkthrough','Update your resume with verified project evidence','Complete two role-specific mock interviews','Review progress and choose the next skill gap'];const roleTasks=/frontend|web|react/.test(role.toLowerCase())?['Build a responsive accessible interface','Practice JavaScript, TypeScript and browser fundamentals','Learn API integration, state management and testing']: /data|analyst|science/.test(role.toLowerCase())?['Practice SQL joins, aggregation and window functions','Analyze a public dataset and explain findings','Build a reproducible Python data workflow']:['Practice DSA fundamentals and complexity analysis','Build a small end-to-end software project','Review databases, APIs, testing and Git workflows'];state.roadmap=[...roleTasks,...common].map((task,i)=>({id:i,task,done:false,week:Math.ceil((i+1)*hrs/5)}));state.roadRole=role;save();renderRoadmap();toast('Roadmap created')};
-function renderRoadmap(){document.getElementById('roadmapList').innerHTML=state.roadmap.map((x,i)=>'<div class="list-row"><label style="display:flex;gap:9px;align-items:flex-start;font-size:11px"><input type="checkbox" data-road="'+i+'" '+(x.done?'checked':'')+' style="accent-color:#80e4d5;margin-top:2px"><span style="'+(x.done?'text-decoration:line-through;color:#8290a8':'')+'">'+esc(x.task)+'</span></label><span class="pill">W'+x.week+'</span></div>').join('')||'<div class="empty">Generate a roadmap to create your learning checklist.</div>'}
-document.addEventListener('change',e=>{if(e.target.dataset.road!==undefined){state.roadmap[+e.target.dataset.road].done=e.target.checked;save();renderRoadmap()}});
-document.getElementById('buildPortfolio').onclick=()=>{const p=state.profile;if(!p.name){toast('Add your name in Master Profile first');return}const projectHtml=state.projects.map(x=>'<h4>'+esc(x.name)+'</h4><p>'+esc(x.detail)+'</p>'+(x.link?'<p>'+esc(x.link)+'</p>':'')).join('');const html='<h2>'+esc(p.name)+'</h2><p><b>'+esc(p.target||'Professional profile')+'</b></p><p>'+esc(p.location)+' · '+esc(p.email)+'</p><h4>About</h4><p>'+esc(p.summary||'Add a short factual summary in your profile.')+'</p><h4>Skills</h4><p>'+esc(p.skills)+'</p><h4>Projects</h4>'+projectHtml;document.getElementById('portfolioPreview').innerHTML=html;document.getElementById('portfolioText').value=[p.name,p.target,p.summary,'Skills: '+p.skills,...state.projects.map(x=>x.name+'\n'+x.detail+'\n'+x.link)].filter(Boolean).join('\n\n');toast('Portfolio content generated')};
-document.getElementById('copyPortfolio').onclick=()=>copyText(document.getElementById('portfolioText').value);
-let cloudClient=null,cloudClientPromise=null,cloudUser=null,cloudSyncBusy=false,cloudDirty=false;
-function renderCloudStatus(message){
- const status=document.getElementById('syncStatus');
- const signed=!!cloudUser;
- document.getElementById('googleLogin').classList.toggle('hide',signed);
- document.getElementById('cloudPush').classList.toggle('hide',!signed);
- document.getElementById('cloudRestore').classList.toggle('hide',!signed);
- document.getElementById('googleLogout').classList.toggle('hide',!signed);
- status.textContent=message||(signed?(cloudDirty?'Signed in as '+(cloudUser.email||'Google user')+'. Local changes are not uploaded yet.':'Signed in as '+(cloudUser.email||'Google user')+'. Upload or restore your private cloud backup when ready.'):'Not signed in. Local mode is active.');
-}
-function cloudSnapshot(value){const snapshot=normalizeState(value);snapshot.settings={supabaseUrl:'',supabaseKey:'',cloudDisabled:true};return snapshot}
-async function getCloudClient(){
- const {supabaseUrl,supabaseKey}=state.settings;
- if(!supabaseUrl||!supabaseKey||state.settings.cloudDisabled)throw new Error('Cloud backup is disabled. Save a Supabase project URL and publishable key first.');
- if(!cloudClient){
-  if(!cloudClientPromise)cloudClientPromise=(async()=>{
-   const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
-   const client=createClient(supabaseUrl,supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-   client.auth.onAuthStateChange((_event,session)=>{cloudUser=session?.user||null;renderCloudStatus()});
-   return client;
-  })().catch(error=>{cloudClientPromise=null;throw error});
-  cloudClient=await cloudClientPromise;
- }
- return cloudClient;
-}
-async function initCloudAuth(){
- if(state.settings.cloudDisabled||!state.settings.supabaseUrl||!state.settings.supabaseKey){cloudUser=null;renderCloudStatus('Local-only mode is active. Cloud backup is disabled.');return}
- try{const client=await getCloudClient();const {data,error}=await client.auth.getSession();if(error)throw error;cloudUser=data.session?.user||null;renderCloudStatus()}
- catch(error){renderCloudStatus('Cloud connection unavailable: '+(error.message||'check the project configuration'))}
-}
-function fillSettings(){document.getElementById('sUrl').value=state.settings.supabaseUrl||'';document.getElementById('sKey').value=state.settings.supabaseKey||'';renderCloudStatus()}
-document.getElementById('saveSupabase').onclick=async()=>{
- const url=document.getElementById('sUrl').value.trim().replace(/\/$/,''),key=document.getElementById('sKey').value.trim();
- if(url&&!/^https:\/\/[\w.-]+$/.test(url)){toast('Enter a valid Supabase project URL');return}
- if((url&&!key)||(!url&&key)){toast('Enter both project URL and publishable key');return}
- if(cloudClient){try{await cloudClient.auth.signOut()}catch{}}
- cloudClient=null;cloudClientPromise=null;cloudUser=null;
- state.settings.supabaseUrl=url;state.settings.supabaseKey=key;state.settings.cloudDisabled=!url&&!key;
- save();await initCloudAuth();toast('Configuration saved');
-};
-document.getElementById('googleLogin').onclick=async()=>{
- try{const client=await getCloudClient();const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)throw error;renderCloudStatus('Redirecting to Google. Your local data will remain untouched until you choose Upload or Restore.')}
- catch(error){renderCloudStatus('Google sign-in unavailable: '+(error.message||'enable Google in Supabase Auth settings'));toast('Google sign-in failed: '+(error.message||'check Auth provider settings'))}
-};
-async function uploadCloudBackup(){
- if(cloudSyncBusy)return;cloudSyncBusy=true;
- try{
-  const client=await getCloudClient(),{data:{user},error:userError}=await client.auth.getUser();
-  if(userError)throw userError;if(!user)throw new Error('Sign in again before uploading');
-  cloudUser=user;
-  const {data:existing,error:readError}=await client.from('career_profiles').select('updated_at').eq('user_id',user.id).maybeSingle();
-  if(readError)throw readError;
-  if(existing&&!confirm('A cloud backup already exists. Replace it with the data from this device?'))return;
-  const {error}=await client.from('career_profiles').upsert({user_id:user.id,profile:cloudSnapshot(state),updated_at:new Date().toISOString()},{onConflict:'user_id'});
-  if(error)throw error;
-  cloudDirty=false;renderCloudStatus('Cloud backup uploaded successfully for '+(user.email||'this account')+'.');
-  toast('Cloud backup uploaded');
- }catch(error){renderCloudStatus('Cloud upload failed: '+(error.message||'try again'));toast('Cloud upload failed: '+(error.message||'check connection'))}
- finally{cloudSyncBusy=false}
-}
-async function restoreCloudBackup(){
- if(cloudSyncBusy)return;cloudSyncBusy=true;
- try{
-  const client=await getCloudClient(),{data:{user},error:userError}=await client.auth.getUser();
-  if(userError)throw userError;if(!user)throw new Error('Sign in again before restoring');
-  cloudUser=user;
-  const {data,error}=await client.from('career_profiles').select('profile,updated_at').eq('user_id',user.id).maybeSingle();
-  if(error)throw error;
-  if(!data){renderCloudStatus('No cloud backup exists for this account yet. Upload local data first.');return}
-  if(!confirm('Replace the data on this device with the cloud backup? Export a local JSON backup first if you need a copy.'))return;
-  const localSettings=state.settings;
-  state=normalizeState({...data.profile,settings:localSettings});
-  save();cloudDirty=false;fillProfile();renderResume();renderJobs();renderKanban();renderPractice();renderRoadmap();go('overview');
-  const stamp=data.updated_at?new Date(data.updated_at).toLocaleString():'unknown time';
-  renderCloudStatus('Cloud backup restored. Last cloud update: '+stamp+'.');
-  toast('Cloud backup restored');
- }catch(error){renderCloudStatus('Cloud restore failed: '+(error.message||'try again'));toast('Cloud restore failed: '+(error.message||'check connection'))}
- finally{cloudSyncBusy=false}
-}
-document.getElementById('cloudPush').onclick=uploadCloudBackup;
-document.getElementById('cloudRestore').onclick=restoreCloudBackup;
-document.getElementById('googleLogout').onclick=async()=>{
- try{if(cloudClient){const {error}=await cloudClient.auth.signOut();if(error)throw error}cloudUser=null;renderCloudStatus('Signed out. Your local data and cloud backup remain unchanged.');toast('Signed out')}
- catch(error){toast('Sign out failed: '+(error.message||'try again'))}
-};
-document.getElementById('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ap-careerpilot-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported')};
-document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!isRecord(x))throw new Error('Backup must be a JSON object');state=normalizeState(x);save();fillProfile();renderResume();renderJobs();renderKanban();renderPractice();renderRoadmap();go('overview');toast('Backup imported and checked')}catch{toast('Invalid backup file')}e.target.value=''};
-document.getElementById('clearData').onclick=()=>{if(confirm('Delete all AP CareerPilot data saved in this browser? This cannot be undone.')){localStorage.removeItem(KEY);state=structuredClone(defaults);save();go('overview');toast('Local data deleted')}};
-document.getElementById('themeBtn').onclick=()=>{document.body.classList.toggle('light');const light=document.body.classList.contains('light');document.getElementById('themeBtn').setAttribute('aria-pressed',String(light));document.body.style.setProperty('--bg',light?'#eef2fa':'#0b1020');document.body.style.setProperty('--panel',light?'#fff':'#111a2e');document.body.style.setProperty('--text',light?'#18233b':'#eef3ff');document.body.style.setProperty('--line',light?'#d6deec':'#24314b');document.body.style.setProperty('--muted',light?'#5f6d85':'#8d9ab4');toast(light?'Light palette':'Dark palette')};
-function init(){renderOverview();fillProfile();renderResume();renderJobs();renderKanban();renderPractice();renderRoadmap();fillSettings();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
-
-/* Resume Studio quality fixes: one canonical text representation, safe Word export and working controls. */
-function buildResumeText(){
- const p=state.profile,r=state.resume,out=[p.name,r.headline,[p.email,p.phone,p.location,p.linkedin,p.github].filter(Boolean).join(' | ')];
- const add=(heading,items)=>{const clean=items.filter(x=>String(x||'').trim());if(clean.length)out.push('',heading,...clean)};
- add('PROFESSIONAL SUMMARY',[r.summary]);
- add('EDUCATION',state.education.map(x=>[x.degree,x.school,x.year,x.detail].filter(Boolean).join(' | ')));
- add('PROJECTS',state.projects.map(x=>[x.name,x.detail,x.link].filter(Boolean).join(' | ')));
- add('EXPERIENCE',(p.experience||'').split('\n'));
- add('TECHNICAL SKILLS',[r.skills||p.skills]);
- add('CERTIFICATIONS',(p.certs||'').split('\n'));
- add('ADDITIONAL EVIDENCE',(r.details||'').split('\n'));
- return out.filter(x=>x!==undefined&&x!==null&&String(x).trim()!=='').join('\n');
-}
-function updateResumePreview(){
- state.resume={...state.resume,headline:document.getElementById('rHeadline').value,summary:document.getElementById('rSummary').value,skills:document.getElementById('rSkills').value,details:document.getElementById('rDetails').value,company:document.getElementById('rCompany').value,template:document.getElementById('rTemplate').value};
- const p=state.profile,r=state.resume,section=(h,html)=>html?'<h4>'+h+'</h4>'+html:'';
- const el=document.getElementById('resumePreview');el.className='resume-paper template-'+(r.template||'classic');
- el.innerHTML='<h2>'+esc(p.name||'Your Name')+'</h2>'+(r.headline?'<p><b>'+esc(r.headline)+'</b></p>':'')+'<p class="contact">'+[p.email,p.phone,p.location,p.linkedin,p.github].filter(Boolean).map(esc).join(' · ')+'</p>'+
- section('Professional Summary',r.summary?'<p>'+esc(r.summary)+'</p>':'')+
- section('Education',state.education.map(x=>'<p><b>'+esc(x.degree)+'</b> — '+esc(x.school)+' · '+esc(x.year)+(x.detail?'<br>'+esc(x.detail):'')+'</p>').join(''))+
- section('Projects',state.projects.map(x=>'<p><b>'+esc(x.name)+'</b>'+(x.link?' · '+esc(x.link):'')+(x.detail?'<br>'+esc(x.detail):'')+'</p>').join(''))+
- section('Experience',(p.experience||'').split('\n').filter(Boolean).map(x=>'<p>'+esc(x)+'</p>').join(''))+
- section('Technical Skills',r.skills?'<p>'+esc(r.skills)+'</p>':'')+
- section('Certifications',(p.certs||'').split('\n').filter(Boolean).map(x=>'<p>'+esc(x)+'</p>').join(''))+
- section('Additional Evidence',(r.details||'').split('\n').filter(Boolean).length?'<ul>'+(r.details||'').split('\n').filter(Boolean).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'');
- renderResumeQuality();
-}
-function resumeText(){updateResumePreview();return buildResumeText()}
-function downloadResumeFile(filename,type,content){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function resumeToRtf(value){let body=String(value).replace(/\\/g,'\\\\').replace(/{/g,'\\{').replace(/}/g,'\\}').replace(/\r?\n/g,'\\par\n');body=body.replace(/[^\x00-\x7F]/g,ch=>'\\u'+(ch.charCodeAt(0)>32767?ch.charCodeAt(0)-65536:ch.charCodeAt(0))+'?');return '{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Arial;}}\\f0\\fs20 '+body+'}'}
-document.getElementById('exportResumeRtf').onclick=()=>{downloadResumeFile('resume.rtf','application/rtf;charset=utf-8',resumeToRtf(resumeText()));toast('Word-compatible RTF exported')};
-document.querySelectorAll('#printResume,#printResumeTop').forEach(btn=>btn.onclick=()=>{updateResumePreview();window.print()});
-document.getElementById('deleteResumeVersion').onclick=()=>{const id=document.getElementById('resumeVersions').value;if(!id){toast('Select a saved version first');return}state.resumeVersions=(state.resumeVersions||[]).filter(v=>String(v.id)!==id);save();renderResumeVersions();toast('Saved version deleted')};
-document.addEventListener('input',e=>{if(['rHeadline','rSummary','rSkills','rDetails','rCompany','rTemplate','rTargetRole','rJobUrl','rJobDescription'].includes(e.target.id))updateResumePreview()});
-
-init();
-</script>
-</body></html>
+<script src="./js/resume-app.js"></script>
+</body>
+</html>
