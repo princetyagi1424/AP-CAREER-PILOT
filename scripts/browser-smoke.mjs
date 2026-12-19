@@ -147,6 +147,10 @@ export function createClient() {
   await page.locator('#saveJob').click();
   assert.ok((await page.locator('#jobsTable').innerText()).includes('Software Engineer'));
   assert.ok((await page.locator('#jobsTable').innerText()).includes('2026-12-25'));
+  await page.locator('#jobsTable [data-edit-job]').click();
+  await page.locator('#jNotes').fill('Updated placement officer follow-up.');
+  await page.locator('#saveJob').click();
+  assert.ok((await page.locator('#jobsTable').innerText()).includes('2026-12-25'));
   await page.locator('#nav [data-page="overview"]').click();
   assert.ok((await page.locator('#upcomingActions').innerText()).includes('Deadline'));
   assert.ok((await page.locator('#upcomingActions').innerText()).includes('Follow-up'));
@@ -155,6 +159,12 @@ export function createClient() {
   await page.locator('#jobsTable').getByText('Software Engineering Intern', { exact: false }).waitFor();
   assert.ok((await page.locator('#jobsTable').innerText()).includes('Example Remote'));
   assert.ok((await page.locator('#jobsTable').innerText()).includes('Likely eligible'));
+  await page.locator('#jobsTable tr').filter({ hasText: 'Example Remote' }).locator('[data-edit-job]').click();
+  await page.locator('#jNotes').fill('Check original Jobicy listing before applying.');
+  await page.locator('#saveJob').click();
+  const editedFeedJob = await page.evaluate(() => JSON.parse(localStorage.getItem('ap-career-pilot-v1') || '{}').jobs.find(job => job.sourceId === '987654'));
+  assert.equal(editedFeedJob.source, 'Jobicy', 'Editing an imported listing must preserve source attribution');
+  assert.equal(editedFeedJob.sourceId, '987654', 'Editing an imported listing must preserve its deduplication ID');
   await page.locator('#fetchRemoteJobs').click();
   assert.equal(await page.locator('#jobsTable tr').count(), 2, 'Repeated feed imports must deduplicate by source listing ID');
   await page.locator('#jobTypeFilter').selectOption('internship');
