@@ -19,7 +19,7 @@ A zero-required-spend, local-first career workspace for students and early-caree
 - Resume and profile content stays in browser local storage unless the user explicitly configures an external service.
 - Job descriptions and resume text are analysed locally in the browser; no third-party AI request is made by these features.
 - Local storage is device/browser-specific. Export a JSON backup before clearing browser data or changing devices.
-- Supabase Google OAuth is an optional experimental sign-in entry point. Cloud profile sync and protected cloud records are not implemented in this release.
+- Supabase Google OAuth is an optional experimental sign-in test only. It does not sync, back up or restore career data; the app remains local-first.
 - No paid AI API, auto-apply service or job scraping is used.
 
 ## Research integrity
@@ -36,6 +36,6 @@ Run `python -m http.server 4173` and open http://localhost:4173.
 See [docs/cloudflare-pages-deploy.md](docs/cloudflare-pages-deploy.md). For the Git-connected static deployment use production branch `main`, Framework preset **None**, no build command, and repository root as the output directory. Keep the Cloudflare account on Free; if the dashboard asks for a paid upgrade or payment method, stop.
 
 ## Validation
-Run `node scripts/check-app.mjs`. This static check validates embedded JavaScript syntax, required modules, selected research-integrity text and duplicate HTML IDs. It is not a browser end-to-end test. Mobile QA, browser interaction tests and exported-document inspection are still required before calling the product fully production-tested.
+Run `node scripts/check-app.mjs`. This static check validates embedded JavaScript syntax, required modules, selected research-integrity text, unique HTML IDs and key offline/privacy safeguards. It is not a browser end-to-end test. Mobile QA, browser interaction tests and exported-document inspection are still required before calling the product fully production-tested.
 
 See [docs/mnc-resume-research.md](docs/mnc-resume-research.md), [docs/research-and-decisions.md](docs/research-and-decisions.md), and [docs/implementation-status.md](docs/implementation-status.md).
