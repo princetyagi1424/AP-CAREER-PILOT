@@ -229,7 +229,16 @@ export function createClient() {
   await page.locator('#saveAnswer').click();
   assert.ok((await page.locator('#practiceHistory').innerText()).includes('Microsoft'));
 
-  await page.locator('#nav [data-page="roadmap"]').click();
+  await page.locator('#nav [data-page="assessments"]').click();
+  await page.locator('#assessmentCategory').selectOption('Aptitude');
+  await page.locator('#startAssessment').click();
+  assert.equal(await page.locator('[data-assessment-answer]').count(), 25);
+  await page.locator('[data-assessment-answer][data-question="0"][value="1"]').check();
+  await page.locator('#submitAssessment').click();
+  assert.ok((await page.locator('#assessmentResult').innerText()).includes('Result: 1/5 (20%)'));
+  assert.equal(await page.locator('#assessmentAttempts').innerText(), '1');
+  assert.ok((await page.locator('#assessmentHistory').innerText()).includes('Aptitude'));
+    await page.locator('#nav [data-page="roadmap"]').click();
   await page.locator('#roadRole').fill('Frontend Engineer');
   await page.locator('#generateRoadmap').click();
   assert.ok(await page.locator('#roadmapList .list-row').count() > 0);
