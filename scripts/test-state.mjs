@@ -13,7 +13,7 @@ const malformed = {
   education: null,
   projects: [{ name: 'Portfolio', link: 'javascript:alert(1)', detail: '<script>bad</script>' }, null],
   resume: { template: 'unknown', headline: 42 },
-  resumeVersions: [{ id: 10, name: 'Version', template: 'broken', resume: { headline: 'Safe' } }],
+  resumeVersions: [{ id: 10, name: 'Version', template: 'broken', resume: { headline: 'Safe' } }, { id: '\" onmouseover=\"alert(1)', name: 'Unsafe ID' }],
   jobs: [
     { id: 1, title: 'Unsafe job', company: 'Example', url: 'javascript:alert(1)', status: 'Unknown' },
     { id: '2', title: 'Safe job', company: 'Example', url: 'https://example.com/jobs/1', status: 'Applied' }
@@ -34,6 +34,7 @@ assert.equal(result.jobs[0].status, 'Interested', 'Unknown pipeline stages must 
 assert.equal(result.jobs[1].url, 'https://example.com/jobs/1', 'Valid HTTPS job links must survive');
 assert.equal(result.jobs[1].status, 'Applied', 'Valid pipeline stages must survive');
 assert.equal(result.resumeVersions[0].template, 'classic', 'Saved versions must validate templates');
+assert.equal(result.resumeVersions.length, 1, 'Malformed saved-resume identifiers must be dropped');
 assert.equal(result.settings.supabaseUrl, 'https://example.supabase.co', 'Supabase settings must be normalized to an HTTPS origin');
 assert.equal(vm.runInNewContext(source + '\nsafeHttpUrl("https://user:pass@example.com")', { URL }), '', 'URLs containing embedded credentials must be rejected');
 assert.equal(result.settings.supabaseKey, '', 'Non-string keys must be discarded');
