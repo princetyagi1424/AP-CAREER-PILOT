@@ -83,7 +83,7 @@
   <div class="card" style="margin-top:15px"><div class="section-head" style="margin-top:0"><h2>Experience & certifications</h2><span class="tiny muted">Leave empty if not applicable</span></div><div class="form-grid"><div class="field"><label>Experience (one entry per line)</label><textarea id="pExperience" placeholder="Role | Company | Dates | What you did"></textarea></div><div class="field"><label>Certifications (one per line)</label><textarea id="pCerts" placeholder="Certificate name | Issuer | Year"></textarea></div></div></div>
  </section>
  <section class="page" id="page-resume">
-  <div class="hero"><div><div class="eyebrow">Resume studio</div><h1>Make your experience readable.</h1><p class="sub">Generate an editable resume draft from your master profile. Review every line before using it.</p></div><button class="btn" id="printResume">Export / Save PDF ↗</button></div>
+  <div class="hero"><div><div class="eyebrow">Resume studio</div><h1>Make your experience readable.</h1><p class="sub">Generate an editable resume draft from your master profile. Review every line before using it.</p></div><button class="btn" id="printResumeTop">Export / Save PDF ↗</button></div>
   <div class="card" style="margin-bottom:15px"><div class="form-grid">
    <div class="field"><label>Target company</label><select id="rCompany"><option>General / All companies</option><option>Google</option><option>Microsoft</option><option>Amazon</option><option>Meta</option><option>Apple</option><option>NVIDIA</option><option>Adobe</option><option>Salesforce</option><option>IBM</option><option>Atlassian</option></select></div>
    <div class="field"><label>Resume layout</label><select id="rTemplate"><option value="classic">Classic ATS (recommended)</option><option value="compact">Compact one-page</option><option value="modern">Modern clean</option></select></div>
@@ -268,8 +268,8 @@ function resumeText(){updateResumePreview();return buildResumeText()}
 function downloadResumeFile(filename,type,content){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function resumeToRtf(value){let body=String(value).replace(/\\/g,'\\\\').replace(/{/g,'\\{').replace(/}/g,'\\}').replace(/\r?\n/g,'\\par\n');body=body.replace(/[^\x00-\x7F]/g,ch=>'\\u'+(ch.charCodeAt(0)>32767?ch.charCodeAt(0)-65536:ch.charCodeAt(0))+'?');return '{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Arial;}}\\f0\\fs20 '+body+'}'}
 document.getElementById('exportResumeRtf').onclick=()=>{downloadResumeFile('resume.rtf','application/rtf;charset=utf-8',resumeToRtf(resumeText()));toast('Word-compatible RTF exported')};
-document.querySelectorAll('#printResume').forEach(btn=>btn.onclick=()=>{updateResumePreview();window.print()});
-document.getElementById('deleteResumeVersion').onclick=()=>{const id=document.getElementById('resumeVersions').value;if(!id){toast('Select a saved version first');return}state.resumeVersions=(state.resumeVersions||[]).filter(v=>String(v.id)!==id);save();renderResumeVersions();toast('Saved version deleted')};
+document.querySelectorAll('#printResume,#printResumeTop').forEach(btn=>btn.onclick=()=>{updateResumePreview();window.print()});
+document.getElementById('deleteResumeVersion').onclick=()=>{const id=document.getElementById('resumeVersions').value;if(!id){toast('Select a saved version first');return}state.resumeVersions=(state.resumeVersions||[]).filter(v=>String(v.id)!==id);save();renderResumeVersions();toast('Saved version deleted')};\ndocument.addEventListener('input',e=>{if(['rHeadline','rSummary','rSkills','rDetails','rCompany','rTemplate'].includes(e.target.id))updateResumePreview()});
 
 init();
 </script>
