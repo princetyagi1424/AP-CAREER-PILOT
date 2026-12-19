@@ -39,6 +39,11 @@ assert.equal(enrichedJob.jobs[0].source, 'Jobicy', 'Imported job source must per
 assert.equal(enrichedJob.jobs[0].deadline, '2027-01-10', 'Application deadlines must persist');
 assert.equal(enrichedJob.jobs[0].followUpDate, '2027-01-12', 'Follow-up dates must persist');
 assert.equal(enrichedJob.jobs[0].sourceId, '987654', 'External source IDs must persist for deduplication');
+const checkedJob = vm.runInNewContext(source + '\\nnormalizeState({jobs:[{id:'jobicy-987654',title:'Role',company:'Example',source:'Jobicy',sourceId:'987654',availabilityStatus:'closed',statusCheckedAt:'2026-12-19T09:00:00Z'}]})', { URL });
+assert.equal(checkedJob.jobs[0].availabilityStatus, 'closed', 'Provider availability status must persist independently');
+assert.equal(checkedJob.jobs[0].statusCheckedAt, '2026-12-19T09:00:00Z', 'Provider status check timestamp must persist');
+const invalidAvailability = vm.runInNewContext(source + '\\nnormalizeState({jobs:[{id:'jobicy-2',title:'Role',company:'Example',availabilityStatus:'hired'}]})', { URL });
+assert.equal(invalidAvailability.jobs[0].availabilityStatus, '', 'Unknown provider availability values must be discarded');
 assert.equal(result.resumeVersions[0].template, 'classic', 'Saved versions must validate templates');
 assert.equal(result.resumeVersions.length, 1, 'Malformed saved-resume identifiers must be dropped');
 assert.equal(result.settings.supabaseUrl, 'https://example.supabase.co', 'Supabase settings must be normalized to an HTTPS origin');
