@@ -48,5 +48,14 @@ assert.deepEqual(Array.from(Object.keys(defaults.settings)).sort(), ['cloudDisab
 const localOnly = vm.runInNewContext(source + '\nnormalizeState({settings:{cloudDisabled:true,supabaseUrl:"",supabaseKey:""}})', { URL });
 assert.equal(localOnly.settings.supabaseUrl, '', 'Explicit local-only mode must stay disabled');
 assert.equal(localOnly.settings.supabaseKey, '', 'Explicit local-only mode must not restore cloud credentials');
+const cloudStart = html.indexOf('function cloudSnapshot(');
+const cloudEnd = html.indexOf('async function getCloudClient()', cloudStart);
+assert.ok(cloudStart >= 0 && cloudEnd > cloudStart, 'Cloud snapshot helper must exist');
+const cloudSource = html.slice(cloudStart, cloudEnd);
+const snapshot = vm.runInNewContext(source + '\\n' + cloudSource + '\\ncloudSnapshot({profile:{name:"Cloud User"},settings:{supabaseUrl:"https://example.supabase.co",supabaseKey:"public-key"}})', { URL });
+assert.equal(snapshot.profile.name, 'Cloud User', 'Cloud snapshot must preserve career data');
+assert.equal(snapshot.settings.supabaseUrl, '', 'Cloud snapshot must not store local project configuration');
+assert.equal(snapshot.settings.supabaseKey, '', 'Cloud snapshot must not store the public key');
+assert.equal(snapshot.settings.cloudDisabled, true, 'Cloud snapshot must restore without enabling a second local client');
 
 console.log('AP CareerPilot state tests passed (legacy/malformed backups, URL safety, typed fields and defaults).');
