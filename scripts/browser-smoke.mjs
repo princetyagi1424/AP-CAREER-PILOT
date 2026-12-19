@@ -177,12 +177,14 @@ export function createClient() {
   await page.locator('#pName').fill('Cloud Backup Source');
   await page.locator('#saveProfile').click();
   await page.locator('[data-page="settings"]').click();
+  assert.ok((await page.locator('#syncStatus').innerText()).includes('not uploaded yet'));
   await page.locator('#cloudPush').click();
   await page.waitForFunction(() => !!window.__mockSupabase?.row);
   const cloudRow = await page.evaluate(() => window.__mockSupabase.row);
   assert.equal(cloudRow.user_id, 'smoke-user');
   assert.equal(cloudRow.profile.profile.name, 'Cloud Backup Source');
   assert.equal(cloudRow.profile.settings.supabaseKey, '', 'Cloud backup must not include local project keys');
+  assert.ok(!(await page.locator('#syncStatus').innerText()).includes('not uploaded yet'), 'Successful upload must clear the unsynced state');
 
   await page.locator('[data-page="profile"]').click();
   await page.locator('#pName').fill('Local Overwrite');
