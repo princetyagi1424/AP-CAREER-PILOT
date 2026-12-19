@@ -10,6 +10,7 @@ A zero-required-spend, local-first career workspace for students and early-caree
 - Free public Jobicy remote-jobs feed with APAC/region filters, source attribution, checked timestamps, duplicate prevention and explainable eligibility heuristics
 - Job-description comparison using a curated technical-skill list and simple required/preferred/eligibility phrase detection
 - Transparent ATS-readiness checklist and keyword-overlap heuristic
+- Timed aptitude, DSA and core-CS practice tests with 5 questions per 10-minute attempt, answer explanations and local score history
 - Public-source MNC playbook for Google, Microsoft, Amazon, Meta, Apple, NVIDIA, Adobe, Salesforce, IBM and Atlassian
 - Manual job/opportunity capture and application pipeline
 - Evidence-grounded cover-letter draft, interview practice, roadmap and portfolio-copy generator
