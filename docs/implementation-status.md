@@ -1,49 +1,30 @@
 # Implementation status
 
-Updated: 18 December 2026
+Updated: 19 December 2026
 
-## Implemented and verified
-- Responsive dashboard and navigation
-- Local master profile with education, projects, skills, experience and certifications
-- Editable resume draft and browser print-to-PDF
-- Heuristic ATS checklist and JD keyword overlap
-- Manual job/opportunity entry, search, filters and status board
-- Cover-letter draft generation from user-provided evidence
-- Interview question practice and local answer history
-- Target-role roadmap checklist
-- Portfolio copy generator
-- Local JSON export/import and delete controls
-- Supabase project created in AP PROJECTS, Mumbai region, Free plan intent
-- Initial database migration applied successfully
-- RLS enabled on career profile, resume, opportunity and practice tables
-- App preconfigured with project URL and publishable key
-- Google OAuth entry point, session restoration and profile JSON cloud backup/sync code
-- Offline app-shell cache
-- Static JavaScript syntax validation
+## Implemented in this feature branch
+- Local-first dashboard, master profile, education/projects, manual opportunity tracker, cover-letter draft, interview practice, roadmap and portfolio-copy generator.
+- Ten-company MNC Playbook with official career portals and company-specific public-source guidance links.
+- Resume Studio with text-first preview, separate Education/Projects/Experience/Skills/Certifications sections, named local versions, version selection/deletion, print-to-PDF, plain text and Word-compatible RTF export.
+- Resume quality checklist for contact, headline, summary, education dates, projects, skills, links and evidence.
+- Curated technical-skill comparison against pasted job descriptions, with profile matches, potential gaps, and simple extraction of required/preferred/eligibility sentences.
+- Expanded static validation for inline JavaScript syntax, required features, unique IDs and research-integrity notice.
+- Local JSON backup/restore and browser-local storage.
 
-## Requires owner configuration / external deployment
-- Google OAuth Client ID and Client Secret must be created in the owner's Google Cloud Console and entered in Supabase Auth provider settings.
-- Cloudflare Pages Git integration must be connected by the owner in Cloudflare dashboard.
-- Verify live OAuth redirect URL after Pages deploy.
+## Important limits
+- PR #1 is still the integration route to main; production has not changed until it is merged and the hosting provider deploys main.
+- Static JavaScript syntax was checked using V8 compilation in this work session; the GitHub Actions run must still be checked after the latest commit.
+- No browser visual QA, mobile-device QA, accessibility audit or end-to-end test has been completed.
+- Print-to-PDF uses the browser print dialog. RTF is Word-compatible but is not native DOCX. PDF/DOCX import and native DOCX export are not implemented.
+- JD comparison uses a curated skill taxonomy and simple sentence rules. It can miss synonyms, negation, context, seniority and eligibility nuances; it is not semantic matching or an ATS parser.
+- ATS readiness is a local heuristic, not a vendor score or selection predictor.
+- No automated job feed, live job freshness checks, auto-apply, LinkedIn/GitHub import or candidate-resume dataset is implemented.
+- Supabase Google OAuth is a configuration/sign-in foundation only; cloud sync and protected cloud records are not implemented. Never expose service-role keys or OAuth client secrets in browser code.
+- Stay on Free tiers. No billing upgrade or paid API is part of the implementation.
 
-## Not yet implemented
-- Automated job feeds / company career-page connectors
-- Company intelligence and verified company research profiles
-- LinkedIn profile import/analyzer
-- GitHub project/repository analyzer
-- Resume PDF/DOCX import and DOCX export
-- Multiple resume templates, versions and per-job tailoring workflow
-- Interview scoring / audio-video simulation
-- Admin dashboard, analytics and production observability
-- Normalized cloud CRUD for the resumes, opportunities and interview history tables (current profile sync uses one RLS-protected JSONB profile row)
-
-## Next implementation order
-1. Finish Google OAuth provider setup and verify real sign-in.
-2. Connect GitHub repository to Cloudflare Pages Free and verify production deploy.
-3. Add permitted job feeds with attribution, deduplication and last-verified timestamps.
-4. Add company research, GitHub public profile analysis and manual LinkedIn analysis.
-5. Add resume import/export, multiple templates, versioning and job-specific tailoring.
-6. Add interview feedback and role-specific skill-gap analysis.
-7. Add automated end-to-end, accessibility and mobile tests.
-
-No paid provider is required. Do not enable billing or upgrade a service to overcome a free-tier limit.
+## Verification still required
+1. Confirm GitHub Actions static validation is green for the latest main-bound PR commit.
+2. Test navigation, profile CRUD, resume preview, version save/load/delete, JD analysis, RTF, PDF print, backup/restore and mobile layout in real browsers.
+3. Inspect RTF in Word/LibreOffice and extract text from a sample PDF to verify reading order.
+4. Add browser-based regression tests and accessibility checks.
+5. Only then describe the release as fully browser-tested.

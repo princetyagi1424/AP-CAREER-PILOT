@@ -1,62 +1,41 @@
 # AP CareerPilot
 
-A zero-required-spend career workspace for students and job seekers.
+A zero-required-spend, local-first career workspace for students and early-career applicants.
 
-## Included features
-- Master career profile: education, skills, experience, projects and certifications
-- Editable resume and browser print-to-PDF
-- Explainable ATS checklist and job-description keyword overlap
-- Manual job capture and application pipeline
-- Evidence-grounded cover-letter drafting
-- Interview question practice and saved answers
-- Role-based learning roadmap
-- Portfolio copy generator
-- Local JSON backup/restore
-- Supabase Google OAuth entry point and cloud profile backup/sync
-- Offline app-shell support
+## Features
+- Master profile for contact details, education, skills, experience and projects
+- Resume Studio with a text-first preview, job-specific metadata and local named versions
+- Browser print-to-PDF, plain-text and Word-compatible RTF export
+- Resume content-quality checklist (not an ATS score)
+- Job-description comparison using a curated technical-skill list and simple required/preferred/eligibility phrase detection
+- Transparent ATS-readiness checklist and keyword-overlap heuristic
+- Public-source MNC playbook for Google, Microsoft, Amazon, Meta, Apple, NVIDIA, Adobe, Salesforce, IBM and Atlassian
+- Manual job/opportunity capture and application pipeline
+- Evidence-grounded cover-letter draft, interview practice, roadmap and portfolio-copy generator
+- Local JSON backup/restore and offline app shell
 
-## Zero-cost design
-No paid AI API, payment gateway, paid domain, or paid hosting is required. The app works without AI. Local-first mode stores records in the browser. When the user signs in with Google after OAuth setup, the app backs up the career workspace to Supabase.
+## Privacy and cost
+- Core features run in the browser and do not require an AI API, paid service, billing upgrade or account.
+- Resume and profile content stays in browser local storage unless the user explicitly configures an external service.
+- Job descriptions and resume text are analysed locally in the browser; no third-party AI request is made by these features.
+- Local storage is device/browser-specific. Export a JSON backup before clearing browser data or changing devices.
+- Supabase Google OAuth is an optional experimental sign-in entry point. Cloud profile sync and protected cloud records are not implemented in this release.
+- No paid AI API, auto-apply service or job scraping is used.
 
-Cloud sync currently stores the application state in the authenticated user's `career_profiles` row. Other schema tables are reserved for future normalized modules. Export a JSON backup before clearing browser data or changing devices.
-
-The first release uses deterministic templates and heuristics. It does not fabricate work history, credentials, metrics, company facts, or job listings.
-
-## Supabase project
-- Project: **AP CareerPilot**
-- Organization: **AP PROJECTS**
-- Region: **ap-south-1 (Mumbai)**
-- Project ref: `bxumigrczxntqfaxdvob`
-- Plan intent: Free only; no billing upgrade.
-- The migration at `supabase/migrations/20261218000000_initial_schema.sql` has been applied.
-- Publishable key and URL are preconfigured in the app. Never put a service-role key in browser code.
-
-### Finish Google OAuth setup
-Google OAuth cannot be enabled without an OAuth Client ID and Client Secret owned by the project owner.
-
-1. In Google Cloud Console, create an OAuth client of type **Web application**.
-2. Add this Authorized redirect URI:
-   `https://bxumigrczxntqfaxdvob.supabase.co/auth/v1/callback`
-3. In Supabase Dashboard → Authentication → Sign In / Providers → Google, enable Google and paste the Client ID and Client Secret.
-4. Add your eventual Cloudflare Pages URL (and local development URL) to Supabase Authentication → URL Configuration → Redirect URLs.
-5. Save settings and test **Continue with Google**.
-
-Do not paste the Google Client Secret into the frontend or GitHub. Google Cloud may display quota notices; do not enable any paid services or billing.
-
-## Cloudflare Pages Free deployment
-See [docs/cloudflare-pages-deploy.md](docs/cloudflare-pages-deploy.md). Connect this GitHub repository, choose `main`, select Framework preset **None**, leave build command blank and set output directory to repository root. Do not add paid add-ons or billing.
+## Research integrity
+- Company playbook uses public career/interview guidance, not private successful-candidate resumes or unpublished recruiter scorecards.
+- Hiring processes vary by role, location, level and date. The live job description and recruiter instructions take precedence.
+- JD matching and ATS readiness are deterministic heuristics, not commercial ATS parsing, ranking, qualification checks or hiring predictions.
+- Missing keywords must never be added unless the applicant can substantiate them.
+- Do not fabricate skills, internships, awards, certifications, metrics, users or project impact.
 
 ## Run locally
-```bash
-python -m http.server 4173
-```
-Open http://localhost:4173.
+Run `python -m http.server 4173` and open http://localhost:4173.
 
-## Product limitations
-- Job discovery is manual in this release; no unauthorized scraping or auto-apply.
-- ATS output is a heuristic, not a proprietary ATS score or hiring prediction.
-- Company intelligence, automated job feeds, LinkedIn/GitHub analysis, DOCX import/export, multi-template resume versions, and interview scoring are future modules.
-- Cloud sync requires Google OAuth provider configuration before first sign-in.
-- Supabase Free has quotas and may pause inactive projects. Stay on $0 plan; stop rather than upgrade.
+## Cloudflare Pages Free deployment
+See [docs/cloudflare-pages-deploy.md](docs/cloudflare-pages-deploy.md). For the Git-connected static deployment use production branch `main`, Framework preset **None**, no build command, and repository root as the output directory. Keep the Cloudflare account on Free; if the dashboard asks for a paid upgrade or payment method, stop.
 
-See [docs/research-and-decisions.md](docs/research-and-decisions.md) and [docs/implementation-status.md](docs/implementation-status.md).
+## Validation
+Run `node scripts/check-app.mjs`. This static check validates embedded JavaScript syntax, required modules, selected research-integrity text and duplicate HTML IDs. It is not a browser end-to-end test. Mobile QA, browser interaction tests and exported-document inspection are still required before calling the product fully production-tested.
+
+See [docs/mnc-resume-research.md](docs/mnc-resume-research.md), [docs/research-and-decisions.md](docs/research-and-decisions.md), and [docs/implementation-status.md](docs/implementation-status.md).

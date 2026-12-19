@@ -13,6 +13,19 @@
 @media(max-width:1050px){.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.quick-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:720px){.app{grid-template-columns:1fr}.sidebar{position:fixed;left:-270px;width:252px;transition:.25s;box-shadow:var(--shadow)}.sidebar.open{left:0}.main{padding:18px 15px 40px}.mobile-menu{display:grid}.topbar{margin-bottom:22px}.hero{align-items:flex-start;flex-direction:column}.stats{gap:9px}.card{padding:15px}.stat-value{font-size:23px}.quick-grid,.three{grid-template-columns:1fr 1fr}.form-grid,.split{grid-template-columns:1fr}.kanban{grid-template-columns:repeat(4,190px)}}
 @media(max-width:420px){.quick-grid,.three{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat-foot{font-size:9px}}
+
+/* Resume Studio refinement */
+.resume-workspace{display:grid;grid-template-columns:minmax(320px,.9fr) minmax(360px,1.1fr);gap:18px;align-items:start}
+.resume-editor{display:grid;gap:13px}.resume-editor .field{margin:0}.resume-paper{background:#fff!important;color:#172033!important;border:1px solid #dbe2ee!important;border-radius:8px!important;box-shadow:0 14px 45px #0005!important;padding:34px 38px!important;min-height:720px!important;font-family:Arial,Helvetica,sans-serif!important;line-height:1.45!important;overflow-wrap:anywhere}
+.resume-paper h2{font:700 25px Arial,sans-serif!important;color:#111827!important;margin:0 0 3px!important;letter-spacing:.2px}
+.resume-paper h4{font:700 11px Arial,sans-serif!important;text-transform:uppercase!important;letter-spacing:1px!important;border-bottom:1px solid #9ca3af!important;color:#111827!important;margin:17px 0 7px!important;padding-bottom:4px!important}
+.resume-paper p,.resume-paper li{font:10.5px/1.45 Arial,sans-serif!important;color:#263244!important;margin:3px 0!important}
+.resume-paper ul{padding-left:17px!important;margin:5px 0!important}.resume-paper .contact{font-size:9px!important;color:#4b5563!important}
+.resume-paper.template-compact{padding:25px 29px!important}.resume-paper.template-modern{border-top:6px solid #344b79!important}
+.resume-toolbar{display:flex;flex-wrap:wrap;gap:8px}.resume-toolbar .btn{min-height:40px}
+.resume-tip{font-size:12px;color:var(--muted);line-height:1.6}
+@media(max-width:950px){.resume-workspace{grid-template-columns:1fr}.resume-paper{min-height:560px!important;padding:24px!important}}
+@media print{body *{visibility:hidden!important}.resume-paper,.resume-paper *{visibility:visible!important}.resume-paper{position:absolute!important;left:0!important;top:0!important;width:100%!important;min-height:0!important;border:0!important;box-shadow:none!important;border-radius:0!important;padding:12mm 14mm!important}.app{display:block!important}.sidebar,.topbar,.hero,.card:not(:has(#resumePreview)),#toast{display:none!important}@page{size:A4;margin:0}}
 </style>
 </head>
 <body>
@@ -24,6 +37,7 @@
   <button class="active" data-page="overview"><span class="ico">⌂</span>Overview</button>
   <button data-page="profile"><span class="ico">◉</span>Master profile</button>
   <button data-page="resume"><span class="ico">▤</span>Resume studio</button>
+  <button data-page="companies"><span class="ico">▣</span>MNC playbook</button>
   <button data-page="ats"><span class="ico">◎</span>ATS checker</button>
   <button data-page="jobs"><span class="ico">⌕</span>Job discovery</button>
   <button data-page="tracker"><span class="ico">▦</span>Application tracker</button>
@@ -69,9 +83,26 @@
   <div class="card" style="margin-top:15px"><div class="section-head" style="margin-top:0"><h2>Experience & certifications</h2><span class="tiny muted">Leave empty if not applicable</span></div><div class="form-grid"><div class="field"><label>Experience (one entry per line)</label><textarea id="pExperience" placeholder="Role | Company | Dates | What you did"></textarea></div><div class="field"><label>Certifications (one per line)</label><textarea id="pCerts" placeholder="Certificate name | Issuer | Year"></textarea></div></div></div>
  </section>
  <section class="page" id="page-resume">
-  <div class="hero"><div><div class="eyebrow">Resume studio</div><h1>Make your experience readable.</h1><p class="sub">Generate an editable resume draft from your master profile. Review every line before using it.</p></div><button class="btn" id="printResume">Export / Save PDF ↗</button></div>
-  <div class="grid two"><div class="card"><h2>Resume content</h2><div class="field"><label>Resume headline</label><input id="rHeadline" placeholder="e.g. Computer Science Student"></div><div class="field"><label>Summary</label><textarea id="rSummary" rows="4"></textarea></div><div class="field"><label>Skills</label><textarea id="rSkills" rows="3"></textarea></div><div class="field"><label>Projects / experience details</label><textarea id="rDetails" rows="7" placeholder="Add bullet points. Include only real work and measurable results you can verify."></textarea></div><button class="btn secondary" id="refreshResume">Update preview</button></div>
-   <div class="card"><div class="section-head" style="margin-top:0"><h2>Live preview</h2><span class="pill good">Editable draft</span></div><div id="resumePreview" class="resume-paper"></div></div></div>
+  <div class="hero"><div><div class="eyebrow">Resume studio</div><h1>Make your experience readable.</h1><p class="sub">Generate an editable resume draft from your master profile. Review every line before using it.</p></div><button class="btn" id="printResumeTop">Export / Save PDF ↗</button></div>
+  <div class="card" style="margin-bottom:15px"><div class="form-grid">
+   <div class="field"><label>Target company</label><select id="rCompany"><option>General / All companies</option><option>Google</option><option>Microsoft</option><option>Amazon</option><option>Meta</option><option>Apple</option><option>NVIDIA</option><option>Adobe</option><option>Salesforce</option><option>IBM</option><option>Atlassian</option></select></div>
+   <div class="field"><label>Resume layout</label><select id="rTemplate"><option value="classic">Classic ATS (recommended)</option><option value="compact">Compact one-page</option><option value="modern">Modern clean</option></select></div>
+   <div class="field"><label>Target role</label><input id="rTargetRole" placeholder="e.g. Software Engineer Intern"></div>
+   <div class="field"><label>Job description URL (optional)</label><input id="rJobUrl" placeholder="Paste official job posting URL"></div>
+  </div>
+  <div class="field"><label>Paste the exact job description</label><textarea id="rJobDescription" rows="5" placeholder="Paste responsibilities, required skills and qualifications. CareerPilot will compare this against your evidence."></textarea></div>
+  <div class="toolbar"><button class="btn" id="tailorResume">Analyze fit & tailor</button><button class="btn secondary" id="saveResumeVersion">Save resume version</button><button class="btn ghost" id="exportResumeText">Export plain text</button><button class="btn ghost" id="exportResumeRtf">Export Word-compatible RTF</button></div>
+  <div id="tailorResults" class="callout">Tailoring will reorder emphasis and identify gaps. It will not add skills, metrics or experience you have not supplied.</div>
+  <div class="field" style="margin-top:12px"><label>Saved versions</label><select id="resumeVersions"><option value="">No saved versions</option></select><button class="btn danger small" id="deleteResumeVersion" type="button">Delete selected version</button></div>
+ </div>
+  <div class="resume-workspace"><div class="card resume-editor"><h2>Build your resume</h2><p class="resume-tip">Use clear facts and evidence. Add one achievement or project contribution per bullet. The preview is text-based and designed for clean printing.</p><div class="field"><label>Resume headline</label><input id="rHeadline" placeholder="e.g. Computer Science Student"></div><div class="field"><label>Professional summary</label><textarea id="rSummary" rows="4"></textarea></div><div class="field"><label>Technical skills</label><textarea id="rSkills" rows="3"></textarea></div><div class="field"><label>Projects / experience details (one evidence point per line)</label><textarea id="rDetails" rows="9" placeholder="Action + technology + what you built/improved + verified result. Never invent numbers."></textarea></div><button class="btn secondary" id="refreshResume">Update preview</button></div>
+   <div class="card"><div class="section-head" style="margin-top:0"><h2>Live resume preview</h2><span class="pill good">Text-first</span></div><div class="resume-toolbar" style="margin-bottom:12px"><button class="btn" id="printResume">Print / Save PDF</button><button class="btn secondary" id="copyResumeText">Copy text</button></div><div id="resumePreview" class="resume-paper"></div><div class="section-head"><h2>Resume quality review</h2><span class="pill" id="resumeQualityCount">Not checked</span></div><div id="resumeQuality" class="list"><div class="empty">Complete your profile, then review missing evidence here.</div></div></div></div>
+ </section>
+ <section class="page" id="page-companies">
+  <div class="hero"><div><div class="eyebrow">Evidence-led company preparation</div><h1>MNC playbook</h1><p class="sub">Use official hiring guidance and the actual job description. These are preparation signals, not guaranteed selection criteria.</p></div></div>
+  <div class="callout"><strong>Research rule:</strong> CareerPilot does not claim access to private selected-candidate resumes or unpublished recruiter preferences. Company guidance varies by role, level, geography and team. Always verify the live job posting.</div>
+  <div class="grid three" id="companyCards" style="margin-top:15px"></div>
+  <div class="card" style="margin-top:15px"><h2>Role-specific evidence checklist</h2><div id="companyChecklist" class="list"></div></div>
  </section>
  <section class="page" id="page-ats">
   <div class="hero"><div><div class="eyebrow">Transparent resume analysis</div><h1>ATS compatibility check.</h1><p class="sub">A heuristic review of structure and job-description keywords—not an employer's actual ATS score or hiring prediction.</p></div><button class="btn" id="runAts">Analyze resume</button></div>
@@ -118,7 +149,7 @@
 <div class="toast" id="toast"></div>
 <script>
 const KEY='ap-career-pilot-v1';
-const defaults={profile:{name:'',email:'',phone:'',location:'',linkedin:'',github:'',target:'',level:'Student / Fresher',summary:'',skills:'',experience:'',certs:''},education:[],projects:[],resume:{headline:'',summary:'',skills:'',details:''},jobs:[],practice:[],roadmap:[],settings:{supabaseUrl:'',supabaseKey:''}};
+const defaults={profile:{name:'',email:'',phone:'',location:'',linkedin:'',github:'',target:'',level:'Student / Fresher',summary:'',skills:'',experience:'',certs:''},education:[],projects:[],resume:{headline:'',summary:'',skills:'',details:'',company:'General / All companies',template:'classic'},resumeVersions:[],jobs:[],practice:[],roadmap:[],settings:{supabaseUrl:'',supabaseKey:''}};
 let state=loadState(),currentQuestion='';
 state.settings=state.settings||{};
 state.settings.supabaseUrl=state.settings.supabaseUrl||'https://bxumigrczxntqfaxdvob.supabase.co';
@@ -127,7 +158,7 @@ function loadState(){try{return {...structuredClone(defaults),...JSON.parse(loca
 function save(){localStorage.setItem(KEY,JSON.stringify(state));renderOverview()}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
-function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+page).classList.add('active');document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.getElementById('crumb').textContent=page.charAt(0).toUpperCase()+page.slice(1);document.getElementById('sidebar').classList.remove('open');if(page==='profile')fillProfile();if(page==='resume')renderResume();if(page==='jobs')renderJobs();if(page==='tracker')renderKanban();if(page==='interview')renderPractice();if(page==='settings')fillSettings()}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+page).classList.add('active');document.querySelectorAll('#nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.getElementById('crumb').textContent=page.charAt(0).toUpperCase()+page.slice(1);document.getElementById('sidebar').classList.remove('open');if(page==='profile')fillProfile();if(page==='resume')renderResume();if(page==='companies')renderCompanies();if(page==='jobs')renderJobs();if(page==='tracker')renderKanban();if(page==='interview')renderPractice();if(page==='settings')fillSettings()}
 document.getElementById('nav').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebar').classList.toggle('open');
@@ -144,8 +175,65 @@ document.getElementById('addProject').onclick=()=>{readProfile();state.projects.
 document.addEventListener('input',e=>{if(e.target.dataset.edu!==undefined)state.education[+e.target.dataset.edu][e.target.dataset.k]=e.target.value;if(e.target.dataset.proj!==undefined)state.projects[+e.target.dataset.proj][e.target.dataset.k]=e.target.value});
 document.addEventListener('click',e=>{if(e.target.dataset.removeEdu!==undefined){state.education.splice(+e.target.dataset.removeEdu,1);renderEducation()}if(e.target.dataset.removeProj!==undefined){state.projects.splice(+e.target.dataset.removeProj,1);renderProjects()}});
 function buildResumeText(){const p=state.profile,r=state.resume;return [p.name,r.headline,p.email,p.phone,p.location,p.linkedin,p.github,r.summary,r.skills,...state.education.map(x=>[x.degree,x.school,x.year,x.detail].filter(Boolean).join(' | ')),...state.projects.map(x=>[x.name,x.detail,x.link].filter(Boolean).join(' | ')),r.details,p.experience,p.certs].filter(Boolean).join('\n')}
-function renderResume(){const p=state.profile,r=state.resume;document.getElementById('rHeadline').value=r.headline||p.target||'';document.getElementById('rSummary').value=r.summary||p.summary||'';document.getElementById('rSkills').value=r.skills||p.skills||'';document.getElementById('rDetails').value=r.details||[...state.projects.map(x=>x.name+' — '+x.detail),p.experience,p.certs].filter(Boolean).join('\n');updateResumePreview()}
-function updateResumePreview(){state.resume={headline:document.getElementById('rHeadline').value,summary:document.getElementById('rSummary').value,skills:document.getElementById('rSkills').value,details:document.getElementById('rDetails').value};const p=state.profile,r=state.resume;const lines=r.details.split('\n').filter(Boolean);document.getElementById('resumePreview').innerHTML='<h2>'+esc(p.name||'Your Name')+'</h2><p><b>'+esc(r.headline)+'</b></p><p class="contact">'+[p.email,p.phone,p.location,p.linkedin,p.github].filter(Boolean).map(esc).join(' · ')+'</p>'+(r.summary?'<h4>Professional Summary</h4><p>'+esc(r.summary)+'</p>':'')+(state.education.length?'<h4>Education</h4>'+state.education.map(x=>'<p><b>'+esc(x.degree)+'</b> — '+esc(x.school)+' · '+esc(x.year)+'<br>'+esc(x.detail)+'</p>').join(''):'')+(r.details?'<h4>Experience & Projects</h4><ul>'+lines.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(r.skills?'<h4>Skills</h4><p>'+esc(r.skills)+'</p>':'')}
+
+// Company playbook is grounded in public company guidance; job descriptions always take precedence.
+const companyPlaybooks=[
+ {name:'Google',focus:'Public internship guidance is dated; use the exact current role, location and graduation eligibility. Be ready to substantiate every resume claim.',url:'https://careers.google.com/',source:'https://services.google.com/fh/files/misc/preparing_for_google_technical_internship_interviews.pdf',sourceLabel:'Technical internship guide (2018; historical) ',check:['Map each required qualification to a project, course or experience example.','Explain assumptions, problem-solving steps and technical trade-offs.','Be prepared to defend every listed language and project claim.']},
+ {name:'Microsoft',focus:'Official guidance highlights problem solving, design, coding quality and testing; the process varies by role.',url:'https://careers.microsoft.com/',source:'https://careers.microsoft.com/v2/global/en/hiring-tips/technical-interviewing',sourceLabel:'Technical interview guidance',check:['Clarify ambiguous requirements before coding.','Practise algorithms, data structures and complexity.','Test edge cases, boundaries, security and failure conditions.']},
+ {name:'Amazon',focus:'University SDE guidance describes coding assessments and workstyle evaluation; country and role affect the process.',url:'https://www.amazon.jobs/',source:'https://www.amazon.jobs/content/en/how-we-hire/university/sde-oa',sourceLabel:'University SDE assessment',check:['Prepare coding and core CS fundamentals.','Prepare authentic behavioural examples tied to Leadership Principles.','Check the actual assessment invitation for structure and timing.']},
+ {name:'Meta',focus:'A publicly available interview guide describes problem solving, coding and verification; the guide is not a current universal hiring policy.',url:'https://www.metacareers.com/',source:'https://d3no4ktch0fdq4.cloudfront.net/public/course/files/Meta_SWE_full_loop_guide.pdf',sourceLabel:'Public SWE interview guide (verify current role)',check:['Explain reasoning and compare alternative solutions.','Write executable, organized code and test edge cases.','Use the language in which you can demonstrate strongest problem-solving.']},
+ {name:'Apple',focus:'Team and role-specific requirements matter most. The public careers portal is the reliable starting point; no universal interview loop is claimed.',url:'https://www.apple.com/careers/',source:'https://www.apple.com/careers/',sourceLabel:'Official careers portal',check:['Tailor evidence to the exact team and posting.','Show your personal contribution to projects.','Verify location, degree and graduation requirements before applying.']},
+ {name:'NVIDIA',focus:'Match the exact software, systems, AI, hardware or performance scope. Do not add specialist skills without project evidence.',url:'https://www.nvidia.com/en-us/about-nvidia/careers/',source:'https://www.nvidia.com/en-us/about-nvidia/careers/',sourceLabel:'Official careers portal',check:['Identify the role domain before selecting projects.','Show measurable performance only when benchmarked.','Explain technical depth, design decisions and trade-offs.']},
+ {name:'Adobe',focus:'Adobe publishes a multi-step process with talent conversation, hiring-manager discussion and role-dependent assessments.',url:'https://careers.adobe.com/',source:'https://careers.adobe.com/us/en/hiring-process',sourceLabel:'How Adobe hires',check:['Tailor the application to the exact role.','Show work and impact; include GitHub or portfolio for technical roles.','Prepare for coding, system design or portfolio review when relevant.']},
+ {name:'Salesforce',focus:'Use the exact live posting and official careers portal. CareerPilot does not infer a universal entry-level interview rubric.',url:'https://careers.salesforce.com/',source:'https://careers.salesforce.com/',sourceLabel:'Official careers portal',check:['Match each required qualification with evidence.','Prepare examples of collaboration and customer impact.','Verify role level, location and degree eligibility.']},
+ {name:'IBM',focus:'IBM describes role-dependent coding, video and structured/behavioural assessments; process varies by region and role.',url:'https://www.ibm.com/careers/',source:'https://www.ibm.com/in-en/careers/application-process',sourceLabel:'Application steps and FAQs',check:['Prepare technical assessment in the language you know best.','Use specific behavioural examples and explain outcomes.','Check role-specific skills rather than generic company-wide lists.']},
+ {name:'Atlassian',focus:'Its early-career guide describes role-dependent coding assessments and craft-specific plus leadership/values interviews.',url:'https://www.atlassian.com/company/careers',source:'https://www.atlassian.com/company/careers/resources/applying/early-careers-interview-guide',sourceLabel:'Early careers interview guide',check:['Keep resume concise, tailored and reverse chronological.','Practise craft-specific questions and explain project decisions.','Prepare STAR examples and questions for the interview team.']}
+];
+function renderCompanies(){const el=document.getElementById('companyCards');if(!el)return;el.innerHTML=companyPlaybooks.map(c=>'<article class="card"><div class="eyebrow">Public-source playbook</div><h2>'+esc(c.name)+'</h2><p class="sub">'+esc(c.focus)+'</p><div class="toolbar"><a href="'+c.url+'" target="_blank" rel="noopener" style="color:#aab6ff;font-size:11px">Careers portal ↗</a><a href="'+c.source+'" target="_blank" rel="noopener" style="color:#73e3d1;font-size:11px">'+esc(c.sourceLabel)+' ↗</a></div></article>').join('');document.getElementById('companyChecklist').innerHTML=companyPlaybooks.map(c=>'<div class="list-row"><div><b>'+esc(c.name)+'</b><div class="tiny muted">'+c.check.map(esc).join(' · ')+'</div></div></div>').join('')}
+
+function renderResume(){const p=state.profile,r=state.resume;document.getElementById('rCompany').value=r.company||'General / All companies';document.getElementById('rTemplate').value=r.template||'classic';document.getElementById('rHeadline').value=r.headline||p.target||'';document.getElementById('rSummary').value=r.summary||p.summary||'';document.getElementById('rSkills').value=r.skills||p.skills||'';document.getElementById('rDetails').value=r.details||'';document.getElementById('rTargetRole').value=r.targetRole||p.target||'';document.getElementById('rJobUrl').value=r.jobUrl||'';document.getElementById('rJobDescription').value=r.jobDescription||'';updateResumePreview()}
+function updateResumePreview(){state.resume={...state.resume,headline:document.getElementById('rHeadline').value,summary:document.getElementById('rSummary').value,skills:document.getElementById('rSkills').value,details:document.getElementById('rDetails').value,company:document.getElementById('rCompany').value,template:document.getElementById('rTemplate').value,targetRole:document.getElementById('rTargetRole').value,jobUrl:document.getElementById('rJobUrl').value,jobDescription:document.getElementById('rJobDescription').value};const p=state.profile,r=state.resume;const lines=r.details.split('\n').filter(Boolean);document.getElementById('resumePreview').className='resume-paper template-'+(r.template||'classic');document.getElementById('resumePreview').innerHTML='<h2>'+esc(p.name||'Your Name')+'</h2><p><b>'+esc(r.headline)+'</b></p><p class="contact">'+[p.email,p.phone,p.location,p.linkedin,p.github].filter(Boolean).map(esc).join(' · ')+'</p>'+(r.summary?'<h4>Professional Summary</h4><p>'+esc(r.summary)+'</p>':'')+(state.education.length?'<h4>Education</h4>'+state.education.map(x=>'<p><b>'+esc(x.degree)+'</b> — '+esc(x.school)+' · '+esc(x.year)+'<br>'+esc(x.detail)+'</p>').join(''):'')+(r.details?'<h4>Experience & Projects</h4><ul>'+lines.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(r.skills?'<h4>Skills</h4><p>'+esc(r.skills)+'</p>':'')}
+
+function renderResumeQuality(){
+ const p=state.profile,r=state.resume;
+ const checks=[
+ ['Name and contact',!!(p.name&&p.email),'Add your full name and a professional email.'],
+ ['Phone or professional contact',!!(p.phone||p.linkedin),'Add a recruiter-friendly contact route.'],
+ ['Targeted headline',!!(r.headline||p.target),'State the role you are targeting.'],
+ ['Professional summary',!!(r.summary||p.summary),'Write 2–3 factual lines; avoid generic claims.'],
+ ['Education with dates',state.education.some(x=>x.degree&&x.school&&x.year),'Add degree, institution and expected graduation year.'],
+ ['Project evidence',state.projects.some(x=>x.name&&x.detail),'Describe what you personally built and the technologies used.'],
+ ['Technical skills',!!(r.skills||p.skills),'List only skills you can discuss in an interview.'],
+ ['Professional links',!!(p.github||p.linkedin),'Add a working GitHub, LinkedIn or portfolio URL.'],
+ ['Experience / leadership',!!(p.experience||p.certs||r.details),'Include verified experience, certifications or meaningful evidence; leave out if none.'],
+ ['Outcome and verification',/\\b(increased|reduced|improved|measured|users|tests|latency|accuracy|performance|deployed|implemented)\\b/i.test(buildResumeText()),'Where truthful, state an outcome or how you tested the work. Never invent metrics.']
+ ];
+ const done=checks.filter(x=>x[1]).length;
+ document.getElementById('resumeQualityCount').textContent=done+'/'+checks.length+' checks';
+ document.getElementById('resumeQuality').innerHTML=checks.map(x=>'<div class="list-row"><span class="tiny">'+esc(x[0])+'<br><span class="muted">'+esc(x[1]?'Looks present':x[2])+'</span></span><span class="pill '+(x[1]?'good':'warn')+'">'+(x[1]?'Present':'Review')+'</span></div>').join('')+'<p class="tiny muted">This is a content checklist, not an ATS score. A resume can be strong without every optional item.</p>';
+}
+function resumeText(){updateResumePreview();return buildResumeText()}
+const skillTaxonomy=['Java','Python','C','C++','JavaScript','TypeScript','SQL','HTML','CSS','React','Angular','Vue','Node.js','Express','Spring Boot','REST API','GraphQL','MongoDB','PostgreSQL','MySQL','Firebase','Supabase','AWS','Azure','GCP','Docker','Kubernetes','Git','GitHub','Linux','Data Structures','Algorithms','Object-Oriented Programming','OOP','System Design','Operating Systems','Computer Networks','DBMS','Machine Learning','Deep Learning','OpenCV','YOLO','Pandas','NumPy','TensorFlow','PyTorch','Unit Testing','Jest','Playwright','CI/CD','Agile','Microservices'];
+function analyseJobDescription(jd,evidence){
+ const norm=x=>String(x||'').toLowerCase().replace(/\s+/g,' ').trim();
+ const text=norm(jd),profile=norm(evidence);
+ const found=[],missing=[];
+ for(const term of skillTaxonomy){const t=norm(term);if(text.includes(t)){(profile.includes(t)?found:missing).push(term)}}
+ const sentences=jd.split(/[.\\n;]+/).map(x=>x.trim()).filter(Boolean);
+ const required=sentences.filter(x=>/\\b(required|must have|minimum qualification|basic qualification|you have|need to have)\\b/i.test(x)).slice(0,8);
+ const preferred=sentences.filter(x=>/\\b(preferred|nice to have|bonus|good to have|desirable)\\b/i.test(x)).slice(0,8);
+ const eligibility=sentences.filter(x=>/\\b(graduat|degree|bachelor|master|work authorization|visa|location|internship dates|expected to graduate)\\b/i.test(x)).slice(0,8);
+ return {found,missing,required,preferred,eligibility};
+}
+document.getElementById('tailorResume').onclick=()=>{updateResumePreview();const jd=document.getElementById('rJobDescription').value.trim();if(!jd){toast('Paste the exact job description first');return}const a=analyseJobDescription(jd,buildResumeText());const list=(xs)=>xs.length?'<ul>'+xs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="tiny muted">No clear items detected.</p>';document.getElementById('tailorResults').innerHTML='<strong>Role evidence comparison</strong><p class="tiny muted">Detected only '+(a.found.length+a.missing.length)+' known technical terms from a curated list. No ATS score is calculated.</p><h3>Evidence found in your profile ('+a.found.length+')</h3><div class="tag-list">'+a.found.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div><h3 style="margin-top:12px">Potential gaps to verify ('+a.missing.length+')</h3><div class="tag-list">'+a.missing.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div><h3 style="margin-top:12px">Required language in posting</h3>'+list(a.required)+'<h3>Preferred language</h3>'+list(a.preferred)+'<h3>Eligibility / education details to check</h3>'+list(a.eligibility)+'<p class="tiny muted">A missing term is not a recommendation to add it. Add it only if you can prove it. Check graduation year, location, degree, dates and work authorization against the actual posting.</p>';state.resume.company=document.getElementById('rCompany').value;save();toast('Job description analysed locally')};
+document.getElementById('saveResumeVersion').onclick=()=>{updateResumePreview();const name=prompt('Name this resume version (e.g. Amazon SDE Intern)');if(!name)return;state.resumeVersions=state.resumeVersions||[];state.resumeVersions.unshift({id:Date.now(),name,company:state.resume.company,template:state.resume.template,resume:{...state.resume},createdAt:new Date().toISOString()});save();renderResumeVersions();toast('Resume version saved locally')};
+function renderResumeVersions(){const sel=document.getElementById('resumeVersions');if(!sel)return;sel.innerHTML='<option value="">Select saved version</option>'+(state.resumeVersions||[]).map(v=>'<option value="'+v.id+'">'+esc(v.name)+'</option>').join('')}
+document.getElementById('resumeVersions').onchange=e=>{const v=(state.resumeVersions||[]).find(x=>String(x.id)===e.target.value);if(v){state.resume={...v.resume};renderResume();save();toast('Version loaded')}};
+document.getElementById('exportResumeText').onclick=()=>{const blob=new Blob([resumeText()],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='resume.txt';a.click();URL.revokeObjectURL(a.href);toast('Plain-text resume exported')};
+
+renderResumeVersions();
+document.getElementById('printResume').onclick=()=>{updateResumePreview();window.print()};
+document.getElementById('copyResumeText').onclick=async()=>{try{await navigator.clipboard.writeText(resumeText());toast('Resume text copied')}catch{toast('Clipboard unavailable; use Export plain text')}};
 document.getElementById('refreshResume').onclick=()=>{updateResumePreview();save();toast('Preview updated')};
 document.getElementById('printResume').onclick=()=>{updateResumePreview();const content=document.getElementById('resumePreview').innerHTML;const w=window.open('','_blank');if(!w){toast('Allow pop-ups to print');return}w.document.write('<html><head><title>Resume</title><style>body{font-family:Arial;padding:35px;color:#152033}h2{font-size:22px}h4{border-bottom:1px solid #ccd4df;padding-bottom:5px;margin-top:18px;font-size:11px;text-transform:uppercase}p,li{font-size:11px;line-height:1.5}.contact{color:#64748b;font-size:10px}</style></head><body>'+content+'</body></html>');w.document.close();w.focus();w.print()};
 document.getElementById('useResumeText').onclick=()=>{updateResumePreview();document.getElementById('atsResume').value=buildResumeText();toast('Resume text added')};
@@ -179,6 +267,42 @@ document.getElementById('importFile').onchange=async e=>{const f=e.target.files[
 document.getElementById('clearData').onclick=()=>{if(confirm('Delete all AP CareerPilot data saved in this browser? This cannot be undone.')){localStorage.removeItem(KEY);state=structuredClone(defaults);save();go('overview');toast('Local data deleted')}};
 document.getElementById('themeBtn').onclick=()=>{document.body.classList.toggle('light');const light=document.body.classList.contains('light');document.body.style.setProperty('--bg',light?'#eef2fa':'#0b1020');document.body.style.setProperty('--panel',light?'#fff':'#111a2e');document.body.style.setProperty('--text',light?'#18233b':'#eef3ff');document.body.style.setProperty('--line',light?'#d6deec':'#24314b');document.body.style.setProperty('--muted',light?'#5f6d85':'#8d9ab4');toast(light?'Light palette':'Dark palette')};
 function init(){renderOverview();fillProfile();renderResume();renderJobs();renderKanban();renderPractice();renderRoadmap();fillSettings();if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+
+/* Resume Studio quality fixes: one canonical text representation, safe Word export and working controls. */
+function buildResumeText(){
+ const p=state.profile,r=state.resume,out=[p.name,r.headline,[p.email,p.phone,p.location,p.linkedin,p.github].filter(Boolean).join(' | ')];
+ const add=(heading,items)=>{const clean=items.filter(x=>String(x||'').trim());if(clean.length)out.push('',heading,...clean)};
+ add('PROFESSIONAL SUMMARY',[r.summary]);
+ add('EDUCATION',state.education.map(x=>[x.degree,x.school,x.year,x.detail].filter(Boolean).join(' | ')));
+ add('PROJECTS',state.projects.map(x=>[x.name,x.detail,x.link].filter(Boolean).join(' | ')));
+ add('EXPERIENCE',(p.experience||'').split('\n'));
+ add('TECHNICAL SKILLS',[r.skills||p.skills]);
+ add('CERTIFICATIONS',(p.certs||'').split('\n'));
+ add('ADDITIONAL EVIDENCE',(r.details||'').split('\n'));
+ return out.filter(x=>x!==undefined&&x!==null&&String(x).trim()!=='').join('\n');
+}
+function updateResumePreview(){
+ state.resume={...state.resume,headline:document.getElementById('rHeadline').value,summary:document.getElementById('rSummary').value,skills:document.getElementById('rSkills').value,details:document.getElementById('rDetails').value,company:document.getElementById('rCompany').value,template:document.getElementById('rTemplate').value};
+ const p=state.profile,r=state.resume,section=(h,html)=>html?'<h4>'+h+'</h4>'+html:'';
+ const el=document.getElementById('resumePreview');el.className='resume-paper template-'+(r.template||'classic');
+ el.innerHTML='<h2>'+esc(p.name||'Your Name')+'</h2>'+(r.headline?'<p><b>'+esc(r.headline)+'</b></p>':'')+'<p class="contact">'+[p.email,p.phone,p.location,p.linkedin,p.github].filter(Boolean).map(esc).join(' · ')+'</p>'+
+ section('Professional Summary',r.summary?'<p>'+esc(r.summary)+'</p>':'')+
+ section('Education',state.education.map(x=>'<p><b>'+esc(x.degree)+'</b> — '+esc(x.school)+' · '+esc(x.year)+(x.detail?'<br>'+esc(x.detail):'')+'</p>').join(''))+
+ section('Projects',state.projects.map(x=>'<p><b>'+esc(x.name)+'</b>'+(x.link?' · '+esc(x.link):'')+(x.detail?'<br>'+esc(x.detail):'')+'</p>').join(''))+
+ section('Experience',(p.experience||'').split('\n').filter(Boolean).map(x=>'<p>'+esc(x)+'</p>').join(''))+
+ section('Technical Skills',r.skills?'<p>'+esc(r.skills)+'</p>':'')+
+ section('Certifications',(p.certs||'').split('\n').filter(Boolean).map(x=>'<p>'+esc(x)+'</p>').join(''))+
+ section('Additional Evidence',(r.details||'').split('\n').filter(Boolean).length?'<ul>'+(r.details||'').split('\n').filter(Boolean).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'');
+ renderResumeQuality();
+}
+function resumeText(){updateResumePreview();return buildResumeText()}
+function downloadResumeFile(filename,type,content){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function resumeToRtf(value){let body=String(value).replace(/\\/g,'\\\\').replace(/{/g,'\\{').replace(/}/g,'\\}').replace(/\r?\n/g,'\\par\n');body=body.replace(/[^\x00-\x7F]/g,ch=>'\\u'+(ch.charCodeAt(0)>32767?ch.charCodeAt(0)-65536:ch.charCodeAt(0))+'?');return '{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Arial;}}\\f0\\fs20 '+body+'}'}
+document.getElementById('exportResumeRtf').onclick=()=>{downloadResumeFile('resume.rtf','application/rtf;charset=utf-8',resumeToRtf(resumeText()));toast('Word-compatible RTF exported')};
+document.querySelectorAll('#printResume,#printResumeTop').forEach(btn=>btn.onclick=()=>{updateResumePreview();window.print()});
+document.getElementById('deleteResumeVersion').onclick=()=>{const id=document.getElementById('resumeVersions').value;if(!id){toast('Select a saved version first');return}state.resumeVersions=(state.resumeVersions||[]).filter(v=>String(v.id)!==id);save();renderResumeVersions();toast('Saved version deleted')};
+document.addEventListener('input',e=>{if(['rHeadline','rSummary','rSkills','rDetails','rCompany','rTemplate','rTargetRole','rJobUrl','rJobDescription'].includes(e.target.id))updateResumePreview()});
+
 init();
 </script>
 </body></html>
