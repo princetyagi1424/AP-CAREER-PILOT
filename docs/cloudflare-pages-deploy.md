@@ -6,11 +6,12 @@ This is a static site. The current release needs no build command, paid API, Wor
 1. Open Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git.
 2. Authorize GitHub and select `princetyagi1424/AP-CAREER-PILOT`.
 3. Production branch: `main`.
-4. Build command: leave blank (this repository is plain static HTML; no build step is required).
-5. Build output directory: `.` (repository root).
-6. Root directory: `/` (repository root).
-7. No environment variables are required for this static app.
-8. Deploy and retain the Free plan.
+4. Framework preset: **None**.
+5. Build command: leave blank (this repository is plain static HTML; no build step is required).
+6. Build output directory: `.` (repository root).
+7. Root directory: `/` (repository root).
+8. No environment variables are required for this static app.
+9. Deploy and retain the Free plan.
 
 Each push to `main` triggers deployment only when the Cloudflare Pages project is connected to this exact GitHub repository, `main` is selected as the production branch, and automatic production deployments are enabled. GitHub Actions validation does not itself deploy to Cloudflare.
 
