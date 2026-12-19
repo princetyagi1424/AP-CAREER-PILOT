@@ -5,6 +5,7 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const serviceWorker = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 const browserSmoke = readFileSync(new URL('./browser-smoke.mjs', import.meta.url), 'utf8');
 const headers = readFileSync(new URL('../_headers', import.meta.url), 'utf8');
+const migration = readFileSync(new URL('../supabase/migrations/20261218135136_initial_careerpilot_schema.sql', import.meta.url), 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/);
 if (!script) throw new Error('Inline application script not found');
 new vm.Script(script[1], { filename: 'index.html:inline-script' });
@@ -49,5 +50,13 @@ if (!browserSmoke.includes('serviceWorkers: \'block\'') || !browserSmoke.include
 }
 if (!headers.includes('Content-Security-Policy:') || !headers.includes("script-src 'self' 'unsafe-inline' https://esm.sh") || !headers.includes('X-Content-Type-Options: nosniff')) {
   throw new Error('Cloudflare Pages security headers must include the app CSP and MIME protection');
+}
+for (const table of ['career_profiles', 'career_resumes', 'career_opportunities', 'career_practice_sessions']) {
+  if (!migration.includes('create table if not exists public.' + table) || !migration.includes('alter table public.' + table + ' enable row level security')) {
+    throw new Error('Supabase migration must provision and protect ' + table);
+  }
+}
+if (!migration.includes('using ((select auth.uid()) = user_id)') || !migration.includes('with check ((select auth.uid()) = user_id)')) {
+  throw new Error('Supabase policies must scope both reads and writes to the authenticated user');
 }
 console.log('AP CareerPilot static checks passed (JS syntax, modules, unique IDs, privacy, accessibility and PWA update safeguards).');
