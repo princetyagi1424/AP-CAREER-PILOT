@@ -37,13 +37,16 @@ assert.equal(result.resumeVersions[0].template, 'classic', 'Saved versions must 
 assert.equal(result.resumeVersions.length, 1, 'Malformed saved-resume identifiers must be dropped');
 assert.equal(result.settings.supabaseUrl, 'https://example.supabase.co', 'Supabase settings must be normalized to an HTTPS origin');
 assert.equal(vm.runInNewContext(source + '\nsafeHttpUrl("https://user:pass@example.com")', { URL }), '', 'URLs containing embedded credentials must be rejected');
-assert.equal(result.settings.supabaseKey, '', 'Non-string keys must be discarded');
+assert.equal(result.settings.supabaseKey, 'sb_publishable_QhPCo1VVQAm22E8T7BwaSw_HomxT9Ns', 'Invalid keys must fall back to the public project key');
 assert.equal(result.roadmap[0].done, false, 'Only boolean completion flags may be imported');
 assert.equal(result.roadmap[0].week, 1, 'Roadmap weeks must be clamped to a positive range');
 assert.equal(result.schemaVersion, 2, 'Normalized state must carry a schema version');
 
 const defaults = vm.runInNewContext(source + '\nnormalizeState(null)', { URL });
 assert.equal(defaults.profile.level, 'Student / Fresher', 'Missing data must produce complete defaults');
-assert.deepEqual(Array.from(Object.keys(defaults.settings)).sort(), ['supabaseKey', 'supabaseUrl']);
+assert.deepEqual(Array.from(Object.keys(defaults.settings)).sort(), ['cloudDisabled', 'supabaseKey', 'supabaseUrl']);
+const localOnly = vm.runInNewContext(source + '\\nnormalizeState({settings:{cloudDisabled:true,supabaseUrl:"",supabaseKey:""}})', { URL });
+assert.equal(localOnly.settings.supabaseUrl, '', 'Explicit local-only mode must stay disabled');
+assert.equal(localOnly.settings.supabaseKey, '', 'Explicit local-only mode must not restore cloud credentials');
 
 console.log('AP CareerPilot state tests passed (legacy/malformed backups, URL safety, typed fields and defaults).');
