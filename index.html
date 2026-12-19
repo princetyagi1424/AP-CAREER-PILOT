@@ -330,9 +330,87 @@ function renderRoadmap(){document.getElementById('roadmapList').innerHTML=state.
 document.addEventListener('change',e=>{if(e.target.dataset.road!==undefined){state.roadmap[+e.target.dataset.road].done=e.target.checked;save();renderRoadmap()}});
 document.getElementById('buildPortfolio').onclick=()=>{const p=state.profile;if(!p.name){toast('Add your name in Master Profile first');return}const projectHtml=state.projects.map(x=>'<h4>'+esc(x.name)+'</h4><p>'+esc(x.detail)+'</p>'+(x.link?'<p>'+esc(x.link)+'</p>':'')).join('');const html='<h2>'+esc(p.name)+'</h2><p><b>'+esc(p.target||'Professional profile')+'</b></p><p>'+esc(p.location)+' · '+esc(p.email)+'</p><h4>About</h4><p>'+esc(p.summary||'Add a short factual summary in your profile.')+'</p><h4>Skills</h4><p>'+esc(p.skills)+'</p><h4>Projects</h4>'+projectHtml;document.getElementById('portfolioPreview').innerHTML=html;document.getElementById('portfolioText').value=[p.name,p.target,p.summary,'Skills: '+p.skills,...state.projects.map(x=>x.name+'\n'+x.detail+'\n'+x.link)].filter(Boolean).join('\n\n');toast('Portfolio content generated')};
 document.getElementById('copyPortfolio').onclick=()=>copyText(document.getElementById('portfolioText').value);
-function fillSettings(){document.getElementById('sUrl').value=state.settings.supabaseUrl||'';document.getElementById('sKey').value=state.settings.supabaseKey||''}
-document.getElementById('saveSupabase').onclick=()=>{const url=document.getElementById('sUrl').value.trim(),key=document.getElementById('sKey').value.trim();if(url&&!/^https:\/\/[\w.-]+$/.test(url)){toast('Enter a valid Supabase project URL');return}if((url&&!key)||(!url&&key)){toast('Enter both project URL and publishable key');return}state.settings.supabaseUrl=url;state.settings.supabaseKey=key;save();document.getElementById('syncStatus').textContent=url?'Configuration saved for experimental sign-in only. Career data is not synced.':'Local-only mode active.';toast('Configuration saved')}
-document.getElementById('googleLogin').onclick=async()=>{const {supabaseUrl,supabaseKey}=state.settings;if(!supabaseUrl||!supabaseKey){toast('Add your Supabase URL and publishable key first');return}try{const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');const client=createClient(supabaseUrl,supabaseKey);const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});if(error)throw error;document.getElementById('syncStatus').textContent='Redirecting to Google for sign-in only. No career data will sync.'}catch(e){toast('Google sign-in failed: '+(e.message||'check configuration'))}}
+let cloudClient=null,cloudUser=null,cloudSyncBusy=false;
+function renderCloudStatus(message){
+ const status=document.getElementById('syncStatus');
+ const signed=!!cloudUser;
+ document.getElementById('googleLogin').classList.toggle('hide',signed);
+ document.getElementById('cloudPush').classList.toggle('hide',!signed);
+ document.getElementById('cloudRestore').classList.toggle('hide',!signed);
+ document.getElementById('googleLogout').classList.toggle('hide',!signed);
+ status.textContent=message||(signed?'Signed in as '+(cloudUser.email||'Google user')+'. Upload or restore your private cloud backup when ready.':'Not signed in. Local mode is active.');
+}
+function cloudSnapshot(value){const snapshot=normalizeState(value);snapshot.settings={supabaseUrl:'',supabaseKey:'',cloudDisabled:true};return snapshot}
+async function getCloudClient(){
+ const {supabaseUrl,supabaseKey}=state.settings;
+ if(!supabaseUrl||!supabaseKey||state.settings.cloudDisabled)throw new Error('Cloud backup is disabled. Save a Supabase project URL and publishable key first.');
+ if(!cloudClient){
+  const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
+  cloudClient=createClient(supabaseUrl,supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  cloudClient.auth.onAuthStateChange((_event,session)=>{cloudUser=session?.user||null;renderCloudStatus()});
+ }
+ return cloudClient;
+}
+async function initCloudAuth(){
+ if(state.settings.cloudDisabled||!state.settings.supabaseUrl||!state.settings.supabaseKey){cloudUser=null;renderCloudStatus('Local-only mode is active. Cloud backup is disabled.');return}
+ try{const client=await getCloudClient();const {data,error}=await client.auth.getSession();if(error)throw error;cloudUser=data.session?.user||null;renderCloudStatus()}
+ catch(error){renderCloudStatus('Cloud connection unavailable: '+(error.message||'check the project configuration'))}
+}
+function fillSettings(){document.getElementById('sUrl').value=state.settings.supabaseUrl||'';document.getElementById('sKey').value=state.settings.supabaseKey||'';renderCloudStatus()}
+document.getElementById('saveSupabase').onclick=async()=>{
+ const url=document.getElementById('sUrl').value.trim().replace(/\/$/,''),key=document.getElementById('sKey').value.trim();
+ if(url&&!/^https:\/\/[\w.-]+$/.test(url)){toast('Enter a valid Supabase project URL');return}
+ if((url&&!key)||(!url&&key)){toast('Enter both project URL and publishable key');return}
+ if(cloudClient){try{await cloudClient.auth.signOut()}catch{}}
+ cloudClient=null;cloudUser=null;
+ state.settings.supabaseUrl=url;state.settings.supabaseKey=key;state.settings.cloudDisabled=!url&&!key;
+ save();await initCloudAuth();toast('Configuration saved');
+};
+document.getElementById('googleLogin').onclick=async()=>{
+ try{const client=await getCloudClient();const {error}=await client.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}});if(error)throw error;renderCloudStatus('Redirecting to Google. Your local data will remain untouched until you choose Upload or Restore.')}
+ catch(error){renderCloudStatus('Google sign-in unavailable: '+(error.message||'enable Google in Supabase Auth settings'));toast('Google sign-in failed: '+(error.message||'check Auth provider settings'))}
+};
+async function uploadCloudBackup(){
+ if(cloudSyncBusy)return;cloudSyncBusy=true;
+ try{
+  const client=await getCloudClient(),{data:{user},error:userError}=await client.auth.getUser();
+  if(userError)throw userError;if(!user)throw new Error('Sign in again before uploading');
+  cloudUser=user;
+  const {data:existing,error:readError}=await client.from('career_profiles').select('updated_at').eq('user_id',user.id).maybeSingle();
+  if(readError)throw readError;
+  if(existing&&!confirm('A cloud backup already exists. Replace it with the data from this device?'))return;
+  const {error}=await client.from('career_profiles').upsert({user_id:user.id,profile:cloudSnapshot(state),updated_at:new Date().toISOString()},{onConflict:'user_id'});
+  if(error)throw error;
+  renderCloudStatus('Cloud backup uploaded successfully for '+(user.email||'this account')+'.');
+  toast('Cloud backup uploaded');
+ }catch(error){renderCloudStatus('Cloud upload failed: '+(error.message||'try again'));toast('Cloud upload failed: '+(error.message||'check connection'))}
+ finally{cloudSyncBusy=false}
+}
+async function restoreCloudBackup(){
+ if(cloudSyncBusy)return;cloudSyncBusy=true;
+ try{
+  const client=await getCloudClient(),{data:{user},error:userError}=await client.auth.getUser();
+  if(userError)throw userError;if(!user)throw new Error('Sign in again before restoring');
+  cloudUser=user;
+  const {data,error}=await client.from('career_profiles').select('profile,updated_at').eq('user_id',user.id).maybeSingle();
+  if(error)throw error;
+  if(!data){renderCloudStatus('No cloud backup exists for this account yet. Upload local data first.');return}
+  if(!confirm('Replace the data on this device with the cloud backup? Export a local JSON backup first if you need a copy.'))return;
+  const localSettings=state.settings;
+  state=normalizeState({...data.profile,settings:localSettings});
+  save();fillProfile();renderResume();renderJobs();renderKanban();renderPractice();renderRoadmap();go('overview');
+  const stamp=data.updated_at?new Date(data.updated_at).toLocaleString():'unknown time';
+  renderCloudStatus('Cloud backup restored. Last cloud update: '+stamp+'.');
+  toast('Cloud backup restored');
+ }catch(error){renderCloudStatus('Cloud restore failed: '+(error.message||'try again'));toast('Cloud restore failed: '+(error.message||'check connection'))}
+ finally{cloudSyncBusy=false}
+}
+document.getElementById('cloudPush').onclick=uploadCloudBackup;
+document.getElementById('cloudRestore').onclick=restoreCloudBackup;
+document.getElementById('googleLogout').onclick=async()=>{
+ try{if(cloudClient){const {error}=await cloudClient.auth.signOut();if(error)throw error}cloudUser=null;renderCloudStatus('Signed out. Your local data and cloud backup remain unchanged.');toast('Signed out')}
+ catch(error){toast('Sign out failed: '+(error.message||'try again'))}
+};
 document.getElementById('exportData').onclick=()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ap-careerpilot-backup.json';a.click();URL.revokeObjectURL(a.href);toast('Backup exported')};
 document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!isRecord(x))throw new Error('Backup must be a JSON object');state=normalizeState(x);save();fillProfile();renderResume();renderJobs();renderKanban();renderPractice();renderRoadmap();go('overview');toast('Backup imported and checked')}catch{toast('Invalid backup file')}e.target.value=''};
 document.getElementById('clearData').onclick=()=>{if(confirm('Delete all AP CareerPilot data saved in this browser? This cannot be undone.')){localStorage.removeItem(KEY);state=structuredClone(defaults);save();go('overview');toast('Local data deleted')}};
