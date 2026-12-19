@@ -17,7 +17,7 @@ const required = [
   'skillTaxonomy', 'exportResumeRtf', 'resumeToRtf',
   'deleteResumeVersion', 'PROFESSIONAL SUMMARY', 'CERTIFICATIONS',
   'sourceLabel', 'containsTerm', 'companyQuestions', 'iCompany',
-  'normalizeState', 'safeHttpUrl', 'aria-live="polite"'
+  'normalizeState', 'safeHttpUrl', 'safeOriginUrl', 'aria-live="polite"'
 ];
 for (const label of required) {
   if (!html.includes(label)) throw new Error('Missing required module/control: ' + label);
