@@ -330,7 +330,7 @@ function renderRoadmap(){document.getElementById('roadmapList').innerHTML=state.
 document.addEventListener('change',e=>{if(e.target.dataset.road!==undefined){state.roadmap[+e.target.dataset.road].done=e.target.checked;save();renderRoadmap()}});
 document.getElementById('buildPortfolio').onclick=()=>{const p=state.profile;if(!p.name){toast('Add your name in Master Profile first');return}const projectHtml=state.projects.map(x=>'<h4>'+esc(x.name)+'</h4><p>'+esc(x.detail)+'</p>'+(x.link?'<p>'+esc(x.link)+'</p>':'')).join('');const html='<h2>'+esc(p.name)+'</h2><p><b>'+esc(p.target||'Professional profile')+'</b></p><p>'+esc(p.location)+' · '+esc(p.email)+'</p><h4>About</h4><p>'+esc(p.summary||'Add a short factual summary in your profile.')+'</p><h4>Skills</h4><p>'+esc(p.skills)+'</p><h4>Projects</h4>'+projectHtml;document.getElementById('portfolioPreview').innerHTML=html;document.getElementById('portfolioText').value=[p.name,p.target,p.summary,'Skills: '+p.skills,...state.projects.map(x=>x.name+'\n'+x.detail+'\n'+x.link)].filter(Boolean).join('\n\n');toast('Portfolio content generated')};
 document.getElementById('copyPortfolio').onclick=()=>copyText(document.getElementById('portfolioText').value);
-let cloudClient=null,cloudUser=null,cloudSyncBusy=false;
+let cloudClient=null,cloudClientPromise=null,cloudUser=null,cloudSyncBusy=false;
 function renderCloudStatus(message){
  const status=document.getElementById('syncStatus');
  const signed=!!cloudUser;
@@ -345,9 +345,13 @@ async function getCloudClient(){
  const {supabaseUrl,supabaseKey}=state.settings;
  if(!supabaseUrl||!supabaseKey||state.settings.cloudDisabled)throw new Error('Cloud backup is disabled. Save a Supabase project URL and publishable key first.');
  if(!cloudClient){
-  const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
-  cloudClient=createClient(supabaseUrl,supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-  cloudClient.auth.onAuthStateChange((_event,session)=>{cloudUser=session?.user||null;renderCloudStatus()});
+  if(!cloudClientPromise)cloudClientPromise=(async()=>{
+   const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2');
+   const client=createClient(supabaseUrl,supabaseKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+   client.auth.onAuthStateChange((_event,session)=>{cloudUser=session?.user||null;renderCloudStatus()});
+   return client;
+  })().catch(error=>{cloudClientPromise=null;throw error});
+  cloudClient=await cloudClientPromise;
  }
  return cloudClient;
 }
@@ -362,7 +366,7 @@ document.getElementById('saveSupabase').onclick=async()=>{
  if(url&&!/^https:\/\/[\w.-]+$/.test(url)){toast('Enter a valid Supabase project URL');return}
  if((url&&!key)||(!url&&key)){toast('Enter both project URL and publishable key');return}
  if(cloudClient){try{await cloudClient.auth.signOut()}catch{}}
- cloudClient=null;cloudUser=null;
+ cloudClient=null;cloudClientPromise=null;cloudUser=null;
  state.settings.supabaseUrl=url;state.settings.supabaseKey=key;state.settings.cloudDisabled=!url&&!key;
  save();await initCloudAuth();toast('Configuration saved');
 };
