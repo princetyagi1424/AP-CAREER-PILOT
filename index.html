@@ -163,7 +163,7 @@ function normalizeState(value){
  const jobs=normalizeRows(source.jobs,['id','title','company','location','url','description','status','date']).map(job=>({...job,url:safeHttpUrl(job.url),status:['Interested','Saved','Applied','Assessment','Interview','Offer','Rejected'].includes(job.status)?job.status:'Interested'}));
  const versions=Array.isArray(source.resumeVersions)?source.resumeVersions.slice(0,100).filter(isRecord).map(v=>({id:textValue(String(v.id??'')),name:textValue(v.name),company:textValue(v.company),template:['classic','compact','modern'].includes(v.template)?v.template:'classic',createdAt:textValue(v.createdAt),resume:{...defaults.resume,...(isRecord(v.resume)?Object.fromEntries(Object.keys(defaults.resume).map(k=>[k,textValue(v.resume[k])])):{})}})):[];
  const settings={...defaults.settings,...(isRecord(source.settings)?source.settings:{})};
- settings.supabaseUrl=safeHttpUrl(settings.supabaseUrl);settings.supabaseKey=textValue(settings.supabaseKey);
+ settings.supabaseUrl=safeHttpUrl(settings.supabaseUrl).replace(/\/$/,'');settings.supabaseKey=textValue(settings.supabaseKey);
  return {schemaVersion:2,profile,education:normalizeRows(source.education,['degree','school','year','detail']),projects:normalizeRows(source.projects,['name','link','detail']).map(p=>({...p,link:safeHttpUrl(p.link)})),resume,resumeVersions,jobs,practice:normalizeRows(source.practice,['question','answer','category','company','role','date']),roadmap:Array.isArray(source.roadmap)?source.roadmap.slice(0,500).filter(isRecord).map((item,index)=>({id:index,task:textValue(item.task),done:item.done===true,week:Number.isFinite(Number(item.week))?Math.max(1,Math.min(520,Number(item.week))):1})):[],settings};
 }
 let state=loadState(),currentQuestion='';
