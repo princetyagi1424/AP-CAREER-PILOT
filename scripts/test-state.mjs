@@ -1,0 +1,47 @@
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+
+const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const start = html.indexOf('const defaults=');
+const end = html.indexOf('let state=loadState()', start);
+assert.ok(start >= 0 && end > start, 'State normalization block must exist');
+const source = html.slice(start, end);
+
+const malformed = {
+  profile: ['not', 'an', 'object'],
+  education: null,
+  projects: [{ name: 'Portfolio', link: 'javascript:alert(1)', detail: '<script>bad</script>' }, null],
+  resume: { template: 'unknown', headline: 42 },
+  resumeVersions: [{ id: 10, name: 'Version', template: 'broken', resume: { headline: 'Safe' } }],
+  jobs: [
+    { id: 1, title: 'Unsafe job', company: 'Example', url: 'javascript:alert(1)', status: 'Unknown' },
+    { id: '2', title: 'Safe job', company: 'Example', url: 'https://example.com/jobs/1', status: 'Applied' }
+  ],
+  practice: [{ question: 'Explain your approach', answer: 'Test', category: 'Technical' }],
+  roadmap: [{ task: 'Learn testing', done: 'yes', week: 0 }],
+  settings: { supabaseUrl: 'https://example.supabase.co/path', supabaseKey: 7 }
+};
+
+const result = vm.runInNewContext(source + '\nnormalizeState(' + JSON.stringify(malformed) + ')', { URL });
+assert.equal(result.profile.name, '', 'Malformed profile must fall back to defaults');
+assert.ok(Array.isArray(result.education), 'Education must always be an array');
+assert.equal(result.projects[0].link, '', 'Unsafe project URLs must be removed');
+assert.equal(result.resume.template, 'classic', 'Unknown resume templates must be normalized');
+assert.equal(result.resume.headline, '', 'Non-string resume fields must be discarded');
+assert.equal(result.jobs[0].url, '', 'JavaScript URLs must never survive backup import');
+assert.equal(result.jobs[0].status, 'Interested', 'Unknown pipeline stages must be normalized');
+assert.equal(result.jobs[1].url, 'https://example.com/jobs/1', 'Valid HTTPS job links must survive');
+assert.equal(result.jobs[1].status, 'Applied', 'Valid pipeline stages must survive');
+assert.equal(result.resumeVersions[0].template, 'classic', 'Saved versions must validate templates');
+assert.equal(result.settings.supabaseUrl, 'https://example.supabase.co/path', 'Safe Supabase URL must be retained');
+assert.equal(result.settings.supabaseKey, '', 'Non-string keys must be discarded');
+assert.equal(result.roadmap[0].done, false, 'Only boolean completion flags may be imported');
+assert.equal(result.roadmap[0].week, 1, 'Roadmap weeks must be clamped to a positive range');
+assert.equal(result.schemaVersion, 2, 'Normalized state must carry a schema version');
+
+const defaults = vm.runInNewContext(source + '\nnormalizeState(null)', { URL });
+assert.equal(defaults.profile.level, 'Student / Fresher', 'Missing data must produce complete defaults');
+assert.deepEqual(Array.from(Object.keys(defaults.settings)).sort(), ['supabaseKey', 'supabaseUrl']);
+
+console.log('AP CareerPilot state tests passed (legacy/malformed backups, URL safety, typed fields and defaults).');
