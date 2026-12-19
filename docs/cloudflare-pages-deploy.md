@@ -15,8 +15,10 @@ This is a static site. The current release needs no build command, paid API, Wor
 
 Each push to `main` triggers deployment only when the Cloudflare Pages project is connected to this exact GitHub repository, `main` is selected as the production branch, and automatic production deployments are enabled. GitHub Actions validation does not itself deploy to Cloudflare.
 
-## Optional sign-in experiment
-Google OAuth is not needed for the product's core features. The current UI can test Supabase Google sign-in, but it does not persist career data to Supabase or sync across devices. Do not treat successful OAuth as a backup or sync confirmation. The safest default is to leave this optional configuration blank.
+## Optional Google sign-in and cloud backup
+The app is preconfigured with the existing AP CareerPilot Supabase project URL and its browser-safe publishable key. Google OAuth must be enabled in Supabase Auth using your Google OAuth client ID/secret, and the deployed Pages origin must be added to the Auth redirect allowlist. Do not place the Google client secret or a Supabase service-role key in this repository or frontend.
+
+After sign-in, users can manually upload the current workspace to the RLS-protected career_profiles row or restore that backup on another device. Upload and restore ask before overwriting. Local edits are not automatically synchronized. The app stores no credentials in the cloud snapshot.
 
 Never put the Google Client Secret or Supabase service-role key in the frontend or repository.
 
