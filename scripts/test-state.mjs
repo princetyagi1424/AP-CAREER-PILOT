@@ -3,7 +3,7 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
-const start = html.indexOf('const defaults=');
+const start = html.indexOf('const DEFAULT_SUPABASE_URL=');
 const end = html.indexOf('let state=loadState()', start);
 assert.ok(start >= 0 && end > start, 'State normalization block must exist');
 const source = html.slice(start, end);
