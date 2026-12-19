@@ -12,7 +12,8 @@ try {
   let ready = false;
   for (let attempt = 0; attempt < 40; attempt++) {
     try {
-      const response = await fetch('http://127.0.0.1:4173/');
+      const response = await fetch('http://127.0.0.1:4173/', { headers: { connection: 'close' } });
+      await response.arrayBuffer();
       if (response.ok) { ready = true; break; }
     } catch {}
     await delay(250);
