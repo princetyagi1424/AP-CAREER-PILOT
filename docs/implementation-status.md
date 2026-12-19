@@ -3,34 +3,42 @@
 Updated: 19 December 2026
 
 ## Implemented
+
 - Local-first dashboard, master profile, education/projects, manual opportunity tracker, cover-letter draft, interview practice, roadmap and portfolio-copy generator.
-- Ten-company MNC Playbook with official career portals and company-specific public-source guidance links.
-- Company practice mode with tailored mock prompts for all ten employers, grounded in public hiring guidance and clearly labeled as practice prompts rather than actual interview questions.
-- Resume Studio with text-first preview, separate Education/Projects/Experience/Skills/Certifications sections, named local versions, version selection/deletion, print-to-PDF, plain text and Word-compatible RTF export.
-- Resume content-quality checklist and curated technical-skill comparison against pasted job descriptions.
-- Transparent ATS-readiness checklist and keyword-overlap heuristic.
-- Local JSON backup/restore and browser-local storage.
-- PWA app-shell caching with network-first requests so a new deployment can update the HTML while offline fallback remains available.
-- GitHub Actions static validation; the workflow for the main integration commit completed successfully.
+- Ten-company MNC Playbook with official career portals and public-source preparation guidance.
+- Company practice mode with tailored mock prompts for Google, Microsoft, Amazon, Meta, Apple, NVIDIA, Adobe, Salesforce, IBM and Atlassian. Prompts are practice material, not actual or leaked interview questions.
+- Resume Studio with text-first preview, Education/Projects/Experience/Skills/Certifications sections, named local versions, print-to-PDF, plain-text and Word-compatible RTF export.
+- Resume content-quality checklist, curated technical-skill comparison, required/preferred/eligibility phrase extraction and transparent ATS-readiness checklist.
+- Browser-local persistence, JSON backup/restore and schema normalization for legacy or malformed backups.
+- Imported URL validation: only HTTP(S) links are retained; unsafe javascript: links are removed.
+- PWA app-shell caching with network-first updates, v4 cache version and local app icon pre-cache.
+- Keyboard focus styling, reduced-motion support, accessible live announcements and mobile navigation state.
+- Cloudflare Pages _headers security policy with CSP, MIME protection, referrer policy, frame protection and restricted browser permissions.
+- GitHub Actions checks for embedded JavaScript syntax, unique IDs, research/privacy safeguards, JD analysis, local-state normalization, security headers and Playwright browser smoke workflows.
 
-## Important limits
-- Google OAuth is an experimental sign-in test only. It does not sync, back up or restore career data. No cloud profile storage or protected cloud records are implemented.
-- Resume/JD analysis is local deterministic heuristic logic, not semantic matching, commercial ATS parsing, qualification verification or hiring prediction.
+## Automated test coverage
+
+- scripts/check-app.mjs: inline JavaScript syntax, required modules, unique IDs, privacy/sign-in disclosures, accessibility hooks, PWA cache and Cloudflare security headers.
+- scripts/test-analysis.mjs: evidence-backed skill matching, C/C++ boundary handling, required/preferred extraction and eligibility phrases.
+- scripts/test-state.mjs: default/legacy/malformed state handling, typed fields, safe URL normalization and backup data integrity.
+- scripts/browser-smoke.mjs: Chromium checks for profile, education/projects, resume preview/RTF download, ATS, job capture, pipeline movement, cover letters, company interview practice, roadmap, portfolio, persistence, backup import, unsafe links and mobile navigation.
+
+The GitHub Actions run on the current main commit is the source of truth for the latest pass/fail result. A successful smoke suite is not a substitute for exhaustive cross-browser or manual document-rendering review.
+
+## Explicit product limits
+
+- Google OAuth is an optional sign-in experiment only. It does not sync, back up or restore career data. No cloud profile storage or protected cloud records are implemented.
+- Resume/JD analysis is deterministic heuristic logic, not semantic matching, commercial ATS parsing, qualification verification or hiring prediction.
 - Print-to-PDF uses the browser print dialog. RTF is Word-compatible but is not native DOCX. PDF/DOCX import and native DOCX export are not implemented.
-- No automated job feed, live job freshness checks, auto-apply, LinkedIn/GitHub import or candidate-resume dataset is implemented.
+- Job discovery is manual in this release. No automated job feed, live freshness checks, auto-apply, LinkedIn/GitHub import or candidate-resume dataset is implemented.
 - Supabase migration is optional and has not been applied to a database.
-- No paid API, billing upgrade or paid hosting feature is required.
+- No paid API, billing upgrade or paid hosting feature is required by the repository.
 
-## Verification completed
-1. GitHub Actions static validation passed for main integration commit `e75415eb5eb498bde278efad36101e02a0f58412`.
-2. V8 embedded-JavaScript syntax check passed; duplicate HTML IDs were not found during the previous code audit.
-3. This hardening branch adds static checks for PWA cache freshness and sign-in/data-sync wording.
+## Manual verification still required
 
-## Verification still required
-1. Run the updated static validation workflow after this branch is pushed/merged.
-2. Test navigation, profile CRUD, resume preview, version save/load/delete, JD analysis, RTF, PDF print, backup/restore and mobile layout in real browsers.
-3. Inspect RTF in Word/LibreOffice and extract text from a sample PDF to verify reading order.
-4. Add browser-based regression tests and accessibility checks.
-5. Verify the Cloudflare Pages project is connected to this repository with production branch `main`, then confirm a successful production deployment and live URL.
+1. Inspect generated RTF in Microsoft Word or LibreOffice and inspect a sample browser-generated PDF for page breaks, text extraction and reading order.
+2. Complete manual accessibility review (keyboard-only navigation, screen-reader labels, zoom/reflow and contrast) and real-device testing across Chrome, Firefox, Safari and mobile browsers.
+3. Confirm the Cloudflare Pages project is connected to this exact GitHub repository, uses production branch main, and completes a production deployment. GitHub Actions validation does not deploy to Cloudflare.
+4. Confirm the live pages.dev URL and test deployed caching, security headers and offline behaviour.
 
-Do not describe the release as fully browser-tested or cloud-synced until those checks are completed.
+Do not describe the app as cloud-synced, automatically discovering live jobs, or fully cross-browser certified until those capabilities have actually been implemented and verified.
