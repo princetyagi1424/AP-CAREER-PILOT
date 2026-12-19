@@ -1,11 +1,11 @@
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
-const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const html = readFileSync(new URL('../legacy.html', import.meta.url), 'utf8');
 const serviceWorker = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/);
 if (!script) throw new Error('Inline application script not found');
-new vm.Script(script[1], { filename: 'index.html:inline-script' });
+new vm.Script(script[1], { filename: 'legacy.html:inline-script' });
 
 const required = [
   'Master profile', 'Resume studio', 'MNC playbook', 'ATS checker',
