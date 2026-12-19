@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="AP CareerPilot — free local-first company and role selective resume builder for Indian students.">
+<meta name="description" content="AP CareerPilot — free local-first selective resume builder for Indian students.">
 <title>AP CareerPilot</title>
 <link rel="icon" href="./favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./css/design-system.css">
@@ -25,7 +25,6 @@
       <button class="icon-btn" data-page="settings" type="button" title="Settings">⚙</button>
     </div>
   </header>
-
   <nav class="mobile-nav" id="mobileNav">
     <button data-page="resume" type="button">Resume</button>
     <button data-page="profile" type="button">Profile</button>
@@ -33,99 +32,82 @@
     <button data-page="prep" type="button">Prep</button>
     <button data-page="settings" type="button">Settings</button>
   </nav>
-
   <main class="main">
-
     <section class="page active" data-page="resume">
       <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap">
         <div>
           <h2 style="font-size:18px;font-weight:600">Resume for a company and role</h2>
-          <p class="muted" style="margin-top:2px">Only your verified profile data. Nothing invented.</p>
+          <p class="muted" style="margin-top:2px">Only verified profile data. Zero fabrication.</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn btn-outline btn-sm" id="btnSample" type="button">Load sample</button>
           <button class="btn btn-outline btn-sm" id="btnSaveSnap" type="button">Save version</button>
+          <button class="btn btn-outline btn-sm" id="btnCopyText" type="button">Copy text</button>
           <button class="btn btn-dark btn-sm" id="btnPrint" type="button">Print / PDF</button>
         </div>
       </div>
-
       <div class="split">
         <div>
           <div class="card" style="margin-bottom:12px">
-            <div class="field">
-              <label for="rsCompany">Company</label>
+            <div class="field"><label for="rsCompany">Company</label>
               <input id="rsCompany" list="companies" placeholder="Google, TCS, or any name">
               <datalist id="companies">
                 <option value="Google"><option value="Microsoft"><option value="Amazon">
                 <option value="Adobe"><option value="Meta"><option value="Apple">
                 <option value="NVIDIA"><option value="Salesforce"><option value="Atlassian">
-                <option value="Flipkart"><option value="Zomato">
+                <option value="Flipkart"><option value="Zomato"><option value="Swiggy">
                 <option value="TCS"><option value="TCS Digital"><option value="TCS Ninja">
                 <option value="Infosys"><option value="Wipro"><option value="Accenture">
-                <option value="Cognizant"><option value="Capgemini">
+                <option value="Cognizant"><option value="Capgemini"><option value="Deloitte">
               </datalist>
             </div>
-            <div class="field">
-              <label for="rsRole">Role</label>
+            <div class="field"><label for="rsRole">Role</label>
               <input id="rsRole" list="roles" placeholder="Software Development Engineer">
               <datalist id="roles">
-                <option value="Software Development Engineer">
-                <option value="SDE Intern">
-                <option value="Frontend Developer">
-                <option value="Backend Developer">
-                <option value="Full Stack Developer">
-                <option value="Data Analyst">
-                <option value="Data Scientist">
-                <option value="Java / Enterprise Developer">
-                <option value="Core Engineering / GET">
-                <option value="Campus Fresher / Graduate">
+                <option value="Software Development Engineer"><option value="SDE Intern">
+                <option value="Frontend Developer"><option value="Backend Developer">
+                <option value="Full Stack Developer"><option value="Data Analyst">
+                <option value="Data Scientist"><option value="Java / Enterprise Developer">
+                <option value="Core Engineering / GET"><option value="Campus Fresher / Graduate">
               </datalist>
             </div>
-            <div class="field">
-              <label for="rsJD">Job description (optional)</label>
-              <textarea id="rsJD" rows="6" placeholder="Paste JD. Matching runs only in your browser."></textarea>
+            <div class="field"><label for="rsJD">Job description (optional)</label>
+              <textarea id="rsJD" rows="5" placeholder="Paste JD. Matching runs only in your browser."></textarea>
             </div>
             <label class="tiny" style="display:flex;align-items:center;gap:6px;margin-bottom:12px">
               <input type="checkbox" id="rsCompact"> Compact 1-page density
             </label>
             <button class="btn btn-dark" id="btnBuild" type="button" style="width:100%">Build resume</button>
           </div>
-
           <div class="card" id="matchPanel" style="margin-bottom:12px">
             <div class="score-box">
               <div class="score-num" id="matchScore">—</div>
-              <div>
-                <div style="font-weight:550;font-size:13px">Keyword match</div>
-                <div class="tiny" id="matchNote">Build resume to score against JD / role</div>
-              </div>
+              <div><div style="font-weight:550;font-size:13px">Keyword match</div>
+              <div class="tiny" id="matchNote">Build resume to score</div></div>
             </div>
             <div class="tiny" style="margin-bottom:4px">Matched</div>
             <div class="tag-list" id="matchedTags"></div>
-            <div class="tiny" style="margin:10px 0 4px">Missing in profile (click only if you know it)</div>
+            <div class="tiny" style="margin:10px 0 4px">Missing (click only if you know it)</div>
             <div class="tag-list" id="missingTags"></div>
           </div>
-
           <div class="card" style="margin-bottom:12px">
             <div style="font-weight:550;font-size:13px;margin-bottom:8px">Campus eligibility</div>
             <div id="eligBox" class="tiny">Add academics in Profile</div>
           </div>
-
           <div class="card" style="margin-bottom:12px">
             <div style="font-weight:550;font-size:13px;margin-bottom:8px">Resume linter</div>
             <div id="lintBox" class="tiny">Build resume to run checks</div>
           </div>
-
           <div class="card">
             <div style="font-weight:550;font-size:13px;margin-bottom:8px">Saved company versions</div>
             <div id="snapList"></div>
           </div>
         </div>
-
         <div>
-          <div class="tiny" style="margin-bottom:8px">Live A4 preview · single column · ATS-safe text</div>
+          <div class="tiny" style="margin-bottom:8px">Live A4 preview · ATS-safe · single column</div>
           <div class="resume-sheet" id="preview">
             <p style="color:#999;text-align:center;margin-top:60px;font-family:var(--font);font-size:13px">
-              Load sample or fill Profile, set company and role, then Build resume.
+              Load sample or fill Profile, set company & role, then Build resume.
             </p>
           </div>
         </div>
@@ -140,79 +122,45 @@
         </div>
         <span class="tiny" id="readyBadge">0% filled</span>
       </div>
-
       <div class="acc">
         <div class="acc-item open">
           <button class="acc-head" type="button"><span style="display:flex;align-items:center"><span class="acc-num">1</span> Personal</span><span>▾</span></button>
           <div class="acc-body">
-            <div class="row-2">
-              <div class="field"><label>Full name</label><input data-k="name"></div>
-              <div class="field"><label>Email</label><input data-k="email" type="email"></div>
-            </div>
-            <div class="row-2">
-              <div class="field"><label>Phone</label><input data-k="phone"></div>
-              <div class="field"><label>City / State</label><input data-k="location"></div>
-            </div>
-            <div class="row-2">
-              <div class="field"><label>LinkedIn URL</label><input data-k="linkedin"></div>
-              <div class="field"><label>GitHub URL</label><input data-k="github"></div>
-            </div>
-            <div class="row-2">
-              <div class="field"><label>Portfolio / LeetCode URL</label><input data-k="portfolio"></div>
-              <div class="field"><label>Target role</label><input data-k="target" placeholder="SDE, Data Analyst…"></div>
-            </div>
+            <div class="row-2"><div class="field"><label>Full name</label><input data-k="name"></div><div class="field"><label>Email</label><input data-k="email" type="email"></div></div>
+            <div class="row-2"><div class="field"><label>Phone</label><input data-k="phone"></div><div class="field"><label>City / State</label><input data-k="location"></div></div>
+            <div class="row-2"><div class="field"><label>LinkedIn URL</label><input data-k="linkedin"></div><div class="field"><label>GitHub URL</label><input data-k="github"></div></div>
+            <div class="row-2"><div class="field"><label>Portfolio / LeetCode</label><input data-k="portfolio"></div><div class="field"><label>Target role</label><input data-k="target" placeholder="SDE, Data Analyst…"></div></div>
           </div>
         </div>
-
         <div class="acc-item">
-          <button class="acc-head" type="button"><span style="display:flex;align-items:center"><span class="acc-num">2</span> Academics and eligibility</span><span>▾</span></button>
+          <button class="acc-head" type="button"><span style="display:flex;align-items:center"><span class="acc-num">2</span> Academics</span><span>▾</span></button>
           <div class="acc-body">
-            <div class="row-2">
-              <div class="field"><label>University / College</label><input data-k="university"></div>
-              <div class="field"><label>Degree</label><input data-k="course" placeholder="B.Tech / BCA / MCA…"></div>
-            </div>
-            <div class="row-2">
-              <div class="field"><label>Branch</label><input data-k="branch"></div>
-              <div class="field"><label>Current year</label>
-                <select data-k="currentYear">
-                  <option value="">—</option>
-                  <option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>Graduated</option>
-                </select>
-              </div>
-            </div>
-            <div class="row-3">
-              <div class="field"><label>Graduation year</label><input data-k="graduationYear"></div>
-              <div class="field"><label>10th %</label><input data-k="tenth" type="number" step="0.1"></div>
-              <div class="field"><label>12th / Diploma %</label><input data-k="twelfth" type="number" step="0.1"></div>
-            </div>
-            <div class="row-3">
-              <div class="field"><label>CGPA</label><input id="pfCgpa" data-k="cgpa" type="number" step="0.01"></div>
-              <div class="field"><label>Scale</label>
-                <select id="pfScale" data-k="cgpaScale"><option value="10">Out of 10</option><option value="4">Out of 4</option></select>
-              </div>
-              <div class="field"><label>Approx %</label><input id="pfPct" data-k="percentage" readonly placeholder="× 9.5"></div>
-            </div>
+            <div class="row-2"><div class="field"><label>University / College</label><input data-k="university"></div><div class="field"><label>Degree</label><input data-k="course" placeholder="B.Tech / BCA / MCA…"></div></div>
+            <div class="row-2"><div class="field"><label>Branch</label><input data-k="branch"></div>
+              <div class="field"><label>Current year</label><select data-k="currentYear"><option value="">—</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>Graduated</option></select></div></div>
+            <div class="row-3"><div class="field"><label>Graduation year</label><input data-k="graduationYear"></div><div class="field"><label>10th %</label><input data-k="tenth" type="number" step="0.1"></div><div class="field"><label>12th / Diploma %</label><input data-k="twelfth" type="number" step="0.1"></div></div>
+            <div class="row-3"><div class="field"><label>CGPA</label><input id="pfCgpa" data-k="cgpa" type="number" step="0.01"></div>
+              <div class="field"><label>Scale</label><select id="pfScale" data-k="cgpaScale"><option value="10">Out of 10</option><option value="4">Out of 4</option></select></div>
+              <div class="field"><label>Approx %</label><input id="pfPct" data-k="percentage" readonly placeholder="× 9.5"></div></div>
             <div class="field" style="max-width:160px"><label>Active backlogs</label><input data-k="backlogs" placeholder="0"></div>
           </div>
         </div>
-
         <div class="acc-item">
-          <button class="acc-head" type="button"><span style="display:flex;align-items:center"><span class="acc-num">3</span> Skills and summary</span><span>▾</span></button>
+          <button class="acc-head" type="button"><span style="display:flex;align-items:center"><span class="acc-num">3</span> Skills & summary</span><span>▾</span></button>
           <div class="acc-body">
             <div class="field"><label>Skills (comma-separated)</label><textarea data-k="skills" rows="3" placeholder="Java, Python, React, SQL, DSA…"></textarea></div>
+            <div id="skillChips" class="tag-list" style="margin-bottom:12px"></div>
             <div class="field"><label>Master summary</label><textarea data-k="summary" rows="3" placeholder="2–4 honest lines only"></textarea></div>
           </div>
         </div>
-
         <div class="acc-item">
           <button class="acc-head" type="button"><span style="display:flex;align-items:center"><span class="acc-num">4</span> Projects</span><span>▾</span></button>
           <div class="acc-body">
             <div id="projList"></div>
             <button class="btn btn-outline btn-sm" id="addProj" type="button" style="margin-top:8px">+ Project</button>
-            <p class="tiny" style="margin-top:8px">STAR button rewrites weak verbs only (made → Built). It does not invent metrics.</p>
+            <p class="tiny" style="margin-top:8px">STAR rewrites weak verbs only. Never invents metrics.</p>
           </div>
         </div>
-
         <div class="acc-item">
           <button class="acc-head" type="button"><span style="display:flex;align-items:center"><span class="acc-num">5</span> Experience, education, certs</span><span>▾</span></button>
           <div class="acc-body">
@@ -227,7 +175,7 @@
 
     <section class="page" data-page="home">
       <h2 style="font-size:18px;font-weight:600;margin-bottom:6px">Home</h2>
-      <p class="muted" style="margin-bottom:16px">Free, local-first. Data stays in this browser. No paid APIs.</p>
+      <p class="muted" style="margin-bottom:16px">Free · local-first · no paid APIs · data stays in this browser</p>
       <div class="card" style="margin-bottom:12px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
           <span style="font-weight:550">Profile filled</span>
@@ -235,41 +183,102 @@
         </div>
         <div class="bar"><i id="homeBar" style="width:0%"></i></div>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
-        <button class="btn btn-dark" data-page="resume" type="button">Open Resume</button>
-        <button class="btn btn-outline" data-page="profile" type="button">Edit profile</button>
-        <button class="btn btn-ghost" id="btnSample2" type="button">Load sample profile</button>
+      <div class="grid-actions" style="margin-bottom:16px">
+        <button class="action-tile" data-page="resume" type="button"><b>Build resume</b><span>Company + role selective</span></button>
+        <button class="action-tile" data-page="profile" type="button"><b>Edit profile</b><span>Source of truth</span></button>
+        <button class="action-tile" id="btnSample2" type="button"><b>Load sample</b><span>Try full flow in 10s</span></button>
+        <button class="action-tile" data-page="prep" type="button"><b>Prep tools</b><span>Email, pitch, tracker</span></button>
+      </div>
+      <div class="card" style="margin-bottom:12px">
+        <div style="font-weight:550;margin-bottom:8px">Next steps checklist</div>
+        <div id="homeChecklist"></div>
       </div>
       <div class="card" id="homeSnap"></div>
     </section>
 
     <section class="page" data-page="prep">
       <h2 style="font-size:18px;font-weight:600;margin-bottom:6px">Placement prep</h2>
-      <p class="muted" style="margin-bottom:14px">Helpers only. Main product is the selective resume.</p>
-
-      <div class="card" style="margin-bottom:12px">
-        <div style="font-weight:550;margin-bottom:8px">Cold email / referral</div>
-        <div class="field"><label>Company</label><input id="outCompany" placeholder="Company name"></div>
-        <button class="btn btn-outline btn-sm" id="btnOutreach" type="button">Generate from profile</button>
-        <textarea id="outDraft" rows="8" style="margin-top:10px;width:100%;padding:10px;border:1px solid var(--border2);border-radius:6px" readonly></textarea>
+      <p class="muted" style="margin-bottom:12px">All client-side. Templates use only your profile facts.</p>
+      <div class="subtabs" id="prepTabs">
+        <button class="subtab active" data-prep="email" type="button">Email</button>
+        <button class="subtab" data-prep="pitch" type="button">Pitch</button>
+        <button class="subtab" data-prep="cover" type="button">Cover letter</button>
+        <button class="subtab" data-prep="interview" type="button">Interview</button>
+        <button class="subtab" data-prep="dsa" type="button">DSA list</button>
+        <button class="subtab" data-prep="tracker" type="button">Tracker</button>
+        <button class="subtab" data-prep="companies" type="button">Companies</button>
+        <button class="subtab" data-prep="portfolio" type="button">Portfolio</button>
       </div>
-
-      <div class="card" style="margin-bottom:12px">
-        <div style="font-weight:550;margin-bottom:8px">60-second intro / project pitch</div>
-        <button class="btn btn-outline btn-sm" id="btnPitch" type="button">Build from profile</button>
-        <textarea id="pitchDraft" rows="10" style="margin-top:10px;width:100%;padding:10px;border:1px solid var(--border2);border-radius:6px" readonly></textarea>
+      <div data-prep-panel="email">
+        <div class="card">
+          <div style="font-weight:550;margin-bottom:8px">Cold email / referral</div>
+          <div class="field"><label>Company</label><input id="outCompany" placeholder="Company name"></div>
+          <button class="btn btn-outline btn-sm" id="btnOutreach" type="button">Generate</button>
+          <button class="btn btn-ghost btn-sm" id="btnCopyOutreach" type="button">Copy</button>
+          <textarea id="outDraft" rows="8" style="margin-top:10px;width:100%;padding:10px;border:1px solid var(--border2);border-radius:6px"></textarea>
+        </div>
       </div>
-
-      <div class="card">
-        <div style="font-weight:550;margin-bottom:8px">Portfolio HTML</div>
-        <p class="tiny" style="margin-bottom:10px">Single file. Host free on GitHub Pages or Cloudflare Pages.</p>
-        <button class="btn btn-outline btn-sm" id="btnPortfolio" type="button">Download portfolio.html</button>
+      <div data-prep-panel="pitch" style="display:none">
+        <div class="card">
+          <div style="font-weight:550;margin-bottom:8px">60-second intro</div>
+          <button class="btn btn-outline btn-sm" id="btnPitch" type="button">Build from profile</button>
+          <button class="btn btn-ghost btn-sm" id="btnCopyPitch" type="button">Copy</button>
+          <textarea id="pitchDraft" rows="12" style="margin-top:10px;width:100%;padding:10px;border:1px solid var(--border2);border-radius:6px"></textarea>
+        </div>
+      </div>
+      <div data-prep-panel="cover" style="display:none">
+        <div class="card">
+          <div style="font-weight:550;margin-bottom:8px">Cover letter draft</div>
+          <div class="row-2">
+            <div class="field"><label>Company</label><input id="coverCompany" placeholder="Company"></div>
+            <div class="field"><label>Role</label><input id="coverRole" placeholder="Role"></div>
+          </div>
+          <button class="btn btn-outline btn-sm" id="btnCover" type="button">Generate</button>
+          <button class="btn btn-ghost btn-sm" id="btnCopyCover" type="button">Copy</button>
+          <textarea id="coverDraft" rows="14" style="margin-top:10px;width:100%;padding:10px;border:1px solid var(--border2);border-radius:6px"></textarea>
+          <p class="tiny" style="margin-top:8px">Template only. Edit before sending. No invented claims.</p>
+        </div>
+      </div>
+      <div data-prep-panel="interview" style="display:none">
+        <div class="card">
+          <div style="font-weight:550;margin-bottom:10px">Common questions (tap to expand)</div>
+          <div id="interviewBank"></div>
+        </div>
+      </div>
+      <div data-prep-panel="dsa" style="display:none">
+        <div class="card">
+          <div style="font-weight:550;margin-bottom:8px">Core DSA checklist for campus / SDE</div>
+          <p class="tiny" style="margin-bottom:10px">Tick topics as you revise. Saved locally.</p>
+          <div id="dsaList"></div>
+        </div>
+      </div>
+      <div data-prep-panel="tracker" style="display:none">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+            <div style="font-weight:550">Application tracker</div>
+            <button class="btn btn-outline btn-sm" id="btnAddJob" type="button">+ Application</button>
+          </div>
+          <div class="kanban" id="jobBoard"></div>
+        </div>
+      </div>
+      <div data-prep-panel="companies" style="display:none">
+        <div class="card">
+          <div style="font-weight:550;margin-bottom:10px">Company notes (static, free)</div>
+          <div id="companyTips"></div>
+        </div>
+      </div>
+      <div data-prep-panel="portfolio" style="display:none">
+        <div class="card">
+          <div style="font-weight:550;margin-bottom:8px">Portfolio HTML</div>
+          <p class="tiny" style="margin-bottom:10px">One file from your profile. Host free on GitHub Pages.</p>
+          <button class="btn btn-outline btn-sm" id="btnPortfolio" type="button">Download portfolio.html</button>
+        </div>
       </div>
     </section>
 
     <section class="page" data-page="settings">
       <h2 style="font-size:18px;font-weight:600;margin-bottom:6px">Settings</h2>
-      <p class="muted" style="margin-bottom:14px">Export before clearing browser data or switching devices.</p>
+      <p class="muted" style="margin-bottom:14px">Export before clearing browser data.</p>
       <div class="card">
         <div style="display:flex;flex-wrap:wrap;gap:8px">
           <button class="btn btn-dark btn-sm" id="btnExport" type="button">Export JSON</button>
