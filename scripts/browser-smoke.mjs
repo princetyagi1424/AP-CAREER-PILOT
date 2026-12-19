@@ -2,6 +2,7 @@ import { spawn } from 'node:child_process';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 
 const server = spawn('python3', ['-m', 'http.server', '4173', '--bind', '127.0.0.1'], {
   cwd: new URL('..', import.meta.url),
@@ -23,6 +24,7 @@ try {
   browser = await chromium.launch({ headless: true });
   const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: true });
   const page = await context.newPage();
+  await page.addInitScript(() => { class MockNotification { static permission = 'granted'; constructor(title, options) { globalThis.__careerNotifications.push({ title, body: options?.body || '' }); } static requestPermission() { return Promise.resolve('granted'); } } globalThis.__careerNotifications = []; globalThis.Notification = MockNotification; });
   await page.route('https://esm.sh/@supabase/supabase-js@2', route => route.fulfill({
     status: 200,
     contentType: 'application/javascript',
@@ -159,6 +161,19 @@ export function createClient() {
   await page.locator('#saveJob').click();
   assert.ok((await page.locator('#jobsTable').innerText()).includes('2026-12-25'));
   assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('ap-career-pilot-v1') || '{}').jobs.find(job => job.company === 'Example Corp').date), originalManualDate, 'Editing must preserve the original saved date');
+  await page.locator('#enableJobReminders').click();
+  await page.locator('#checkJobReminders').click();
+  assert.equal(await page.evaluate(() => globalThis.__careerNotifications.length), 1, 'Upcoming deadline and follow-up actions should create a browser reminder');
+  assert.ok((await page.locator('#feedStatus').innerText()).includes('upcoming application actions'));
+  const calendarDownloadPromise = page.waitForEvent('download');
+  await page.locator('#exportJobCalendar').click();
+  const calendarDownload = await calendarDownloadPromise;
+  assert.equal(calendarDownload.suggestedFilename(), 'ap-careerpilot-opportunities.ics');
+  const calendarText = await readFile(await calendarDownload.path(), 'utf8');
+  assert.ok(calendarText.includes('BEGIN:VCALENDAR') && calendarText.includes('END:VCALENDAR'));
+  assert.equal((calendarText.match(/BEGIN:VEVENT/g) || []).length, 2, 'Calendar export should include both the deadline and follow-up');
+  assert.ok(calendarText.includes('DTSTART;VALUE=DATE:20261225'));
+  assert.ok(calendarText.includes('DTSTART;VALUE=DATE:20261226'));
   await page.locator('#addJobBtn').click();
   assert.equal(await page.locator('#jTitle').inputValue(), '', 'New opportunity form must not retain the previous title');
   assert.equal(await page.locator('#jCompany').inputValue(), '', 'New opportunity form must not retain the previous company');
@@ -185,6 +200,11 @@ export function createClient() {
   const checkedFeedJob = await page.evaluate(() => JSON.parse(localStorage.getItem('ap-career-pilot-v1') || '{}').jobs.find(job => job.sourceId === '987654'));
   assert.equal(checkedFeedJob.availabilityStatus, 'closed');
   assert.ok(checkedFeedJob.statusCheckedAt, 'Provider status check timestamp must persist');
+  await page.locator('#jobAvailabilityFilter').selectOption('closed');
+  assert.ok((await page.locator('#jobsTable').innerText()).includes('Example Remote'), 'Availability filter should retain closed provider listings');
+  await page.locator('#jobAvailabilityFilter').selectOption('active');
+  assert.ok(!(await page.locator('#jobsTable').innerText()).includes('Example Remote'), 'Availability filter should exclude listings outside the selected state');
+  await page.locator('#jobAvailabilityFilter').selectOption('all');
   await page.locator('#fetchRemoteJobs').click();
   assert.equal(await page.locator('#jobsTable tr').count(), 2, 'Repeated feed imports must deduplicate by source listing ID');
   await page.locator('#jobTypeFilter').selectOption('internship');
