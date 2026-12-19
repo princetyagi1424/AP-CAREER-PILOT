@@ -123,6 +123,18 @@ try {
   await page.locator('#nav [data-page="jobs"]').click();
   assert.equal(await page.locator('#jobsTable a[href^="javascript:"]').count(), 0);
   assert.ok((await page.locator('#jobsTable').innerText()).includes('Unsafe link'));
+
+  // Storage quota failures must not be reported as successful persistence.
+  await page.locator('[data-page="profile"]').click();
+  await page.evaluate(() => {
+    window.__originalSetItem = Storage.prototype.setItem;
+    Storage.prototype.setItem = function () { throw new Error('simulated quota failure'); };
+  });
+  await page.locator('#saveProfile').click();
+  assert.ok((await page.locator('#toast').innerText()).includes('memory only'));
+  await page.evaluate(() => { Storage.prototype.setItem = window.__originalSetItem; });
+  await page.locator('#saveProfile').click();
+  assert.ok((await page.locator('#toast').innerText()).includes('Profile saved'));
   assert.deepEqual(pageErrors, [], 'No uncaught browser errors should occur during smoke flows');
 
   // Small-screen navigation should remain reachable.
