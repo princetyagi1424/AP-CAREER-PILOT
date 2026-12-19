@@ -47,7 +47,7 @@ assert.equal(defaults.profile.level, 'Student / Fresher', 'Missing data must pro
 assert.equal(defaults.profile.university, '', 'Student profile must include an optional university field');
 assert.equal(defaults.profile.graduationYear, '', 'Student profile must include expected graduation year');
 assert.equal(defaults.profile.opportunityType, '', 'Student profile must include internship/placement preference');
-const studentProfile = vm.runInNewContext(source + '\\nnormalizeState({profile:{university:"GLA University",course:"B.Tech",branch:"CSE",currentYear:"2nd year",graduationYear:"2029",cgpa:"7.76",backlogs:"0",opportunityType:"Both internship and placement",preferredLocations:"Mathura, Remote"}})', { URL });
+const studentProfile = vm.runInNewContext(source + '\nnormalizeState({profile:{university:"GLA University",course:"B.Tech",branch:"CSE",currentYear:"2nd year",graduationYear:"2029",cgpa:"7.76",backlogs:"0",opportunityType:"Both internship and placement",preferredLocations:"Mathura, Remote"}})', { URL });
 assert.equal(studentProfile.profile.university, 'GLA University');
 assert.equal(studentProfile.profile.graduationYear, '2029');
 assert.equal(studentProfile.profile.cgpa, '7.76');
