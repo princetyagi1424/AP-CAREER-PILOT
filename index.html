@@ -293,13 +293,15 @@ function updateResumePreview(){
  section('Technical Skills',r.skills?'<p>'+esc(r.skills)+'</p>':'')+
  section('Certifications',(p.certs||'').split('\n').filter(Boolean).map(x=>'<p>'+esc(x)+'</p>').join(''))+
  section('Additional Evidence',(r.details||'').split('\n').filter(Boolean).length?'<ul>'+(r.details||'').split('\n').filter(Boolean).map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'');
+ renderResumeQuality();
 }
 function resumeText(){updateResumePreview();return buildResumeText()}
 function downloadResumeFile(filename,type,content){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function resumeToRtf(value){let body=String(value).replace(/\\/g,'\\\\').replace(/{/g,'\\{').replace(/}/g,'\\}').replace(/\r?\n/g,'\\par\n');body=body.replace(/[^\x00-\x7F]/g,ch=>'\\u'+(ch.charCodeAt(0)>32767?ch.charCodeAt(0)-65536:ch.charCodeAt(0))+'?');return '{\\rtf1\\ansi\\deff0{\\fonttbl{\\f0 Arial;}}\\f0\\fs20 '+body+'}'}
 document.getElementById('exportResumeRtf').onclick=()=>{downloadResumeFile('resume.rtf','application/rtf;charset=utf-8',resumeToRtf(resumeText()));toast('Word-compatible RTF exported')};
 document.querySelectorAll('#printResume,#printResumeTop').forEach(btn=>btn.onclick=()=>{updateResumePreview();window.print()});
-document.getElementById('deleteResumeVersion').onclick=()=>{const id=document.getElementById('resumeVersions').value;if(!id){toast('Select a saved version first');return}state.resumeVersions=(state.resumeVersions||[]).filter(v=>String(v.id)!==id);save();renderResumeVersions();toast('Saved version deleted')};\ndocument.addEventListener('input',e=>{if(['rHeadline','rSummary','rSkills','rDetails','rCompany','rTemplate','rTargetRole','rJobUrl','rJobDescription'].includes(e.target.id))updateResumePreview()});
+document.getElementById('deleteResumeVersion').onclick=()=>{const id=document.getElementById('resumeVersions').value;if(!id){toast('Select a saved version first');return}state.resumeVersions=(state.resumeVersions||[]).filter(v=>String(v.id)!==id);save();renderResumeVersions();toast('Saved version deleted')};
+document.addEventListener('input',e=>{if(['rHeadline','rSummary','rSkills','rDetails','rCompany','rTemplate','rTargetRole','rJobUrl','rJobDescription'].includes(e.target.id))updateResumePreview()});
 
 init();
 </script>
