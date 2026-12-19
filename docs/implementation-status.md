@@ -4,13 +4,16 @@ Updated: 19 December 2026
 
 ## Implemented
 
-- Student-first dashboard with a dynamic next-best-action panel, placement profile snapshot and clearer typography/navigation.
+- Student-first dashboard with a dynamic next-best-action panel, placement profile snapshot, deadline/follow-up summary and clearer typography/navigation.
 - Structured student profile fields: university, degree, branch, current year, expected graduation, CGPA, backlogs, internship/placement preference and preferred locations.
 - Local-first dashboard, master profile, education/projects, manual opportunity tracker, cover-letter draft, interview practice, roadmap and portfolio-copy generator.
 - Ten-company MNC Playbook with official career portals and public-source preparation guidance.
 - Company practice mode with tailored mock prompts for Google, Microsoft, Amazon, Meta, Apple, NVIDIA, Adobe, Salesforce, IBM and Atlassian. Prompts are practice material, not actual or leaked interview questions.
 - Resume Studio with text-first preview, Education/Projects/Experience/Skills/Certifications sections, named local versions, print-to-PDF, plain-text and Word-compatible RTF export.
 - Resume content-quality checklist, curated technical-skill comparison, required/preferred/eligibility phrase extraction and transparent ATS-readiness checklist.
+- Opportunity intelligence increment: free public Jobicy remote feed, APAC/region selection, keyword query, cursor pagination, 60-second session cache, one-request-per-second throttle, source attribution, publication/last-checked metadata and duplicate prevention.
+- Explainable academic eligibility hints for explicitly detected opportunity type, graduation cohort, CGPA, backlog and degree requirements. Unknown requirements remain manual review; badges are not employer decisions.
+- Application deadlines, follow-up dates and notes are captured; upcoming actions appear on the dashboard and application pipeline.
 - Browser-local persistence, JSON backup/restore and schema normalization for legacy or malformed backups.
 - Optional Google sign-in and manual cloud backup/restore using the existing AP CareerPilot Supabase project. Full workspace snapshots are stored in career_profiles; local Supabase settings are excluded from the cloud payload.
 - Supabase project verified in AP PROJECTS on the Free plan, region ap-south-1, status ACTIVE_HEALTHY. Four public career tables exist with RLS enabled and user_id ownership policies; current table row counts are zero.
@@ -22,14 +25,14 @@ Updated: 19 December 2026
 
 ## Five-phase master roadmap
 
-See [master-platform-roadmap.md](master-platform-roadmap.md). Phase 1 (Student foundation & experience) is implemented on main: academic profile fields, student dashboard snapshot, next-best-action guidance, responsive cockpit layout, typography refinement and regression coverage. Overall estimated product-scope completion is 35%; phases 2–5 remain in progress.
+See [master-platform-roadmap.md](master-platform-roadmap.md). Phase 1 (Student foundation & experience) is complete on main. Phase 2 (Opportunity intelligence & application operations) has its first increment on main: Jobicy remote feed, source/freshness labels, deduplication, academic eligibility hints, deadlines and follow-ups. Phase 2 is estimated at 35%; overall estimated product-scope completion is 40%. Phases 2–5 remain in progress.
 
 ## Automated test coverage
 
 - scripts/check-app.mjs: inline JavaScript syntax, required modules, unique IDs, privacy/sign-in disclosures, accessibility hooks, PWA cache and Cloudflare security headers.
 - scripts/test-analysis.mjs: evidence-backed skill matching, C/C++ boundary handling, required/preferred extraction and eligibility phrases.
 - scripts/test-state.mjs: default/legacy/malformed state handling, typed fields, safe URL normalization and backup data integrity.
-- scripts/browser-smoke.mjs: Chromium checks for profile, academic/placement fields, dashboard snapshot and next action, education/projects, resume preview/RTF download, ATS, job capture, pipeline movement, cover letters, company interview practice, roadmap, portfolio, persistence, backup import, unsafe links and mobile navigation.
+- scripts/browser-smoke.mjs: Chromium checks for profile, academic/placement fields, dashboard snapshot and next action, deadline/follow-up visibility, Jobicy feed import (mocked), eligibility hints, source-ID deduplication, opportunity-type filtering, education/projects, resume preview/RTF download, ATS, pipeline movement, cover letters, company interview practice, roadmap, portfolio, persistence, backup import, unsafe links and mobile navigation.
 
 GitHub Actions validates the current main commit with static checks, JD analysis tests, state/backup tests, Playwright Chromium smoke tests (including mocked Supabase sign-in/upload/restore and storage-quota handling), and Cloudflare Pages security-header checks. Check the repository Actions tab for the current commit's pass/fail result. A successful Chromium smoke suite is not a substitute for exhaustive cross-browser or manual document-rendering review.
 
