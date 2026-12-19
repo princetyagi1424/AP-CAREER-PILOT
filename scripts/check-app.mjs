@@ -25,6 +25,10 @@ for (const label of required) {
   if (!html.includes(label)) throw new Error('Missing required module/control: ' + label);
 }
 
+for (const id of ["pUniversity","pCourse","pBranch","pCurrentYear","pGraduationYear","pCgpa","pBacklogs","pOpportunityType","pPreferredLocations","nextActionTitle","studentSnapshot"]) {
+  if (!html.includes('id="' + id + '"')) throw new Error('Missing student foundation UI field: ' + id);
+}
+if (!html.includes('Your next best action') || !html.includes('Student placement profile')) throw new Error('Student dashboard cockpit is incomplete');
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
 if (duplicates.length) throw new Error('Duplicate HTML ids: ' + duplicates.join(', '));
