@@ -16,7 +16,7 @@ Hard constraints:
 ## Five phases — exactly
 
 | Phase | Scope | Weight | Current completion | Exit criteria |
-|---|---|---:|---|
+|---|---|---:|---:|---|
 | 1. Student foundation & experience | Student-first dashboard, structured academic/profile data, placement preferences, consistent responsive UI, navigation, accessible controls, local-first data model and backup foundation. | 20% | 100% | Student profile fields persist and restore; dashboard gives useful next actions; responsive navigation and core journeys pass browser tests. |
 | 2. Opportunity intelligence & application operations | Verified internships/jobs discovery, source/freshness labels, search and filters, eligibility matching against academic profile, skill gap, saved opportunities, deadlines, reminders, application stages and follow-up notes. | 25% | 35% | No fabricated/live-claim listings; every sourced result has source and checked date; eligibility is explainable; deadline workflow tested. |
 | 3. Placement preparation suite | Resume versions per role, reliable PDF/DOCX export/import where feasible without paid services, JD-to-resume tailoring, transparent ATS checks, aptitude/technical/DSA practice, company preparation, mock interviews, answer feedback rubrics and progress tracking. | 25% | 45% | Complete preparation flow from a selected opportunity to a tailored resume and practice plan; exports verified in common office readers; practice progress persists. |
