@@ -33,7 +33,8 @@ assert.equal(result.jobs[0].url, '', 'JavaScript URLs must never survive backup 
 assert.equal(result.jobs[0].status, 'Interested', 'Unknown pipeline stages must be normalized');
 assert.equal(result.jobs[1].url, 'https://example.com/jobs/1', 'Valid HTTPS job links must survive');
 assert.equal(result.jobs[1].status, 'Applied', 'Valid pipeline stages must survive');
-const enrichedJob = vm.runInNewContext(source + '\\nnormalizeState({jobs:[{id:'' + 'feed-1' + '',title:'Remote Intern',company:'Example',source:'Jobicy',sourceId:'987654',jobType:'Internship',lastChecked:'2026-12-19T08:00:00Z',deadline:'2027-01-10',followUpDate:'2027-01-12',notes:'Call recruiter'}]})', { URL });
+const enrichedJobInput = JSON.stringify({jobs:[{id:'feed-1',title:'Remote Intern',company:'Example',source:'Jobicy',sourceId:'987654',jobType:'Internship',lastChecked:'2026-12-19T08:00:00Z',deadline:'2027-01-10',followUpDate:'2027-01-12',notes:'Call recruiter'}]});
+const enrichedJob = vm.runInNewContext(source + '\nnormalizeState(' + enrichedJobInput + ')', { URL });
 assert.equal(enrichedJob.jobs[0].source, 'Jobicy', 'Imported job source must persist');
 assert.equal(enrichedJob.jobs[0].deadline, '2027-01-10', 'Application deadlines must persist');
 assert.equal(enrichedJob.jobs[0].followUpDate, '2027-01-12', 'Follow-up dates must persist');
