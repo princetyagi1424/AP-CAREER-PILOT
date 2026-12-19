@@ -66,6 +66,15 @@ export function createClient() {
   await page.locator('#pTarget').fill('Software Engineer');
   await page.locator('#pSummary').fill('Computer science student building and testing web applications.');
   await page.locator('#pSkills').fill('Java, Data Structures, JavaScript');
+  await page.locator('#pUniversity').fill('GLA University');
+  await page.locator('#pCourse').fill('B.Tech');
+  await page.locator('#pBranch').fill('CSE (AI & DS)');
+  await page.locator('#pCurrentYear').selectOption('2nd year');
+  await page.locator('#pGraduationYear').fill('2029');
+  await page.locator('#pCgpa').fill('7.76');
+  await page.locator('#pBacklogs').fill('0');
+  await page.locator('#pOpportunityType').selectOption('Both internship and placement');
+  await page.locator('#pPreferredLocations').fill('Mathura, Remote');
   await page.locator('#addEducation').click();
   await page.locator('[data-edu="0"][data-k="degree"]').fill('B.Tech CSE');
   await page.locator('[data-edu="0"][data-k="school"]').fill('Test University');
@@ -75,6 +84,10 @@ export function createClient() {
   await page.locator('[data-proj="0"][data-k="detail"]').fill('<img src=x onerror=alert(1)>Built a sample application.');
   await page.locator('#saveProfile').click();
   assert.equal(await page.locator('#avatar').textContent(), 'C');
+  await page.locator('#nav [data-page="overview"]').click();
+  assert.ok((await page.locator('#studentSnapshot').innerText()).includes('GLA University'));
+  assert.ok((await page.locator('#studentSnapshot').innerText()).includes('2029'));
+  assert.ok((await page.locator('#nextActionTitle').innerText()).length > 0);
 
   // Resume preview must escape user content and export RTF.
   await page.locator('#nav [data-page="resume"]').click();
