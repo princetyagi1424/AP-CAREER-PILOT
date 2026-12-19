@@ -113,7 +113,7 @@ try {
     profile: { name: 'Imported Test', email: 'import@example.com' },
     jobs: [{ id: 'unsafe', title: 'Unsafe link', company: 'Test', url: 'javascript:alert(1)', status: 'Unknown' }]
   };
-  await page.locator('#nav [data-page="settings"]').click();
+  await page.locator('[data-page="settings"]').click();
   await page.locator('#importFile').setInputFiles({
     name: 'unsafe-backup.json',
     mimeType: 'application/json',
