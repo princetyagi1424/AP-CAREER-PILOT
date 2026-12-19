@@ -31,6 +31,8 @@ for (const id of ["pUniversity","pCourse","pBranch","pCurrentYear","pGraduationY
 if (!html.includes('Your next best action') || !html.includes('Student placement profile')) throw new Error('Student dashboard cockpit is incomplete');
 for (const token of ["fetchRemoteJobs","eligibilityFor","feedGeo","jobTypeFilter","jDeadline","jFollowUp","jNotes","lastChecked","publishedAt","Jobicy"]) if (!html.includes(token)) throw new Error('Missing opportunity intelligence feature: ' + token);
 for (const token of ['upcomingActions','loadMoreJobs','nextCursor','apcp-jobicy-last-request','sessionStorage']) if (!html.includes(token)) throw new Error('Missing opportunity freshness/deadline workflow: ' + token);
+for (const source of ["internship.aicte-india.org/internships","ncs.gov.in/","student-career-portal.aicte-india.org","naukri.com/internship-jobs","linkedin.com/jobs/internship-jobs","internshala.com"]) if (!html.includes(source)) throw new Error('Missing India student opportunity source: ' + source);
+if (!html.includes('openJobEditor') || !html.includes('data-edit-job')) throw new Error('Application records must support editing');
 const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
 const duplicates = [...new Set(ids.filter((id, index) => ids.indexOf(id) !== index))];
 if (duplicates.length) throw new Error('Duplicate HTML ids: ' + duplicates.join(', '));
