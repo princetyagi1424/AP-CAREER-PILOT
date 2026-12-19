@@ -54,6 +54,30 @@ export function createClient() {
   };
 }`
   }));
+  await page.route('https://jobicy.com/api/jobs**', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    headers: { 'access-control-allow-origin': '*' },
+    body: JSON.stringify({
+      success: true,
+      jobCount: 1,
+      jobs: [{
+        id: 987654,
+        url: 'https://jobicy.com/jobs/example-intern',
+        jobTitle: 'Software Engineering Intern',
+        companyName: 'Example Remote',
+        jobGeo: 'APAC',
+        jobType: ['Internship'],
+        jobLevel: 'Entry-level',
+        jobExcerpt: 'B.Tech internship for graduating in 2029 with minimum CGPA 7.0 and no active backlogs.',
+        pubDate: '2026-12-19T07:00:00Z',
+        salaryMin: 1000,
+        salaryMax: 1500,
+        salaryCurrency: 'USD',
+        salaryPeriod: 'monthly'
+      }]
+    })
+  }));
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
   await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
@@ -115,9 +139,23 @@ export function createClient() {
   await page.locator('#jTitle').fill('Software Engineer');
   await page.locator('#jCompany').fill('Example Corp');
   await page.locator('#jUrl').fill('https://example.com/careers/role');
+  await page.locator('#jType').selectOption('Full-time');
+  await page.locator('#jDeadline').fill('2027-01-10');
+  await page.locator('#jFollowUp').fill('2027-01-12');
+  await page.locator('#jNotes').fill('Follow up with campus recruiter.');
   await page.locator('#jStatus').selectOption('Saved');
   await page.locator('#saveJob').click();
   assert.ok((await page.locator('#jobsTable').innerText()).includes('Software Engineer'));
+  assert.ok((await page.locator('#jobsTable').innerText()).includes('2027-01-10'));
+  await page.locator('#fetchRemoteJobs').click();
+  await page.getByText('Software Engineering Intern', { exact: false }).waitFor();
+  assert.ok((await page.locator('#jobsTable').innerText()).includes('Example Remote'));
+  assert.ok((await page.locator('#jobsTable').innerText()).includes('Likely eligible'));
+  await page.locator('#fetchRemoteJobs').click();
+  assert.equal(await page.locator('#jobsTable tr').count(), 2, 'Repeated feed imports must deduplicate by source listing ID');
+  await page.locator('#jobTypeFilter').selectOption('internship');
+  assert.equal(await page.locator('#jobsTable tr').count(), 1, 'Opportunity type filter must narrow listings');
+  await page.locator('#jobTypeFilter').selectOption('all');
   await page.locator('#nav [data-page="tracker"]').click();
   await page.locator('#kanban select[data-stage]').first().selectOption('Applied');
 
