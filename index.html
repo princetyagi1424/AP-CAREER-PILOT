@@ -215,17 +215,7 @@ const skillTaxonomy=['Java','Python','C','C++','JavaScript','TypeScript','SQL','
 function analyseJobDescription(jd,evidence){
  const normalize=x=>String(x||'').toLowerCase().replace(/\s+/g,' ').trim();
  const containsTerm=(haystack,term)=>{
-  const escaped=String(term).replace(/[.*+?^$()|[\]\\]/g,'\\function analyseJobDescription(jd,evidence){
- const norm=x=>String(x||'').toLowerCase().replace(/\s+/g,' ').trim();
- const text=norm(jd),profile=norm(evidence);
- const found=[],missing=[];
- for(const term of skillTaxonomy){const t=norm(term);if(text.includes(t)){(profile.includes(t)?found:missing).push(term)}}
- const sentences=jd.split(/[.\\n;]+/).map(x=>x.trim()).filter(Boolean);
- const required=sentences.filter(x=>/\\b(required|must have|minimum qualification|basic qualification|you have|need to have)\\b/i.test(x)).slice(0,8);
- const preferred=sentences.filter(x=>/\\b(preferred|nice to have|bonus|good to have|desirable)\\b/i.test(x)).slice(0,8);
- const eligibility=sentences.filter(x=>/\\b(graduat|degree|bachelor|master|work authorization|visa|location|internship dates|expected to graduate)\\b/i.test(x)).slice(0,8);
- return {found,missing,required,preferred,eligibility};
-}');
+  const escaped=String(term).replace(/[.*+?^$()|[\]\\]/g,'\\$&');
   if(String(term).toLowerCase()==='c')return /(^|[^a-z0-9+#])c([^a-z0-9+#]|$)/i.test(haystack);
   return new RegExp('(^|[^a-z0-9])'+escaped+'(?=$|[^a-z0-9])','i').test(haystack);
  };
