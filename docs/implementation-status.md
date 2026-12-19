@@ -1,11 +1,14 @@
 # Implementation status
 
-Updated: 18 December 2026
+Updated: 19 December 2026
 
 ## Implemented and verified
 - Responsive dashboard and navigation
 - Local master profile with education, projects, skills, experience and certifications
 - Editable resume draft and browser print-to-PDF
+- MNC playbook for 10 target employers with official career portal links
+- Company/role-targeted resume tailoring with pasted job-description keyword comparison
+- Multiple locally saved resume versions, selectable layout preference and plain-text export
 - Heuristic ATS checklist and JD keyword overlap
 - Manual job/opportunity entry, search, filters and status board
 - Cover-letter draft generation from user-provided evidence
@@ -32,7 +35,7 @@ Updated: 18 December 2026
 - LinkedIn profile import/analyzer
 - GitHub project/repository analyzer
 - Resume PDF/DOCX import and DOCX export
-- Multiple resume templates, versions and per-job tailoring workflow
+- DOCX import/export and advanced visual resume templates
 - Interview scoring / audio-video simulation
 - Admin dashboard, analytics and production observability
 - Normalized cloud CRUD for the resumes, opportunities and interview history tables (current profile sync uses one RLS-protected JSONB profile row)
@@ -47,3 +50,7 @@ Updated: 18 December 2026
 7. Add automated end-to-end, accessibility and mobile tests.
 
 No paid provider is required. Do not enable billing or upgrade a service to overcome a free-tier limit.
+
+
+## MNC resume research
+- See [docs/mnc-resume-research.md](mnc-resume-research.md) for source-linked company guidance, scope and integrity rules.
