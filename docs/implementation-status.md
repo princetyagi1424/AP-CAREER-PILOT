@@ -4,6 +4,8 @@ Updated: 19 December 2026
 
 ## Implemented
 
+- Student-first dashboard with a dynamic next-best-action panel, placement profile snapshot and clearer typography/navigation.
+- Structured student profile fields: university, degree, branch, current year, expected graduation, CGPA, backlogs, internship/placement preference and preferred locations.
 - Local-first dashboard, master profile, education/projects, manual opportunity tracker, cover-letter draft, interview practice, roadmap and portfolio-copy generator.
 - Ten-company MNC Playbook with official career portals and public-source preparation guidance.
 - Company practice mode with tailored mock prompts for Google, Microsoft, Amazon, Meta, Apple, NVIDIA, Adobe, Salesforce, IBM and Atlassian. Prompts are practice material, not actual or leaked interview questions.
@@ -18,12 +20,16 @@ Updated: 19 December 2026
 - Cloudflare Pages _headers security policy with CSP, MIME protection, referrer policy, frame protection and restricted browser permissions.
 - GitHub Actions checks for embedded JavaScript syntax, unique IDs, research/privacy safeguards, JD analysis, local-state normalization, security headers and Playwright browser smoke workflows, including mocked Supabase auth/upload/restore.
 
+## Five-phase master roadmap
+
+See [master-platform-roadmap.md](master-platform-roadmap.md). Phase 1 (Student foundation & experience) is implemented on main: academic profile fields, student dashboard snapshot, next-best-action guidance, responsive cockpit layout, typography refinement and regression coverage. Overall estimated product-scope completion is 35%; phases 2–5 remain in progress.
+
 ## Automated test coverage
 
 - scripts/check-app.mjs: inline JavaScript syntax, required modules, unique IDs, privacy/sign-in disclosures, accessibility hooks, PWA cache and Cloudflare security headers.
 - scripts/test-analysis.mjs: evidence-backed skill matching, C/C++ boundary handling, required/preferred extraction and eligibility phrases.
 - scripts/test-state.mjs: default/legacy/malformed state handling, typed fields, safe URL normalization and backup data integrity.
-- scripts/browser-smoke.mjs: Chromium checks for profile, education/projects, resume preview/RTF download, ATS, job capture, pipeline movement, cover letters, company interview practice, roadmap, portfolio, persistence, backup import, unsafe links and mobile navigation.
+- scripts/browser-smoke.mjs: Chromium checks for profile, academic/placement fields, dashboard snapshot and next action, education/projects, resume preview/RTF download, ATS, job capture, pipeline movement, cover letters, company interview practice, roadmap, portfolio, persistence, backup import, unsafe links and mobile navigation.
 
 GitHub Actions validates the current main commit with static checks, JD analysis tests, state/backup tests, Playwright Chromium smoke tests (including mocked Supabase sign-in/upload/restore and storage-quota handling), and Cloudflare Pages security-header checks. Check the repository Actions tab for the current commit's pass/fail result. A successful Chromium smoke suite is not a substitute for exhaustive cross-browser or manual document-rendering review.
 
