@@ -47,6 +47,7 @@
   <button data-page="tracker"><span class="ico">▦</span>Application tracker</button>
   <button data-page="cover"><span class="ico">✉</span>Cover letter</button>
   <button data-page="interview"><span class="ico">◌</span>Interview practice</button>
+  <button data-page="assessments"><span class="ico">▣</span>Aptitude & DSA</button>
   <button data-page="roadmap"><span class="ico">⌁</span>Career roadmap</button>
   <button data-page="portfolio"><span class="ico">◇</span>Portfolio builder</button>
  </nav>
@@ -145,6 +146,10 @@
   <div class="grid two"><div class="card"><div class="field"><label>Interview category</label><select id="iCategory"><option>Behavioural</option><option>HR</option><option>Technical - Software</option><option>Data & Analytics</option><option>Project discussion</option></select></div><div class="field"><label>Company practice mode</label><select id="iCompany"><option value="">General / no company selected</option><option>Google</option><option>Microsoft</option><option>Amazon</option><option>Meta</option><option>Apple</option><option>NVIDIA</option><option>Adobe</option><option>Salesforce</option><option>IBM</option><option>Atlassian</option></select></div><div class="field"><label>Target role</label><input id="iRole" placeholder="e.g. Software Engineer"></div><div class="callout" id="questionBox" role="status" aria-live="polite"><strong>Your question will appear here.</strong><br>Select a category and generate a question.</div><p class="tiny muted">Company prompts are practice questions based on public hiring guidance, not actual or leaked interview questions. Always follow the current role-specific recruiter instructions.</p><div class="field" style="margin-top:15px"><label>Your answer</label><textarea id="iAnswer" rows="8" placeholder="Write your answer. For behavioural questions, use Situation, Task, Action, Result."></textarea></div><button class="btn" id="saveAnswer">Save practice answer</button></div>
    <div class="card"><h2>Answer review guide</h2><div id="reviewGuide" class="list"><div class="list-row"><span>Did you answer the exact question?</span><span class="pill">Check</span></div><div class="list-row"><span>Did you give a specific example?</span><span class="pill">Check</span></div><div class="list-row"><span>Did you explain your own contribution?</span><span class="pill">Check</span></div><div class="list-row"><span>Did you state the outcome honestly?</span><span class="pill">Check</span></div></div><div class="section-head"><h2>Practice history</h2></div><div id="practiceHistory" class="list"></div></div></div>
  </section>
+ <section class="page" id="page-assessments">
+  <div class="hero"><div><div class="eyebrow">Placement preparation · Phase 3</div><h1>Aptitude & technical assessments.</h1><p class="sub">Attempt short, timed practice sets. Scores are saved only in this browser and are for self-assessment.</p></div></div>
+  <div class="grid two"><div class="card"><h2>Start a practice test</h2><div class="field"><label>Practice track</label><select id="assessmentCategory"><option value="Aptitude">Quantitative aptitude</option><option value="DSA">Data structures & algorithms</option><option value="CS Fundamentals">Core CS fundamentals</option></select></div><div class="callout">Each set contains 5 questions and has a 10-minute time limit. Questions are original practice material, not company interview questions.</div><div class="toolbar"><button class="btn" id="startAssessment">Start 10-minute test</button><button class="btn secondary" id="submitAssessment" disabled>Submit answers</button><span class="pill" id="assessmentTimer">10:00</span></div><div id="assessmentQuestions" class="list" aria-live="polite"><div class="empty">Choose a track and start a test.</div></div><div id="assessmentResult" class="callout hide" role="status" aria-live="polite"></div></div><div class="card"><div class="section-head"><h2>Preparation progress</h2><span class="pill" id="assessmentCount">0 attempts</span></div><div class="grid stats"><div><div class="stat-label">Tests attempted</div><div class="stat-value" id="assessmentAttempts">0</div></div><div><div class="stat-label">Average score</div><div class="stat-value" id="assessmentAverage">—</div></div></div><div class="section-head"><h2>Recent attempts</h2></div><div id="assessmentHistory" class="list"><div class="empty">Your completed tests will appear here.</div></div></div></div>
+ </section>
  <section class="page" id="page-roadmap">
   <div class="hero"><div><div class="eyebrow">Skill development</div><h1>Build a realistic career roadmap.</h1><p class="sub">Choose a target role and turn its common skills into a checklist. Adjust it to your actual goals.</p></div><button class="btn" id="generateRoadmap">Create roadmap</button></div>
   <div class="grid two"><div class="card"><h2>Your target</h2><div class="field"><label>Target role</label><input id="roadRole" placeholder="e.g. Frontend Developer"></div><div class="field"><label>Current skills</label><textarea id="roadSkills" placeholder="React, JavaScript, CSS..."></textarea></div><div class="field"><label>Weekly learning time</label><select id="roadHours"><option value="3">3 hours</option><option value="5" selected>5 hours</option><option value="8">8 hours</option><option value="12">12 hours</option></select></div></div><div class="card"><h2>Roadmap checklist</h2><div id="roadmapList" class="list"><div class="empty">Generate a roadmap to create your learning checklist.</div></div></div></div>
@@ -168,7 +173,7 @@
 const KEY='ap-career-pilot-v1';
 const DEFAULT_SUPABASE_URL='https://bxumigrczxntqfaxdvob.supabase.co';
 const DEFAULT_SUPABASE_KEY='sb_publishable_QhPCo1VVQAm22E8T7BwaSw_HomxT9Ns';
-const defaults={schemaVersion:2,profile:{name:'',email:'',phone:'',location:'',linkedin:'',github:'',target:'',level:'Student / Fresher',university:'',course:'',branch:'',currentYear:'',graduationYear:'',cgpa:'',backlogs:'',opportunityType:'',preferredLocations:'',summary:'',skills:'',experience:'',certs:''},education:[],projects:[],resume:{headline:'',summary:'',skills:'',details:'',company:'General / All companies',template:'classic',targetRole:'',jobUrl:'',jobDescription:''},resumeVersions:[],jobs:[],practice:[],roadmap:[],settings:{supabaseUrl:DEFAULT_SUPABASE_URL,supabaseKey:DEFAULT_SUPABASE_KEY,cloudDisabled:false}};
+const defaults={schemaVersion:2,profile:{name:'',email:'',phone:'',location:'',linkedin:'',github:'',target:'',level:'Student / Fresher',university:'',course:'',branch:'',currentYear:'',graduationYear:'',cgpa:'',backlogs:'',opportunityType:'',preferredLocations:'',summary:'',skills:'',experience:'',certs:''},education:[],projects:[],resume:{headline:'',summary:'',skills:'',details:'',company:'General / All companies',template:'classic',targetRole:'',jobUrl:'',jobDescription:''},resumeVersions:[],jobs:[],practice:[],assessmentHistory:[],roadmap:[],settings:{supabaseUrl:DEFAULT_SUPABASE_URL,supabaseKey:DEFAULT_SUPABASE_KEY,cloudDisabled:false}};
 const isRecord=value=>!!value&&typeof value==='object'&&!Array.isArray(value);
 const textValue=value=>typeof value==='string'?value:'';
 function safeHttpUrl(value){try{const url=new URL(String(value||''));return ['http:','https:'].includes(url.protocol)&&!url.username&&!url.password?url.href:''}catch{return ''}}
@@ -184,14 +189,14 @@ function normalizeState(value){
  const versions=Array.isArray(source.resumeVersions)?source.resumeVersions.slice(0,100).filter(v=>isRecord(v)&&/^[A-Za-z0-9_-]{1,64}$/.test(String(v.id??''))).map(v=>({id:textValue(String(v.id??'')),name:textValue(v.name),company:textValue(v.company),template:['classic','compact','modern'].includes(v.template)?v.template:'classic',createdAt:textValue(v.createdAt),resume:{...defaults.resume,...(isRecord(v.resume)?Object.fromEntries(Object.keys(defaults.resume).map(k=>[k,textValue(v.resume[k])])):{})}})):[];
  const settings={...defaults.settings,...(isRecord(source.settings)?source.settings:{})};
  settings.cloudDisabled=settings.cloudDisabled===true;settings.supabaseUrl=safeOriginUrl(settings.supabaseUrl)||(settings.cloudDisabled?'':DEFAULT_SUPABASE_URL);settings.supabaseKey=textValue(settings.supabaseKey)||(settings.cloudDisabled?'':DEFAULT_SUPABASE_KEY);
- return {schemaVersion:2,profile,education:normalizeRows(source.education,['degree','school','year','detail']),projects:normalizeRows(source.projects,['name','link','detail']).map(p=>({...p,link:safeHttpUrl(p.link)})),resume,resumeVersions:versions,jobs,practice:normalizeRows(source.practice,['question','answer','category','company','role','date']),roadmap:Array.isArray(source.roadmap)?source.roadmap.slice(0,500).filter(isRecord).map((item,index)=>({id:index,task:textValue(item.task),done:item.done===true,week:Number.isFinite(Number(item.week))?Math.max(1,Math.min(520,Number(item.week))):1})):[],settings};
+ return {schemaVersion:2,profile,education:normalizeRows(source.education,['degree','school','year','detail']),projects:normalizeRows(source.projects,['name','link','detail']).map(p=>({...p,link:safeHttpUrl(p.link)})),resume,resumeVersions:versions,jobs,practice:normalizeRows(source.practice,['question','answer','category','company','role','date']),assessmentHistory:Array.isArray(source.assessmentHistory)?source.assessmentHistory.slice(0,100).filter(isRecord).map(x=>({category:textValue(x.category),correct:Math.max(0,Math.min(5,Number(x.correct)||0)),total:5,score:Math.max(0,Math.min(100,Number(x.score)||0)),durationSeconds:Math.max(0,Math.min(600,Number(x.durationSeconds)||0)),date:textValue(x.date)})):[],roadmap:Array.isArray(source.roadmap)?source.roadmap.slice(0,500).filter(isRecord).map((item,index)=>({id:index,task:textValue(item.task),done:item.done===true,week:Number.isFinite(Number(item.week))?Math.max(1,Math.min(520,Number(item.week))):1})):[],settings};
 }
 let state=loadState(),currentQuestion='',storageUnavailable=false;
 function loadState(){try{return normalizeState(JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{return normalizeState(defaults)}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state));storageUnavailable=false;if(cloudUser)cloudDirty=true;renderOverview();return true}catch(error){storageUnavailable=true;return false}}
 function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(m){if(storageUnavailable&&/\b(saved|imported|updated|created|deleted|configured)\b/i.test(m))m='Changes are in memory only; browser storage is unavailable. Export a backup before leaving.';const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200)}
-function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+page).classList.add('active');document.querySelectorAll('#sidebar [data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.getElementById('crumb').textContent=page.charAt(0).toUpperCase()+page.slice(1);document.getElementById('sidebar').classList.remove('open');document.getElementById('menuBtn').setAttribute('aria-expanded','false');if(page==='profile')fillProfile();if(page==='resume')renderResume();if(page==='companies')renderCompanies();if(page==='jobs')renderJobs();if(page==='tracker')renderKanban();if(page==='interview')renderPractice();if(page==='settings'){fillSettings();initCloudAuth()}}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+page).classList.add('active');document.querySelectorAll('#sidebar [data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===page));document.getElementById('crumb').textContent=page.charAt(0).toUpperCase()+page.slice(1);document.getElementById('sidebar').classList.remove('open');document.getElementById('menuBtn').setAttribute('aria-expanded','false');if(page==='profile')fillProfile();if(page==='resume')renderResume();if(page==='companies')renderCompanies();if(page==='jobs')renderJobs();if(page==='tracker')renderKanban();if(page==='interview')renderPractice();if(page==='assessments')renderAssessments();if(page==='settings'){fillSettings();initCloudAuth()}}
 document.getElementById('sidebar').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
 document.getElementById('menuBtn').onclick=()=>{const open=document.getElementById('sidebar').classList.toggle('open');document.getElementById('menuBtn').setAttribute('aria-expanded',String(open));document.getElementById('menuBtn').setAttribute('aria-label',open?'Close navigation':'Open navigation')};
@@ -432,6 +437,72 @@ function nextQuestion(){const cat=document.getElementById('iCategory').value,com
 document.getElementById('newQuestion').onclick=nextQuestion;
 document.getElementById('saveAnswer').onclick=()=>{const answer=document.getElementById('iAnswer').value.trim(),company=document.getElementById('iCompany').value;if(!currentQuestion||!answer){toast('Generate a question and write your answer');return}state.practice.unshift({question:currentQuestion,answer,category:document.getElementById('iCategory').value,company,role:document.getElementById('iRole').value,date:new Date().toLocaleDateString()});save();renderPractice();toast('Practice answer saved')};
 function renderPractice(){document.getElementById('practiceHistory').innerHTML=state.practice.slice(0,8).map(x=>'<div class="list-row"><div><b class="tiny">'+esc(x.company?x.category+' · '+x.company:x.category)+'</b><div class="tiny muted">'+esc(x.question)+'</div></div><span class="pill good">'+esc(x.date)+'</span></div>').join('')||'<div class="empty">No saved practice answers yet.</div>'}
+
+const assessmentBank={
+ Aptitude:[
+  {q:'A product costs ₹800 after a 20% discount. What was its marked price?',o:['₹960','₹1,000','₹1,040','₹1,200'],a:1,e:'800 is 80% of marked price, so 800 ÷ 0.8 = 1,000.'},
+  {q:'A train travels 180 km in 3 hours. What is its average speed?',o:['45 km/h','50 km/h','60 km/h','90 km/h'],a:2,e:'Average speed = distance ÷ time = 180 ÷ 3 = 60 km/h.'},
+  {q:'The average of 12, 18 and 24 is:',o:['16','18','20','22'],a:1,e:'(12 + 18 + 24) ÷ 3 = 18.'},
+  {q:'If 5 workers finish a task in 12 days, how many days would 10 workers take at the same rate?',o:['3','6','12','24'],a:1,e:'Total work is 5 × 12 = 60 worker-days; 60 ÷ 10 = 6 days.'},
+  {q:'A number increases from 80 to 100. What is the percentage increase?',o:['20%','25%',' શ30%','шы40%'],a:1,e:'Increase = 20; (20 ÷ 80) × 100 = 25%.'},
+  {q:'A bag has 3 red and 2 blue balls. Probability of drawing a blue ball is:',o:['1/5','2/5','3/5','1/2'],a:1,e:'2 blue outcomes out of 5 total outcomes = 2/5.'}
+ ],
+ DSA:[
+  {q:'Which data structure follows LIFO?',o:['Queue','Stack','Linked list','Heap'],a:1,e:'A stack removes the most recently inserted item first (Last In, First Out).'},
+  {q:'What is the time complexity of binary search on a sorted array?',o:['O(1)','O(log n)','O(n)','O(n log n)'],a:1,e:'The search interval is halved at each step.'},
+  {q:'Which traversal of a BST returns keys in sorted order?',o:['Preorder','Postorder','Inorder','Level order'],a:2,e:'Inorder traversal visits left subtree, root, then right subtree.'},
+  {q:'Which structure is commonly used for BFS?',o:['Stack','Queue','Min heap','Hash set'],a:1,e:'BFS explores nodes level by level using a FIFO queue.'},
+  {q:'What is the worst-case search time in an unbalanced BST with n nodes?',o:['O(1)','O(log n)','O(n)','O(n log n)'],a:2,e:'A skewed BST can behave like a linked list.'},
+  {q:'Which technique is most suitable for shortest paths in an unweighted graph?',o:['DFS','BFS','Merge sort','Binary search'],a:1,e:'BFS discovers vertices in nondecreasing edge distance.'}
+ ],
+ 'CS Fundamentals':[
+  {q:'Which OS component decides which ready process gets CPU time?',o:['Compiler','Scheduler','Linker','Loader'],a:1,e:'The CPU scheduler selects a process from the ready queue.'},
+  {q:'Which SQL clause filters groups after aggregation?',o:['WHERE','ORDER BY','HAVING','DISTINCT'],a:2,e:'HAVING filters grouped rows after GROUP BY aggregation.'},
+  {q:'Which protocol provides reliable, ordered byte-stream delivery?',o:['UDP','IP','TCP','DNS'],a:2,e:'TCP provides reliable, ordered delivery using acknowledgements and retransmission.'},
+  {q:'What does a primary key guarantee?',o:['Duplicate values','Unique, non-null row identity','Sorted rows','Encrypted values'],a:1,e:'A primary key uniquely identifies each row and cannot be NULL.'},
+  {q:'Which memory is typically volatile?',o:['SSD','ROM','RAM','Blu-ray'],a:2,e:'RAM loses its contents when power is removed.'},
+  {q:'What is the purpose of a deadlock-avoidance algorithm?',o:['Increase file size','Prevent unsafe resource allocation states','Encrypt processes','Remove all scheduling'],a:1,e:'Avoidance grants requests only when the resulting state remains safe.'}
+ ]
+};
+let activeAssessment=null,assessmentTicker=null;
+function renderAssessments(){
+ const h=state.assessmentHistory||[],avg=h.length?Math.round(h.reduce((n,x)=>n+x.score,0)/h.length):null;
+ document.getElementById('assessmentCount').textContent=h.length+' attempts';
+ document.getElementById('assessmentAttempts').textContent=h.length;
+ document.getElementById('assessmentAverage').textContent=avg===null?'—':avg+'%';
+ document.getElementById('assessmentHistory').innerHTML=h.slice(0,8).map(x=>'<div class="list-row"><div><b class="tiny">'+esc(x.category)+'</b><div class="tiny muted">'+esc(x.date)+' · '+Math.floor(x.durationSeconds/60)+'m '+(x.durationSeconds%60)+'s</div></div><span class="pill '+(x.score>=70?'good':'warn')+'">'+x.score+'% ('+x.correct+'/5)</span></div>').join('')||'<div class="empty">Your completed tests will appear here.</div>';
+}
+function finishAssessment(auto=false){
+ if(!activeAssessment)return;
+ if(assessmentTicker){clearInterval(assessmentTicker);assessmentTicker=null}
+ const elapsed=Math.min(600,Math.round((Date.now()-activeAssessment.startedAt)/1000));
+ const answers=[...document.querySelectorAll('[data-assessment-answer]:checked')];
+ const correct=answers.filter(x=>Number(x.value)===activeAssessment.questions[Number(x.dataset.question)].a).length;
+ const score=Math.round(correct/5*100);
+ state.assessmentHistory.unshift({category:activeAssessment.category,correct,total:5,score,durationSeconds:elapsed,date:new Date().toLocaleDateString()});
+ save();
+ const explanations=activeAssessment.questions.map((q,i)=>'<div class="list-row"><div><b class="tiny">Q'+(i+1)+'. '+esc(q.q)+'</b><div class="tiny muted">'+esc(q.e)+'</div></div><span class="pill">'+(Number(document.querySelector('[data-assessment-answer][data-question="'+i+'"]:checked')?.value)===q.a?'Correct':'Answer: '+esc(q.o[q.a]))+'</span></div>').join('');
+ document.getElementById('assessmentResult').classList.remove('hide');
+ document.getElementById('assessmentResult').innerHTML='<strong>'+(auto?'Time is up. ':'')+'Result: '+correct+'/5 ('+score+'%)</strong><p class="tiny muted">Review the explanations below. This is a practice score, not a placement prediction.</p>'+explanations;
+ document.getElementById('assessmentQuestions').querySelectorAll('input').forEach(x=>x.disabled=true);
+ document.getElementById('submitAssessment').disabled=true;
+ document.getElementById('startAssessment').disabled=false;
+ activeAssessment=null;renderAssessments();toast('Practice test saved');
+}
+document.getElementById('startAssessment').onclick=()=>{
+ if(assessmentTicker)clearInterval(assessmentTicker);
+ const category=document.getElementById('assessmentCategory').value;
+ const pool=assessmentBank[category];
+ const questions=pool.slice(0,5);
+ activeAssessment={category,questions,startedAt:Date.now()};
+ document.getElementById('assessmentResult').classList.add('hide');
+ document.getElementById('assessmentQuestions').innerHTML=questions.map((q,i)=>'<div class="list-row" style="display:block"><b class="tiny">Q'+(i+1)+'. '+esc(q.q)+'</b>'+q.o.map((o,j)=>'<label style="display:flex;gap:8px;align-items:center;margin:9px 0;font-size:12px"><input type="radio" name="assessment-'+i+'" data-assessment-answer data-question="'+i+'" value="'+j+'">'+esc(o)+'</label>').join('')+'</div>').join('');
+ document.getElementById('startAssessment').disabled=true;document.getElementById('submitAssessment').disabled=false;
+ const tick=()=>{if(!activeAssessment)return;const remaining=Math.max(0,600-Math.floor((Date.now()-activeAssessment.startedAt)/1000));document.getElementById('assessmentTimer').textContent=Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0');if(!remaining)finishAssessment(true)};
+ tick();assessmentTicker=setInterval(tick,1000);
+};
+document.getElementById('submitAssessment').onclick=()=>finishAssessment(false);
+
 document.getElementById('generateRoadmap').onclick=()=>{const role=document.getElementById('roadRole').value.trim()||state.profile.target||'Your target role',skills=(document.getElementById('roadSkills').value||state.profile.skills).toLowerCase(),hrs=+document.getElementById('roadHours').value;const common=['Read 5 job descriptions and list repeated requirements','Review core programming / domain fundamentals','Build one small project that demonstrates a target skill','Write a clear README and document your decisions','Practice explaining your project in a 3-minute walkthrough','Update your resume with verified project evidence','Complete two role-specific mock interviews','Review progress and choose the next skill gap'];const roleTasks=/frontend|web|react/.test(role.toLowerCase())?['Build a responsive accessible interface','Practice JavaScript, TypeScript and browser fundamentals','Learn API integration, state management and testing']: /data|analyst|science/.test(role.toLowerCase())?['Practice SQL joins, aggregation and window functions','Analyze a public dataset and explain findings','Build a reproducible Python data workflow']:['Practice DSA fundamentals and complexity analysis','Build a small end-to-end software project','Review databases, APIs, testing and Git workflows'];state.roadmap=[...roleTasks,...common].map((task,i)=>({id:i,task,done:false,week:Math.ceil((i+1)*hrs/5)}));state.roadRole=role;save();renderRoadmap();toast('Roadmap created')};
 function renderRoadmap(){document.getElementById('roadmapList').innerHTML=state.roadmap.map((x,i)=>'<div class="list-row"><label style="display:flex;gap:9px;align-items:flex-start;font-size:11px"><input type="checkbox" data-road="'+i+'" '+(x.done?'checked':'')+' style="accent-color:#80e4d5;margin-top:2px"><span style="'+(x.done?'text-decoration:line-through;color:#8290a8':'')+'">'+esc(x.task)+'</span></label><span class="pill">W'+x.week+'</span></div>').join('')||'<div class="empty">Generate a roadmap to create your learning checklist.</div>'}
 document.addEventListener('change',e=>{if(e.target.dataset.road!==undefined){state.roadmap[+e.target.dataset.road].done=e.target.checked;save();renderRoadmap()}});
