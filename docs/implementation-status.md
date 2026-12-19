@@ -18,6 +18,9 @@ Updated: 19 December 2026
 - On-demand Jobicy batch availability checks (up to 100 saved IDs per request) store `active`, `closed` or `unknown` and a checked timestamp separately from the student's application stage; failed checks do not mark listings closed.
 - Opportunity editor reliability: opening a new record resets stale form values, closing resets the form, and editing preserves the original saved date and provider attribution.
 - Application deadlines, follow-up dates and notes are captured; upcoming actions appear on the dashboard and application pipeline.
+- Opportunity filters cover application stage, opportunity type and provider availability (active/closed/unknown/not checked).
+- Local browser reminders: explicit notification permission plus user-triggered seven-day deadline/follow-up checks. These are not background push notifications.
+- iCalendar (`.ics`) export includes saved opportunity deadlines and follow-up dates for import into a calendar app.
 - Browser-local persistence, JSON backup/restore and schema normalization for legacy or malformed backups.
 - Optional Google sign-in and manual cloud backup/restore using the existing AP CareerPilot Supabase project. Full workspace snapshots are stored in career_profiles; local Supabase settings are excluded from the cloud payload.
 - Supabase project verified in AP PROJECTS on the Free plan, region ap-south-1, status ACTIVE_HEALTHY. Four public career tables exist with RLS enabled and user_id ownership policies; current table row counts are zero.
@@ -29,14 +32,14 @@ Updated: 19 December 2026
 
 ## Five-phase master roadmap
 
-See [master-platform-roadmap.md](master-platform-roadmap.md). Phase 1 (Student foundation & experience) is complete on main. Phase 2 (Opportunity intelligence & application operations) has its first increment on main: Jobicy remote feed, source/freshness labels, deduplication, academic eligibility hints, deadlines and follow-ups. Phase 2 is estimated at 70%; overall estimated product-scope completion is 58%. Phases 2–5 remain in progress.
+See [master-platform-roadmap.md](master-platform-roadmap.md). Phase 1 (Student foundation & experience) is complete on main. Phase 2 (Opportunity intelligence & application operations) is complete within its documented scope: Jobicy remote feed, direct trusted India portal directory, source/freshness labels, deduplication, explainable academic eligibility and skill-fit hints, provider availability checks, application-stage/type/availability filters, reliable tracker editing, deadlines/follow-ups, local browser reminders and `.ics` calendar export. Phase 2 is 100%; weighted overall product-scope completion is 65.25%. Phases 3–5 remain in progress.
 
 ## Automated test coverage
 
 - scripts/check-app.mjs: inline JavaScript syntax, required modules, unique IDs, privacy/sign-in disclosures, accessibility hooks, PWA cache and Cloudflare security headers.
 - scripts/test-analysis.mjs: evidence-backed skill matching, C/C++ boundary handling, required/preferred extraction and eligibility phrases.
 - scripts/test-state.mjs: default/legacy/malformed state handling, typed fields, safe URL normalization and backup data integrity.
-- scripts/browser-smoke.mjs: Chromium checks for profile, academic/placement fields, dashboard snapshot and next action, deadline/follow-up visibility, Jobicy feed import and batch availability check (mocked), eligibility hints, technical skill-fit calculation, India source directory, source-ID deduplication, opportunity edit/date preservation, editor reset, opportunity-type filtering, education/projects, resume preview/RTF download, ATS, pipeline movement, cover letters, company interview practice, roadmap, portfolio, persistence, backup import, unsafe links and mobile navigation.
+- scripts/browser-smoke.mjs: Chromium checks for profile, academic/placement fields, dashboard snapshot and next action, deadline/follow-up visibility, Jobicy feed import and batch availability check (mocked), local reminder permission/check flow, `.ics` calendar export content and date coverage, availability filtering, eligibility hints, technical skill-fit calculation, India source directory, source-ID deduplication, opportunity edit/date preservation, editor reset, opportunity-type filtering, education/projects, resume preview/RTF download, ATS, pipeline movement, cover letters, company interview practice, roadmap, portfolio, persistence, backup import, unsafe links and mobile navigation.
 
 GitHub Actions validates the current main commit with static checks, JD analysis tests, state/backup tests, Playwright Chromium smoke tests (including mocked Supabase sign-in/upload/restore and storage-quota handling), and Cloudflare Pages security-header checks. Check the repository Actions tab for the current commit's pass/fail result. A successful Chromium smoke suite is not a substitute for exhaustive cross-browser or manual document-rendering review.
 
@@ -45,7 +48,7 @@ GitHub Actions validates the current main commit with static checks, JD analysis
 - Google OAuth must be enabled in the Supabase Auth provider settings and the deployed site origin added to the redirect allowlist. The repo cannot supply a Google OAuth client secret; do not put it in frontend code or GitHub.
 - Resume/JD analysis is deterministic heuristic logic, not semantic matching, commercial ATS parsing, qualification verification or hiring prediction.
 - Print-to-PDF uses the browser print dialog. RTF is Word-compatible but is not native DOCX. PDF/DOCX import and native DOCX export are not implemented.
-- Job discovery includes an on-demand Jobicy remote feed and direct links to India portals. It is not a comprehensive India-wide feed; no auto-apply, LinkedIn/GitHub import or candidate-resume dataset is implemented. Provider availability checks are manual, not scheduled.
+- Job discovery includes an on-demand Jobicy remote feed and direct links to AICTE, NCS, AICTE Career Portal, Naukri, LinkedIn and Internshala. India portals are not scraped or automatically aggregated; no official third-party listing API was documented in the reviewed source material. No auto-apply, LinkedIn/GitHub account import or candidate-resume dataset is implemented. Provider availability checks and browser reminders are user-triggered; reminders do not run in the background.
 - Manual cloud upload/restore is implemented against career_profiles. The other three normalized tables (career_resumes, career_opportunities and career_practice_sessions) are provisioned with RLS but are not individually populated; the current backup uses one JSONB workspace snapshot.
 - Cloud upload/restore is manual, not continuous sync. The browser smoke test uses a mocked Supabase client; a real Google OAuth session and real Data API round-trip still require the provider setup and deployed redirect URL.
 - No paid API, billing upgrade or paid hosting feature is required by the repository.
