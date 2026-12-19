@@ -2,55 +2,34 @@
 
 Updated: 19 December 2026
 
-## Implemented and verified
-- Responsive dashboard and navigation
-- Local master profile with education, projects, skills, experience and certifications
-- Editable resume draft and browser print-to-PDF
-- MNC playbook for 10 target employers with official career portal links
-- Company/role-targeted resume tailoring with pasted job-description keyword comparison
-- Multiple locally saved resume versions, selectable layout preference and plain-text export
-- Heuristic ATS checklist and JD keyword overlap
-- Manual job/opportunity entry, search, filters and status board
-- Cover-letter draft generation from user-provided evidence
-- Interview question practice and local answer history
-- Target-role roadmap checklist
-- Portfolio copy generator
-- Local JSON export/import and delete controls
-- Supabase project created in AP PROJECTS, Mumbai region, Free plan intent
-- Initial database migration applied successfully
-- RLS enabled on career profile, resume, opportunity and practice tables
-- App preconfigured with project URL and publishable key
-- Google OAuth entry point, session restoration and profile JSON cloud backup/sync code
-- Offline app-shell cache
-- Static JavaScript syntax validation
+## Present in the feature branch (not yet production)
+- Existing dashboard, profile, education/project capture, opportunity tracker, cover-letter draft, interview practice, roadmap and portfolio-copy modules.
+- MNC Playbook for ten target employers, with official career portal links and public-source caveats.
+- Resume Studio target-company/layout controls, JD term comparison, local named versions, live text-first preview, print-to-PDF, plain-text export and Word-compatible RTF export.
+- Resume preview now renders separate Education, Projects, Experience, Skills and Certifications sections from profile data.
+- Saved resume versions can be selected and deleted locally.
+- Local JSON backup/restore and browser-local storage.
+- Research notes cite public employer guidance and university career-centre ATS guidance.
 
-## Requires owner configuration / external deployment
-- Google OAuth Client ID and Client Secret must be created in the owner's Google Cloud Console and entered in Supabase Auth provider settings.
-- Cloudflare Pages Git integration must be connected by the owner in Cloudflare dashboard.
-- Verify live OAuth redirect URL after Pages deploy.
+## Important limits
+- This is a feature-branch implementation. Pull request #1 is open and unmerged; production has not been updated by these commits.
+- No browser-based visual QA, mobile-device QA, accessibility audit or end-to-end interaction test has been completed in this work session.
+- GitHub Actions returned no workflow run for the latest commit when checked; do not treat static checks as passed until a run is visible and green.
+- RTF is Word-compatible rich text, not a native DOCX file. PDF is generated through the browser print dialog.
+- PDF/DOCX resume import and native DOCX export are not implemented.
+- JD comparison is literal token overlap and can miss synonyms, context, seniority and eligibility requirements. It is not an ATS parser or hiring prediction.
+- The ATS readiness number is a locally weighted checklist heuristic, not an ATS vendor score.
+- No automated job feed, scraping, auto-apply, live role freshness check, LinkedIn import or GitHub profile analysis is implemented.
+- Company cards do not represent private candidate resumes or unpublished recruiter preferences. The live role description overrides general notes.
+- Cloud sync and Google OAuth require owner-side provider configuration and live verification. Do not put service-role keys or OAuth client secrets in browser code.
+- Stay on free tiers; no billing upgrade or paid API is part of the implementation.
 
-## Not yet implemented
-- Automated job feeds / company career-page connectors
-- Company intelligence and verified company research profiles
-- LinkedIn profile import/analyzer
-- GitHub project/repository analyzer
-- Resume PDF/DOCX import and DOCX export
-- DOCX import/export and advanced visual resume templates
-- Interview scoring / audio-video simulation
-- Admin dashboard, analytics and production observability
-- Normalized cloud CRUD for the resumes, opportunities and interview history tables (current profile sync uses one RLS-protected JSONB profile row)
+## Next verification sequence
+1. Run the repository's static JavaScript check in GitHub Actions and confirm a green result.
+2. Open the app locally and test profile editing, resume preview, saved versions, RTF, print-to-PDF, backup/restore and mobile navigation.
+3. Inspect exported RTF in Word/LibreOffice and extract text from a sample PDF to verify reading order.
+4. Add automated tests for import validation, escaping, version persistence and keyword extraction.
+5. Complete owner-side OAuth setup and Cloudflare Pages deployment only after user approval.
+6. Consider permitted job feeds and role eligibility checks only after identifying an official/free source and rate limits.
 
-## Next implementation order
-1. Finish Google OAuth provider setup and verify real sign-in.
-2. Connect GitHub repository to Cloudflare Pages Free and verify production deploy.
-3. Add permitted job feeds with attribution, deduplication and last-verified timestamps.
-4. Add company research, GitHub public profile analysis and manual LinkedIn analysis.
-5. Add resume import/export, multiple templates, versioning and job-specific tailoring.
-6. Add interview feedback and role-specific skill-gap analysis.
-7. Add automated end-to-end, accessibility and mobile tests.
-
-No paid provider is required. Do not enable billing or upgrade a service to overcome a free-tier limit.
-
-
-## MNC resume research
-- See [docs/mnc-resume-research.md](mnc-resume-research.md) for source-linked company guidance, scope and integrity rules.
+No feature should claim selection probability, ATS pass status, live job status or company policy without an authoritative source.
