@@ -4,6 +4,7 @@ import vm from 'node:vm';
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const serviceWorker = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
 const browserSmoke = readFileSync(new URL('./browser-smoke.mjs', import.meta.url), 'utf8');
+const headers = readFileSync(new URL('../_headers', import.meta.url), 'utf8');
 const script = html.match(/<script>([\s\S]*?)<\/script>/);
 if (!script) throw new Error('Inline application script not found');
 new vm.Script(script[1], { filename: 'index.html:inline-script' });
@@ -44,5 +45,8 @@ if (!serviceWorker.includes("const CACHE = 'ap-careerpilot-static-v4'") || !serv
 }
 if (!browserSmoke.includes('serviceWorkers: \'block\'') || !browserSmoke.includes('Unsafe link')) {
   throw new Error('Browser smoke tests must cover local app flows and unsafe imported links');
+}
+if (!headers.includes('Content-Security-Policy:') || !headers.includes("script-src 'self' 'unsafe-inline' https://esm.sh") || !headers.includes('X-Content-Type-Options: nosniff')) {
+  throw new Error('Cloudflare Pages security headers must include the app CSP and MIME protection');
 }
 console.log('AP CareerPilot static checks passed (JS syntax, modules, unique IDs, privacy, accessibility and PWA update safeguards).');
