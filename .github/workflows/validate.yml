@@ -18,3 +18,4 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/check-app.mjs
+      - run: node scripts/test-analysis.mjs
