@@ -7,13 +7,14 @@ This is a static site. The current release needs no build command, paid API, Wor
 2. Authorize GitHub and select `princetyagi1424/AP-CAREER-PILOT`.
 3. Production branch: `main`.
 4. Framework preset: **None**.
-5. Build command: leave blank.
-6. Build output directory: repository root (`/` or `.`, depending on dashboard validation).
-7. Root directory: `/`.
-8. No environment variables are required for this static app.
-9. Deploy and retain the Free plan.
+5. Framework preset: **None**.
+6. Build command: leave blank (this repository is plain static HTML; no build step is required).
+7. Build output directory: `.` (repository root).
+8. Root directory: `/` (repository root).
+9. No environment variables are required for this static app.
+10. Deploy and retain the Free plan.
 
-Each push to `main` triggers deployment after Git integration is enabled.
+Each push to `main` triggers deployment only when the Cloudflare Pages project is connected to this exact GitHub repository, `main` is selected as the production branch, and automatic production deployments are enabled. GitHub Actions validation does not itself deploy to Cloudflare.
 
 ## Optional sign-in experiment
 Google OAuth is not needed for the product's core features. The current UI can test Supabase Google sign-in, but it does not persist career data to Supabase or sync across devices. Do not treat successful OAuth as a backup or sync confirmation. The safest default is to leave this optional configuration blank.

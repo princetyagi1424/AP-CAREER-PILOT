@@ -1,4 +1,4 @@
-const CACHE = 'ap-careerpilot-static-v2';
+const CACHE = 'ap-careerpilot-static-v3';
 const CORE = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', event => {
