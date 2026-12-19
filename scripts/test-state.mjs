@@ -35,7 +35,7 @@ assert.equal(result.jobs[1].url, 'https://example.com/jobs/1', 'Valid HTTPS job 
 assert.equal(result.jobs[1].status, 'Applied', 'Valid pipeline stages must survive');
 assert.equal(result.resumeVersions[0].template, 'classic', 'Saved versions must validate templates');
 assert.equal(result.settings.supabaseUrl, 'https://example.supabase.co', 'Supabase settings must be normalized to an HTTPS origin');
-assert.equal(vm.runInNewContext(source + '\\nsafeHttpUrl("https://user:pass@example.com")', { URL }), '', 'URLs containing embedded credentials must be rejected');
+assert.equal(vm.runInNewContext(source + '\nsafeHttpUrl("https://user:pass@example.com")', { URL }), '', 'URLs containing embedded credentials must be rejected');
 assert.equal(result.settings.supabaseKey, '', 'Non-string keys must be discarded');
 assert.equal(result.roadmap[0].done, false, 'Only boolean completion flags may be imported');
 assert.equal(result.roadmap[0].week, 1, 'Roadmap weeks must be clamped to a positive range');
