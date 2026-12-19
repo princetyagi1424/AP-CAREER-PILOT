@@ -313,10 +313,56 @@ function analyzeAts(){
  document.getElementById('atsResults').innerHTML=rows+'<div class="callout" style="margin-top:14px"><strong>Interpretation:</strong> This is a transparent resume-structure checklist and, when a job description is supplied, a curated skill-overlap heuristic. It is not an ATS vendor score, a qualification check or a hiring prediction. Add missing terms only when they accurately describe your experience.</div>';
 }
 document.getElementById('runAts').onclick=analyzeAts;
-function renderJobs(){const q=(document.getElementById('jobSearch').value||'').toLowerCase(),f=document.getElementById('jobFilter').value;const arr=state.jobs.filter(j=>(f==='all'||j.status===f)&&[j.title,j.company,j.location,j.description].join(' ').toLowerCase().includes(q));document.getElementById('jobsTable').innerHTML=arr.map(j=>'<tr><td><b>'+esc(j.title)+'</b><br><span class="muted tiny">'+esc(j.company)+'</span></td><td>'+esc(j.location||'—')+'</td><td>'+(safeHttpUrl(j.url)?'<a href="'+esc(safeHttpUrl(j.url))+'" target="_blank" rel="noopener noreferrer" style="color:#aab6ff">Open ↗</a>':'Manual')+'</td><td><span class="pill">'+esc(j.status)+'</span></td><td>'+esc(j.date)+'</td><td><button class="btn ghost small" data-delete-job="'+esc(j.id)+'">Delete</button></td></tr>').join('');document.getElementById('jobsEmpty').classList.toggle('hide',arr.length>0)}
-document.getElementById('jobSearch').oninput=renderJobs;document.getElementById('jobFilter').onchange=renderJobs;
+function eligibilityFor(job){
+ const p=state.profile,d=(job.description||'').toLowerCase(),checks=[],fails=[];
+ const type=(job.jobType||'').toLowerCase();
+ if(type&&p.opportunityType){
+  const wantsIntern=p.opportunityType.toLowerCase().includes('internship'),wantsFull=p.opportunityType.toLowerCase().includes('placement');
+  if((type.includes('intern')&&!wantsIntern)||(type.includes('full')&&!wantsFull)){fails.push('Opportunity type differs from your preference')}else checks.push('Opportunity type reviewed');
+ }
+ const yearRule=d.match(/(?:class of|graduating in|graduation year|batch of)\s*(20\d{2})(?:\s*(?:-|to)\s*(20\d{2}))?/i);
+ if(yearRule&&p.graduationYear){const y=Number(p.graduationYear),a=Number(yearRule[1]),b=Number(yearRule[2]||yearRule[1]);if(y<a||y>b)fails.push('Graduation year does not match stated cohort');else checks.push('Graduation cohort matches')}
+ const cgpaRule=d.match(/(?:minimum|min\.?|at least)\s*(?:cgpa|gpa)?\s*[:>=]?\s*(\d(?:\.\d{1,2})?)/i)||d.match(/(?:cgpa|gpa)\s*(?:of|:|>=|at least)\s*(\d(?:\.\d{1,2})?)/i);
+ if(cgpaRule&&p.cgpa){const need=Number(cgpaRule[1]),have=Number(p.cgpa);if(Number.isFinite(have)){if(have<need)fails.push('CGPA is below the stated minimum');else checks.push('CGPA meets stated minimum')}}
+ if(/no active backlogs|zero backlogs|no backlogs|backlogs? (?:are )?not allowed/i.test(d)&&p.backlogs!==''){if(Number(p.backlogs)>0)fails.push('Active backlogs conflict with stated requirement');else checks.push('Backlog requirement met')}
+ const degreeRule=d.match(/\b(b\.?tech|b\.?e\.?|bachelor(?:'s)?|master(?:'s)?)\b/i);
+ if(degreeRule&&p.course){if(p.course.toLowerCase().includes(degreeRule[1].replace(/\./g,''))||degreeRule[1].toLowerCase().includes(p.course.toLowerCase().replace(/\./g,'')))checks.push('Degree keyword matches');else fails.push('Degree keyword may not match')}
+ return {status:fails.length?'Potential mismatch':checks.length?'Likely eligible':'Needs manual review',details:[...fails,...checks].join(' · ')||'No explicit eligibility rule could be verified from the saved description.'};
+}
+function renderJobs(){
+ const q=(document.getElementById('jobSearch').value||'').toLowerCase(),status=document.getElementById('jobFilter').value,typeFilter=document.getElementById('jobTypeFilter').value;
+ const arr=state.jobs.filter(j=>(status==='all'||j.status===status)&&(!q||[j.title,j.company,j.location,j.description,j.jobType].join(' ').toLowerCase().includes(q))&&(typeFilter==='all'||(j.jobType||'').toLowerCase().includes(typeFilter)));
+ document.getElementById('jobsTable').innerHTML=arr.map(j=>{const fit=eligibilityFor(j),source=j.source==='Jobicy'?'Jobicy · '+(j.lastChecked?new Date(j.lastChecked).toLocaleDateString():'feed'):j.source||'Manual';return '<tr><td><b>'+esc(j.title)+'</b><br><span class="muted tiny">'+esc(j.company)+'</span></td><td>'+esc(j.location||'—')+'<br><span class="tiny muted">'+esc(j.jobType||'Type not listed')+'</span></td><td><span class="pill '+(fit.status==='Likely eligible'?'good':fit.status==='Potential mismatch'?'warn':'')+'" title="'+esc(fit.details)+'">'+esc(fit.status)+'</span></td><td>'+(safeHttpUrl(j.url)?'<a href="'+esc(safeHttpUrl(j.url))+'" target="_blank" rel="noopener noreferrer" style="color:#aab6ff">'+esc(source)+' ↗</a>':esc(source))+'</td><td><span class="pill">'+esc(j.status)+'</span></td><td>'+esc(j.deadline||'—')+(j.followUpDate?'<br><span class="tiny muted">Follow up: '+esc(j.followUpDate)+'</span>':'')+'</td><td><button class="btn ghost small" data-delete-job="'+esc(j.id)+'">Delete</button></td></tr>'}).join('');
+ document.getElementById('jobsEmpty').classList.toggle('hide',arr.length>0);
+}
+async function fetchRemoteJobs(){
+ const button=document.getElementById('fetchRemoteJobs'),status=document.getElementById('feedStatus'),params=new URLSearchParams({count:'100',industry:'engineering'});
+ const geo=document.getElementById('feedGeo').value,query=document.getElementById('jobSearch').value.trim();
+ if(geo)params.set('geo',geo);if(query)params.set('tag',query);
+ button.disabled=true;button.textContent='Searching…';status.textContent='Checking Jobicy public remote-jobs feed…';
+ try{
+  const response=await fetch('https://jobicy.com/api/jobs?'+params.toString(),{headers:{Accept:'application/json'}});
+  const data=await response.json();if(!response.ok||data.success===false)throw new Error(data.error||'Feed returned HTTP '+response.status);
+  const seen=new Set(state.jobs.filter(j=>j.source==='Jobicy').map(j=>j.sourceId)),now=new Date().toISOString();let added=0;
+  for(const item of Array.isArray(data.jobs)?data.jobs:[]){
+   const sourceId=String(item.id??'');if(!sourceId||seen.has(sourceId))continue;
+   const url=safeHttpUrl(item.url);if(!url)continue;
+   const types=Array.isArray(item.jobType)?item.jobType.join(', '):String(item.jobType||'');
+   const salary=item.salaryMin||item.salaryMax?[item.salaryMin||'',item.salaryMax||''].filter(Boolean).join('–')+' '+String(item.salaryCurrency||'')+' '+String(item.salaryPeriod||''): '';
+   const description=String(item.jobExcerpt||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim().slice(0,1800);
+   state.jobs.unshift({id:'jobicy-'+sourceId,sourceId,source:'Jobicy',title:String(item.jobTitle||'Untitled role').slice(0,180),company:String(item.companyName||'Employer not listed').slice(0,160),location:String(item.jobGeo||'Remote'),url,description,status:'Interested',date:new Date().toLocaleDateString(),jobType:types,jobLevel:String(item.jobLevel||''),publishedAt:String(item.pubDate||''),lastChecked:now,salary,deadline:'',followUpDate:'',notes:''});
+   seen.add(sourceId);added++;
+  }
+  save();renderJobs();renderKanban();status.textContent='Feed checked '+new Date(now).toLocaleString()+'. '+added+' new listings added; '+(data.jobCount||0)+' returned by Jobicy. Listings are recent-feed results, not guaranteed open.';
+  if(!added)toast('No new listings found. Existing feed results were kept.');
+  else toast(added+' remote opportunities added');
+ }catch(error){status.textContent='Remote feed unavailable: '+(error.message||'network or CORS error')+'. You can still add roles manually.';toast('Could not load remote feed')}
+ finally{button.disabled=false;button.textContent='Find remote roles ↻'}
+}
+document.getElementById('fetchRemoteJobs').onclick=fetchRemoteJobs;
+document.getElementById('jobSearch').oninput=renderJobs;document.getElementById('jobFilter').onchange=renderJobs;document.getElementById('jobTypeFilter').onchange=renderJobs;
 document.getElementById('addJobBtn').onclick=()=>document.getElementById('jobModal').classList.add('show');document.getElementById('closeJob').onclick=()=>document.getElementById('jobModal').classList.remove('show');
-document.getElementById('saveJob').onclick=()=>{const title=document.getElementById('jTitle').value.trim(),company=document.getElementById('jCompany').value.trim();if(!title||!company){toast('Add a job title and company');return}const url=document.getElementById('jUrl').value.trim();if(url&&!safeHttpUrl(url)){toast('Enter a valid http(s) URL');return}state.jobs.unshift({id:Date.now().toString(),title,company,location:document.getElementById('jLocation').value.trim(),url,description:document.getElementById('jDesc').value.trim(),status:document.getElementById('jStatus').value,date:new Date().toLocaleDateString()});save();renderJobs();renderKanban();document.getElementById('jobModal').classList.remove('show');['jTitle','jCompany','jLocation','jUrl','jDesc'].forEach(id=>document.getElementById(id).value='');toast('Opportunity saved')};
+document.getElementById('saveJob').onclick=()=>{const title=document.getElementById('jTitle').value.trim(),company=document.getElementById('jCompany').value.trim();if(!title||!company){toast('Add a job title and company');return}const url=document.getElementById('jUrl').value.trim();if(url&&!safeHttpUrl(url)){toast('Enter a valid http(s) URL');return}state.jobs.unshift({id:Date.now().toString(),title,company,location:document.getElementById('jLocation').value.trim(),url,description:document.getElementById('jDesc').value.trim(),status:document.getElementById('jStatus').value,date:new Date().toLocaleDateString(),source:'Manual',sourceId:'',jobType:document.getElementById('jType').value,jobLevel:'',publishedAt:'',lastChecked:'',salary:'',deadline:document.getElementById('jDeadline').value,followUpDate:document.getElementById('jFollowUp').value,notes:document.getElementById('jNotes').value.trim()});save();renderJobs();renderKanban();document.getElementById('jobModal').classList.remove('show');['jTitle','jCompany','jLocation','jUrl','jDesc','jDeadline','jFollowUp','jNotes'].forEach(id=>document.getElementById(id).value='');document.getElementById('jType').value='';toast('Opportunity saved')};
 document.addEventListener('click',e=>{if(e.target.dataset.deleteJob){state.jobs=state.jobs.filter(j=>j.id!==e.target.dataset.deleteJob);save();renderJobs();renderKanban()}});
 function renderKanban(){const stages=['Interested','Saved','Applied','Assessment','Interview','Offer','Rejected'];document.getElementById('kanban').innerHTML=stages.map(s=>'<div class="kanban-col"><div class="kanban-title"><span>'+s+'</span><span class="muted">'+state.jobs.filter(j=>j.status===s).length+'</span></div>'+state.jobs.filter(j=>j.status===s).map(j=>'<div class="job-card"><b>'+esc(j.title)+'</b><small>'+esc(j.company)+'</small><select data-stage="'+esc(j.id)+'">'+stages.map(v=>'<option '+(v===s?'selected':'')+'>'+v+'</option>').join('')+'</select></div>').join('')+'</div>').join('')}
 document.addEventListener('change',e=>{if(e.target.dataset.stage){const j=state.jobs.find(x=>x.id===e.target.dataset.stage);if(j){j.status=e.target.value;save();renderKanban()}}});
