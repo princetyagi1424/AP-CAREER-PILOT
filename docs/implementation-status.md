@@ -5,6 +5,7 @@ Updated: 19 December 2026
 ## Implemented
 - Local-first dashboard, master profile, education/projects, manual opportunity tracker, cover-letter draft, interview practice, roadmap and portfolio-copy generator.
 - Ten-company MNC Playbook with official career portals and company-specific public-source guidance links.
+- Company practice mode with tailored mock prompts for all ten employers, grounded in public hiring guidance and clearly labeled as practice prompts rather than actual interview questions.
 - Resume Studio with text-first preview, separate Education/Projects/Experience/Skills/Certifications sections, named local versions, version selection/deletion, print-to-PDF, plain text and Word-compatible RTF export.
 - Resume content-quality checklist and curated technical-skill comparison against pasted job descriptions.
 - Transparent ATS-readiness checklist and keyword-overlap heuristic.
