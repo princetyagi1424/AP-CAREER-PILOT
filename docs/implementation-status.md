@@ -10,11 +10,13 @@ Updated: 19 December 2026
 - Resume Studio with text-first preview, Education/Projects/Experience/Skills/Certifications sections, named local versions, print-to-PDF, plain-text and Word-compatible RTF export.
 - Resume content-quality checklist, curated technical-skill comparison, required/preferred/eligibility phrase extraction and transparent ATS-readiness checklist.
 - Browser-local persistence, JSON backup/restore and schema normalization for legacy or malformed backups.
+- Optional Google sign-in and manual cloud backup/restore using the existing AP CareerPilot Supabase project. Full workspace snapshots are stored in career_profiles; local Supabase settings are excluded from the cloud payload.
+- Supabase project verified in AP PROJECTS on the Free plan, region ap-south-1, status ACTIVE_HEALTHY. Four public career tables exist with RLS enabled and user_id ownership policies; current table row counts are zero.
 - Imported URL validation: only HTTP(S) links are retained; unsafe javascript: links are removed.
 - PWA app-shell caching with network-first updates, v4 cache version and local app icon pre-cache.
 - Keyboard focus styling, reduced-motion support, accessible live announcements and mobile navigation state.
 - Cloudflare Pages _headers security policy with CSP, MIME protection, referrer policy, frame protection and restricted browser permissions.
-- GitHub Actions checks for embedded JavaScript syntax, unique IDs, research/privacy safeguards, JD analysis, local-state normalization, security headers and Playwright browser smoke workflows.
+- GitHub Actions checks for embedded JavaScript syntax, unique IDs, research/privacy safeguards, JD analysis, local-state normalization, security headers and Playwright browser smoke workflows, including mocked Supabase auth/upload/restore.
 
 ## Automated test coverage
 
@@ -27,11 +29,12 @@ Latest verified main commit: ccbf2c1ce461813c20037dd669f34be16b438790. GitHub Ac
 
 ## Explicit product limits
 
-- Google OAuth is an optional sign-in experiment only. It does not sync, back up or restore career data. No cloud profile storage or protected cloud records are implemented.
+- Google OAuth must be enabled in the Supabase Auth provider settings and the deployed site origin added to the redirect allowlist. The repo cannot supply a Google OAuth client secret; do not put it in frontend code or GitHub.
 - Resume/JD analysis is deterministic heuristic logic, not semantic matching, commercial ATS parsing, qualification verification or hiring prediction.
 - Print-to-PDF uses the browser print dialog. RTF is Word-compatible but is not native DOCX. PDF/DOCX import and native DOCX export are not implemented.
 - Job discovery is manual in this release. No automated job feed, live freshness checks, auto-apply, LinkedIn/GitHub import or candidate-resume dataset is implemented.
-- Supabase migration is optional and has not been applied to a database.
+- Manual cloud upload/restore is implemented against career_profiles. The other three normalized tables (career_resumes, career_opportunities and career_practice_sessions) are provisioned with RLS but are not individually populated; the current backup uses one JSONB workspace snapshot.
+- Cloud upload/restore is manual, not continuous sync. The browser smoke test uses a mocked Supabase client; a real Google OAuth session and real Data API round-trip still require the provider setup and deployed redirect URL.
 - No paid API, billing upgrade or paid hosting feature is required by the repository.
 
 ## Manual verification still required
