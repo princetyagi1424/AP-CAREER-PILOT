@@ -105,9 +105,9 @@
   <div class="card" style="margin-top:15px"><h2>Role-specific evidence checklist</h2><div id="companyChecklist" class="list"></div></div>
  </section>
  <section class="page" id="page-ats">
-  <div class="hero"><div><div class="eyebrow">Transparent resume analysis</div><h1>ATS compatibility check.</h1><p class="sub">A heuristic review of structure and job-description keywords—not an employer's actual ATS score or hiring prediction.</p></div><button class="btn" id="runAts">Analyze resume</button></div>
+  <div class="hero"><div><div class="eyebrow">Transparent resume analysis</div><h1>Resume readiness review.</h1><p class="sub">A heuristic review of structure and job-description keywords—not an employer's actual ATS score or hiring prediction.</p></div><button class="btn" id="runAts">Analyze resume</button></div>
   <div class="grid two"><div class="card"><h2>Resume text</h2><div class="field"><label>Paste resume text</label><textarea id="atsResume" rows="13" placeholder="Paste your resume text here, or use your Resume Studio draft."></textarea></div><div class="field"><label>Target job description (optional)</label><textarea id="atsJob" rows="8" placeholder="Paste the job description to check keyword overlap."></textarea></div><button class="btn secondary" id="useResumeText">Use Resume Studio content</button></div>
-   <div class="card"><h2>Analysis</h2><div class="score-ring" id="atsRing" style="--score:0%"><b id="atsScore">—</b></div><p class="tiny muted" style="text-align:center">Heuristic readiness indicator</p><div id="atsResults" class="list"><div class="empty">Run an analysis to see actionable findings.</div></div></div></div>
+   <div class="card"><h2>Analysis</h2><div class="score-ring" id="atsRing" style="--score:0%"><b id="atsScore">—</b></div><p class="tiny muted" style="text-align:center">Transparent checklist indicator</p><div id="atsResults" class="list"><div class="empty">Run an analysis to see actionable findings.</div></div></div></div>
  </section>
  <section class="page" id="page-jobs">
   <div class="hero"><div><div class="eyebrow">Opportunity workspace</div><h1>Find and organize roles.</h1><p class="sub">Add public job links or paste descriptions. No unauthorized scraping or fake live listings.</p></div><button class="btn" id="addJobBtn">+ Add opportunity</button></div>
@@ -204,7 +204,7 @@ function renderResumeQuality(){
  ['Technical skills',!!(r.skills||p.skills),'List only skills you can discuss in an interview.'],
  ['Professional links',!!(p.github||p.linkedin),'Add a working GitHub, LinkedIn or portfolio URL.'],
  ['Experience / leadership',!!(p.experience||p.certs||r.details),'Include verified experience, certifications or meaningful evidence; leave out if none.'],
- ['Outcome and verification',/\\b(increased|reduced|improved|measured|users|tests|latency|accuracy|performance|deployed|implemented)\\b/i.test(buildResumeText()),'Where truthful, state an outcome or how you tested the work. Never invent metrics.']
+ ['Outcome and verification',/\b(increased|reduced|improved|measured|users|tests|latency|accuracy|performance|deployed|implemented)\b/i.test(buildResumeText()),'Where truthful, state an outcome or how you tested the work. Never invent metrics.']
  ];
  const done=checks.filter(x=>x[1]).length;
  document.getElementById('resumeQualityCount').textContent=done+'/'+checks.length+' checks';
@@ -213,6 +213,9 @@ function renderResumeQuality(){
 function resumeText(){updateResumePreview();return buildResumeText()}
 const skillTaxonomy=['Java','Python','C','C++','JavaScript','TypeScript','SQL','HTML','CSS','React','Angular','Vue','Node.js','Express','Spring Boot','REST API','GraphQL','MongoDB','PostgreSQL','MySQL','Firebase','Supabase','AWS','Azure','GCP','Docker','Kubernetes','Git','GitHub','Linux','Data Structures','Algorithms','Object-Oriented Programming','OOP','System Design','Operating Systems','Computer Networks','DBMS','Machine Learning','Deep Learning','OpenCV','YOLO','Pandas','NumPy','TensorFlow','PyTorch','Unit Testing','Jest','Playwright','CI/CD','Agile','Microservices'];
 function analyseJobDescription(jd,evidence){
+ const normalize=x=>String(x||'').toLowerCase().replace(/\s+/g,' ').trim();
+ const containsTerm=(haystack,term)=>{
+  const escaped=String(term).replace(/[.*+?^$()|[\]\\]/g,'\\function analyseJobDescription(jd,evidence){
  const norm=x=>String(x||'').toLowerCase().replace(/\s+/g,' ').trim();
  const text=norm(jd),profile=norm(evidence);
  const found=[],missing=[];
@@ -221,6 +224,18 @@ function analyseJobDescription(jd,evidence){
  const required=sentences.filter(x=>/\\b(required|must have|minimum qualification|basic qualification|you have|need to have)\\b/i.test(x)).slice(0,8);
  const preferred=sentences.filter(x=>/\\b(preferred|nice to have|bonus|good to have|desirable)\\b/i.test(x)).slice(0,8);
  const eligibility=sentences.filter(x=>/\\b(graduat|degree|bachelor|master|work authorization|visa|location|internship dates|expected to graduate)\\b/i.test(x)).slice(0,8);
+ return {found,missing,required,preferred,eligibility};
+}');
+  if(String(term).toLowerCase()==='c')return /(^|[^a-z0-9+#])c([^a-z0-9+#]|$)/i.test(haystack);
+  return new RegExp('(^|[^a-z0-9])'+escaped+'(?=$|[^a-z0-9])','i').test(haystack);
+ };
+ const text=normalize(jd),profile=normalize(evidence);
+ const found=[],missing=[];
+ for(const term of skillTaxonomy){if(containsTerm(text,term)){(containsTerm(profile,term)?found:missing).push(term)}}
+ const sentences=String(jd||'').split(/[.!?;\n]+/).map(x=>x.trim()).filter(Boolean);
+ const required=sentences.filter(x=>/\b(required|must have|minimum qualification|basic qualification|you have|need to have|requirements?)\b/i.test(x)).slice(0,8);
+ const preferred=sentences.filter(x=>/\b(preferred|nice to have|bonus|good to have|desirable)\b/i.test(x)).slice(0,8);
+ const eligibility=sentences.filter(x=>/\b(graduat|degree|bachelor|master|work authorization|visa|location|internship dates|expected to graduate|enrolled|currently pursuing)\b/i.test(x)).slice(0,8);
  return {found,missing,required,preferred,eligibility};
 }
 document.getElementById('tailorResume').onclick=()=>{updateResumePreview();const jd=document.getElementById('rJobDescription').value.trim();if(!jd){toast('Paste the exact job description first');return}const a=analyseJobDescription(jd,buildResumeText());const list=(xs)=>xs.length?'<ul>'+xs.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'<p class="tiny muted">No clear items detected.</p>';document.getElementById('tailorResults').innerHTML='<strong>Role evidence comparison</strong><p class="tiny muted">Detected only '+(a.found.length+a.missing.length)+' known technical terms from a curated list. No ATS score is calculated.</p><h3>Evidence found in your profile ('+a.found.length+')</h3><div class="tag-list">'+a.found.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div><h3 style="margin-top:12px">Potential gaps to verify ('+a.missing.length+')</h3><div class="tag-list">'+a.missing.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div><h3 style="margin-top:12px">Required language in posting</h3>'+list(a.required)+'<h3>Preferred language</h3>'+list(a.preferred)+'<h3>Eligibility / education details to check</h3>'+list(a.eligibility)+'<p class="tiny muted">A missing term is not a recommendation to add it. Add it only if you can prove it. Check graduation year, location, degree, dates and work authorization against the actual posting.</p>';state.resume.company=document.getElementById('rCompany').value;save();toast('Job description analysed locally')};
@@ -235,7 +250,45 @@ document.getElementById('copyResumeText').onclick=async()=>{try{await navigator.
 document.getElementById('refreshResume').onclick=()=>{updateResumePreview();save();toast('Preview updated')};
 document.getElementById('printResume').onclick=()=>{updateResumePreview();const content=document.getElementById('resumePreview').innerHTML;const w=window.open('','_blank');if(!w){toast('Allow pop-ups to print');return}w.document.write('<html><head><title>Resume</title><style>body{font-family:Arial;padding:35px;color:#152033}h2{font-size:22px}h4{border-bottom:1px solid #ccd4df;padding-bottom:5px;margin-top:18px;font-size:11px;text-transform:uppercase}p,li{font-size:11px;line-height:1.5}.contact{color:#64748b;font-size:10px}</style></head><body>'+content+'</body></html>');w.document.close();w.focus();w.print()};
 document.getElementById('useResumeText').onclick=()=>{updateResumePreview();document.getElementById('atsResume').value=buildResumeText();toast('Resume text added')};
-function analyzeAts(){const text=document.getElementById('atsResume').value.trim(),jd=document.getElementById('atsJob').value.trim();if(!text){toast('Paste resume text first');return}const low=text.toLowerCase(),words=low.match(/[a-z0-9+#.]{2,}/g)||[],unique=new Set(words);let score=0;const checks=[['Contact details',/\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b/.test(text)||/\+?\d[\d ()-]{7,}/.test(text),12],['Section headings',/(education|experience|skills|projects)/i.test(text),15],['Skills section',/skills/i.test(text),10],['Education section',/education/i.test(text),8],['Projects or experience',/(projects|experience)/i.test(text),12],['Readable length',words.length>=100&&words.length<=1100,10],['Action-oriented language',/(built|developed|created|implemented|designed|improved|led|analyzed|automated)/i.test(text),10],['Links',/(https?:\/\/|linkedin|github)/i.test(text),8],['Simple formatting',!/[|]{3,}|[★◆●]{3,}/.test(text),5]];checks.forEach(x=>{if(x[1])score+=x[2]});let matches=[],missing=[];if(jd){const stop=new Set(['the','and','for','with','you','your','our','are','will','this','that','from','have','has','who','what','when','where','into','using','work','team','role','job','years','year','able','good','strong','such','their','about','more','also','all','any','not','but','can','may','must','should','other','skills','experience']);const terms=[...new Set((jd.toLowerCase().match(/[a-z][a-z+#.]{2,}/g)||[]).filter(w=>!stop.has(w)))].slice(0,45);matches=terms.filter(w=>low.includes(w));missing=terms.filter(w=>!low.includes(w));if(terms.length)score=Math.round(score*.7+(matches.length/terms.length*30))}score=Math.min(100,score);document.getElementById('atsScore').textContent=score;document.getElementById('atsRing').style.setProperty('--score',score+'%');let rows=checks.map(x=>'<div class="list-row"><span class="tiny">'+x[0]+'</span><span class="pill '+(x[1]?'good':'warn')+'">'+(x[1]?'Present':'Review')+'</span></div>').join('');if(jd)rows+='<div class="section-head"><h3>JD keyword overlap</h3></div><p class="tiny muted">Found '+matches.length+' of '+(matches.length+missing.length)+' terms. Add a missing term only when it accurately describes your skills.</p><div class="tag-list">'+matches.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div><p class="tiny muted" style="margin-top:12px">Potentially missing terms</p><div class="tag-list">'+missing.slice(0,20).map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div>';document.getElementById('atsResults').innerHTML=rows+'<div class="callout" style="margin-top:14px"><strong>Important:</strong> This score is a transparent checklist, not an actual ATS vendor score or a guarantee of interview selection.</div>'}
+function analyzeAts(){
+ const text=document.getElementById('atsResume').value.trim(),jd=document.getElementById('atsJob').value.trim();
+ if(!text){toast('Paste resume text first');return}
+ const containsTerm=(haystack,term)=>{
+  const escaped=String(term).replace(/[.*+?^$()|[\]\\]/g,'\\$&');
+  if(String(term).toLowerCase()==='c')return /(^|[^a-z0-9+#])c([^a-z0-9+#]|$)/i.test(haystack);
+  return new RegExp('(^|[^a-z0-9])'+escaped+'(?=$|[^a-z0-9])','i').test(haystack);
+ };
+ const words=text.match(/[a-z0-9+#.]{2,}/gi)||[];
+ const checks=[
+  ['Contact details',/\b[\w.+-]+@[\w.-]+\.[a-z]{2,}\b/i.test(text)||/\+?\d[\d ()-]{7,}/.test(text),12],
+  ['Recognizable section headings',/(education|experience|skills|projects)/i.test(text),15],
+  ['Dedicated skills section',/\bskills\b/i.test(text),10],
+  ['Education section',/\beducation\b/i.test(text),8],
+  ['Projects or experience evidence',/(projects|experience)/i.test(text),12],
+  ['Readable text length',words.length>=100&&words.length<=1100,10],
+  ['Action-oriented language',/\b(built|developed|created|implemented|designed|improved|led|analyzed|automated|tested)\b/i.test(text),10],
+  ['Professional links',/(https?:\/\/|linkedin|github)/i.test(text),8],
+  ['Simple text formatting',!/[|]{3,}|[★◆●]{3,}/.test(text),5]
+ ];
+ const checklistPoints=checks.reduce((sum,item)=>sum+(item[1]?item[2]:0),0);
+ const checklistMax=checks.reduce((sum,item)=>sum+item[2],0);
+ let score=Math.round(checklistPoints/checklistMax*100),matches=[],missing=[],terms=[];
+ if(jd){
+  terms=skillTaxonomy.filter(term=>containsTerm(jd,term));
+  matches=terms.filter(term=>containsTerm(text,term));
+  missing=terms.filter(term=>!containsTerm(text,term));
+  score=Math.round((checklistPoints/checklistMax*70)+(terms.length?(matches.length/terms.length)*30:15));
+ }
+ score=Math.max(0,Math.min(100,score));
+ document.getElementById('atsScore').textContent=score;
+ document.getElementById('atsRing').style.setProperty('--score',score+'%');
+ let rows=checks.map(x=>'<div class="list-row"><span class="tiny">'+x[0]+'</span><span class="pill '+(x[1]?'good':'warn')+'">'+(x[1]?'Present':'Review')+'</span></div>').join('');
+ if(jd){
+  rows+='<div class="section-head"><h3>Known technical skills in the job description</h3></div><p class="tiny muted">Matched '+matches.length+' of '+terms.length+' terms from CareerPilot’s curated skill list. This does not assess proficiency or eligibility.</p><div class="tag-list">'+matches.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div><p class="tiny muted" style="margin-top:12px">Potential gaps to verify</p><div class="tag-list">'+missing.map(x=>'<span class="tag">'+esc(x)+'</span>').join('')+'</div>';
+  if(!terms.length)rows+='<p class="tiny muted">No known technical skills were detected in the pasted job description. Review it manually.</p>';
+ }
+ document.getElementById('atsResults').innerHTML=rows+'<div class="callout" style="margin-top:14px"><strong>Interpretation:</strong> This is a transparent resume-structure checklist and, when a job description is supplied, a curated skill-overlap heuristic. It is not an ATS vendor score, a qualification check or a hiring prediction. Add missing terms only when they accurately describe your experience.</div>';
+}
 document.getElementById('runAts').onclick=analyzeAts;
 function renderJobs(){const q=(document.getElementById('jobSearch').value||'').toLowerCase(),f=document.getElementById('jobFilter').value;const arr=state.jobs.filter(j=>(f==='all'||j.status===f)&&[j.title,j.company,j.location,j.description].join(' ').toLowerCase().includes(q));document.getElementById('jobsTable').innerHTML=arr.map(j=>'<tr><td><b>'+esc(j.title)+'</b><br><span class="muted tiny">'+esc(j.company)+'</span></td><td>'+esc(j.location||'—')+'</td><td>'+(j.url?'<a href="'+esc(j.url)+'" target="_blank" rel="noopener" style="color:#aab6ff">Open ↗</a>':'Manual')+'</td><td><span class="pill">'+esc(j.status)+'</span></td><td>'+esc(j.date)+'</td><td><button class="btn ghost small" data-delete-job="'+j.id+'">Delete</button></td></tr>').join('');document.getElementById('jobsEmpty').classList.toggle('hide',arr.length>0)}
 document.getElementById('jobSearch').oninput=renderJobs;document.getElementById('jobFilter').onchange=renderJobs;
