@@ -26,6 +26,7 @@ try {
   await page.route('https://esm.sh/@supabase/supabase-js@2', route => route.fulfill({
     status: 200,
     contentType: 'application/javascript',
+    headers: { 'access-control-allow-origin': '*' },
     body: `let session = null;
 let row = null;
 let listener = null;
