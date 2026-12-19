@@ -1,6 +1,6 @@
 # MNC resume and interview research
 
-Research refreshed: 19 December 2026. This playbook uses public employer career/interview material and university career-centre guidance. It does not claim access to private successful-candidate resumes, internal recruiter scorecards, hidden ATS rules, or selection guarantees.
+Research refreshed: 19 December 2026. Salesforce's 2026 engineering interview learning path was added to the source set; all company prompts remain practice prompts, not actual or leaked questions. This playbook uses public employer career/interview material and university career-centre guidance. It does not claim access to private successful-candidate resumes, internal recruiter scorecards, hidden ATS rules, or selection guarantees.
 
 ## Cross-company resume evidence
 
@@ -21,7 +21,7 @@ Research refreshed: 19 December 2026. This playbook uses public employer career/
 | Apple | https://www.apple.com/careers/ | Use the live team/role posting. CareerPilot intentionally avoids inventing a universal Apple interview rubric. |
 | NVIDIA | https://www.nvidia.com/en-us/about-nvidia/careers/ | Use the exact role domain and requirements. Do not claim CUDA, systems, AI or performance expertise without supporting evidence. |
 | Adobe | https://careers.adobe.com/us/en/hiring-process | Adobe describes profile/application, talent conversation, hiring-manager discussion and possible skills/team assessments. Technical assessments may include coding, system design or portfolio review; role-dependent. |
-| Salesforce | https://careers.salesforce.com/ | Use the live role posting and official portal. No unsupported universal entry-level interview process is asserted. |
+| Salesforce | https://trailhead.salesforce.com/de/content/learn/modules/strategies-for-successful-software-engineer-interviews-26/explore-your-interview-roadmap | The 2026 engineering interview learning path covers algorithms/data structures, coding, LLD/HLD, quality/testing and values-based behavioral assessment. The exact stages vary by role. |
 | IBM | https://www.ibm.com/in-en/careers/application-process | IBM describes role- and region-dependent coding, video and structured/behavioural assessment. It recommends concrete examples and explaining outcomes and personal contribution. |
 | Atlassian | https://www.atlassian.com/company/careers/resources/applying/early-careers-interview-guide | Early-career guide recommends tailored concise resumes, project/education/competition evidence, graduation date, and preparation for role-dependent craft-specific and behavioural/values interviews. |
 
