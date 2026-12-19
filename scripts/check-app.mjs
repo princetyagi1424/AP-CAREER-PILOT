@@ -31,7 +31,7 @@ if (!html.includes('CareerPilot does not claim access to private selected-candid
   throw new Error('Missing research integrity notice');
 }
 
-if (html.includes("supabaseUrl=state.settings.supabaseUrl||'https://") || html.includes("supabaseKey=state.settings.supabaseKey||'sb_publishable_')) {
+if (html.includes("supabaseUrl=state.settings.supabaseUrl||'https://") || html.includes("supabaseKey=state.settings.supabaseKey||'sb_publishable_") {
   throw new Error('Supabase project credentials must not be prefilled in the public app');
 }
 if (!html.includes('does not sync, back up or restore your profile') || !html.includes('Your career data stays in this browser in this release.')) {
