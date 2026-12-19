@@ -15,20 +15,15 @@ This is a static site. The current release needs no build command, paid API, Wor
 
 Each push to `main` triggers deployment after Git integration is enabled.
 
-## Finish Google sign-in
-1. Create a Google OAuth Web application client in Google Cloud Console.
-2. Add redirect URI: `https://bxumigrczxntqfaxdvob.supabase.co/auth/v1/callback`.
-3. Enable Google provider in Supabase Auth and paste the Client ID and Client Secret.
-4. Add the Cloudflare Pages URL to Supabase Auth URL Configuration → Redirect URLs.
-5. Test sign-in and confirm the status reports cloud backup synced.
+## Optional sign-in experiment
+Google OAuth is not needed for the product's core features. The current UI can test Supabase Google sign-in, but it does not persist career data to Supabase or sync across devices. Do not treat successful OAuth as a backup or sync confirmation. The safest default is to leave this optional configuration blank.
 
 Never put the Google Client Secret or Supabase service-role key in the frontend or repository.
 
 ## Verify after deploy
 - Test profile, resume, ATS, job tracking, interview practice and JSON backup/restore.
-- Test Google sign-in, refresh, edit a profile field and confirm cloud sync.
-- Sign out and confirm local data remains.
-- Test a second browser/device with the same account to verify profile restore.
+- Confirm local data remains after a refresh and that JSON backup/restore works.
+- Do not expect cross-device profile restore; cloud sync is not implemented.
 - Test mobile layout, browser console and offline shell.
 
 ## Zero-cost guardrails
