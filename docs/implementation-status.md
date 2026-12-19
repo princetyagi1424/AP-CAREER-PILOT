@@ -23,7 +23,7 @@ Updated: 19 December 2026
 - scripts/test-state.mjs: default/legacy/malformed state handling, typed fields, safe URL normalization and backup data integrity.
 - scripts/browser-smoke.mjs: Chromium checks for profile, education/projects, resume preview/RTF download, ATS, job capture, pipeline movement, cover letters, company interview practice, roadmap, portfolio, persistence, backup import, unsafe links and mobile navigation.
 
-The GitHub Actions run on the current main commit is the source of truth for the latest pass/fail result. A successful smoke suite is not a substitute for exhaustive cross-browser or manual document-rendering review.
+Latest verified main commit: ccbf2c1ce461813c20037dd669f34be16b438790. GitHub Actions run 50463021082 completed successfully, including static checks, JD analysis tests, state/backup tests, Playwright Chromium smoke tests and Pages security-header validation. The browser suite exercises the core user flows listed above. A successful smoke suite is not a substitute for exhaustive cross-browser or manual document-rendering review.
 
 ## Explicit product limits
 
