@@ -326,7 +326,7 @@ function eligibilityFor(job){
  if(cgpaRule&&p.cgpa){const need=Number(cgpaRule[1]),have=Number(p.cgpa);if(Number.isFinite(have)){if(have<need)fails.push('CGPA is below the stated minimum');else checks.push('CGPA meets stated minimum')}}
  if(/no active backlogs|zero backlogs|no backlogs|backlogs? (?:are )?not allowed/i.test(d)&&p.backlogs!==''){if(Number(p.backlogs)>0)fails.push('Active backlogs conflict with stated requirement');else checks.push('Backlog requirement met')}
  const degreeRule=d.match(/\b(b\.?tech|b\.?e\.?|bachelor(?:'s)?|master(?:'s)?)\b/i);
- if(degreeRule&&p.course){if(p.course.toLowerCase().includes(degreeRule[1].replace(/\./g,''))||degreeRule[1].toLowerCase().includes(p.course.toLowerCase().replace(/\./g,'')))checks.push('Degree keyword matches');else fails.push('Degree keyword may not match')}
+ if(degreeRule&&p.course){const courseKey=p.course.toLowerCase().replace(/[^a-z]/g,''),degreeKey=degreeRule[1].toLowerCase().replace(/[^a-z]/g,'');if(courseKey.includes(degreeKey)||degreeKey.includes(courseKey))checks.push('Degree keyword matches');else fails.push('Degree keyword may not match')}
  return {status:fails.length?'Potential mismatch':checks.length?'Likely eligible':'Needs manual review',details:[...fails,...checks].join(' · ')||'No explicit eligibility rule could be verified from the saved description.'};
 }
 function renderJobs(){
