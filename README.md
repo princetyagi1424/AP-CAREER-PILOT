@@ -7,6 +7,7 @@ A zero-required-spend, local-first career workspace for students and early-caree
 - Resume Studio with a text-first preview, job-specific metadata and local named versions
 - Browser print-to-PDF, plain-text and Word-compatible RTF export
 - Resume content-quality checklist (not an ATS score)
+- Free public Jobicy remote-jobs feed with APAC/region filters, source attribution, checked timestamps, duplicate prevention and explainable eligibility heuristics
 - Job-description comparison using a curated technical-skill list and simple required/preferred/eligibility phrase detection
 - Transparent ATS-readiness checklist and keyword-overlap heuristic
 - Public-source MNC playbook for Google, Microsoft, Amazon, Meta, Apple, NVIDIA, Adobe, Salesforce, IBM and Atlassian
@@ -22,7 +23,7 @@ A zero-required-spend, local-first career workspace for students and early-caree
 - Supabase cloud backup is optional and manual: sign in, upload this device's full workspace, or restore the account's backup on another device. Local edits are not auto-synced, and upload/restore require explicit user action.
 - The AP CareerPilot Supabase project is preconfigured with its public project URL and publishable key. Google OAuth must be enabled in Supabase Auth and the deployed site origin added to the redirect allowlist before sign-in works.
 - Cloud backups use the career_profiles table with user_id ownership and RLS. The publishable key is safe for browser use only because RLS is enabled; never expose a service-role/secret key.
-- No paid AI API, auto-apply service or job scraping is used.
+- No paid AI API, auto-apply service or unauthorized job scraping is used. Jobicy's public remote feed is accessed only on user request; no paid API key is used.
 
 ## Research integrity
 - Company playbook uses public career/interview guidance, not private successful-candidate resumes or unpublished recruiter scorecards.
