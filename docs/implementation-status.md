@@ -12,6 +12,8 @@ Updated: 19 December 2026
 - Resume Studio with text-first preview, Education/Projects/Experience/Skills/Certifications sections, named local versions, print-to-PDF, plain-text and Word-compatible RTF export.
 - Resume content-quality checklist, curated technical-skill comparison, required/preferred/eligibility phrase extraction and transparent ATS-readiness checklist.
 - Opportunity intelligence increment: free public Jobicy remote feed, APAC/region selection, keyword query, cursor pagination, 60-second session cache, one-request-per-second throttle, source attribution, publication/last-checked metadata and duplicate prevention.
+- India student opportunity source directory: AICTE National Internship Portal, National Career Service, AICTE Career Portal, Naukri internships, LinkedIn internships and Internshala. These open at the source; no scraping is performed.
+- Explainable technical skill fit using the existing curated skill taxonomy, plus editable opportunity records that preserve external source IDs and attribution.
 - Explainable academic eligibility hints for explicitly detected opportunity type, graduation cohort, CGPA, backlog and degree requirements. Unknown requirements remain manual review; badges are not employer decisions.
 - Application deadlines, follow-up dates and notes are captured; upcoming actions appear on the dashboard and application pipeline.
 - Browser-local persistence, JSON backup/restore and schema normalization for legacy or malformed backups.
@@ -32,7 +34,7 @@ See [master-platform-roadmap.md](master-platform-roadmap.md). Phase 1 (Student f
 - scripts/check-app.mjs: inline JavaScript syntax, required modules, unique IDs, privacy/sign-in disclosures, accessibility hooks, PWA cache and Cloudflare security headers.
 - scripts/test-analysis.mjs: evidence-backed skill matching, C/C++ boundary handling, required/preferred extraction and eligibility phrases.
 - scripts/test-state.mjs: default/legacy/malformed state handling, typed fields, safe URL normalization and backup data integrity.
-- scripts/browser-smoke.mjs: Chromium checks for profile, academic/placement fields, dashboard snapshot and next action, deadline/follow-up visibility, Jobicy feed import (mocked), eligibility hints, source-ID deduplication, opportunity-type filtering, education/projects, resume preview/RTF download, ATS, pipeline movement, cover letters, company interview practice, roadmap, portfolio, persistence, backup import, unsafe links and mobile navigation.
+- scripts/browser-smoke.mjs: Chromium checks for profile, academic/placement fields, dashboard snapshot and next action, deadline/follow-up visibility, Jobicy feed import (mocked), eligibility hints, technical skill-fit calculation, India source directory, source-ID deduplication, opportunity edit/preservation, opportunity-type filtering, education/projects, resume preview/RTF download, ATS, pipeline movement, cover letters, company interview practice, roadmap, portfolio, persistence, backup import, unsafe links and mobile navigation.
 
 GitHub Actions validates the current main commit with static checks, JD analysis tests, state/backup tests, Playwright Chromium smoke tests (including mocked Supabase sign-in/upload/restore and storage-quota handling), and Cloudflare Pages security-header checks. Check the repository Actions tab for the current commit's pass/fail result. A successful Chromium smoke suite is not a substitute for exhaustive cross-browser or manual document-rendering review.
 
