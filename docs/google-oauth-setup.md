@@ -7,11 +7,12 @@ The app is already configured with the AP CareerPilot Supabase project URL and i
 1. Open the Google Cloud Console and select or create a project.
 2. Configure the OAuth consent screen for the intended audience.
 3. Create an OAuth 2.0 Client ID with application type **Web application**.
-4. Add this exact authorized redirect URI:
+4. Add the deployed Cloudflare Pages origin (and `http://localhost:4173` for local testing) under **Authorized JavaScript origins**.
+5. Add this exact authorized redirect URI:
 
    `https://bxumigrczxntqfaxdvob.supabase.co/auth/v1/callback`
 
-5. Copy the Client ID and Client Secret.
+6. Copy the Client ID and Client Secret.
 
 ## 2. Enable Google in Supabase
 
