@@ -33,7 +33,7 @@ Updated: 19 December 2026
 
 ## Five-phase master roadmap
 
-See [master-platform-roadmap.md](master-platform-roadmap.md). Phase 1 (Student foundation & experience) is complete on main. Phase 2 (Opportunity intelligence & application operations) is complete within its documented scope: Jobicy remote feed, direct trusted India portal directory, source/freshness labels, deduplication, explainable academic eligibility and skill-fit hints, provider availability checks, application-stage/type/availability filters, reliable tracker editing, deadlines/follow-ups, local browser reminders and `.ics` calendar export. Phase 2 is 100%; weighted overall product-scope completion is 65.25%. Phases 3–5 remain in progress.
+See [master-platform-roadmap.md](master-platform-roadmap.md). Phase 1 (Student foundation & experience) is complete on main. Phase 2 (Opportunity intelligence & application operations) is complete within its documented scope: Jobicy remote feed, direct trusted India portal directory, source/freshness labels, deduplication, explainable academic eligibility and skill-fit hints, provider availability checks, application-stage/type/availability filters, reliable tracker editing, deadlines/follow-ups, local browser reminders and `.ics` calendar export. Phase 2 is 100%; Phase 3 is 50%; weighted overall product-scope completion is 66.5%. Phases 3–5 remain in progress.
 
 ## Automated test coverage
 
