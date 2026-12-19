@@ -37,7 +37,7 @@ if (html.includes("supabaseUrl=state.settings.supabaseUrl||'https://") || html.i
 if (!html.includes('does not sync, back up or restore your profile') || !html.includes('Your career data stays in this browser in this release.')) {
   throw new Error('Sign-in and data-storage limitations must be explicit in the UI');
 }
-if (!serviceWorker.includes("const CACHE = 'ap-careerpilot-static-v3'") || !serviceWorker.includes('fetch(event.request).then(response =>')) {
+if (!serviceWorker.includes("const CACHE = 'ap-careerpilot-static-v4'") || !serviceWorker.includes('fetch(event.request).then(response =>')) {
   throw new Error('Service worker must use a versioned cache and network-first updates');
 }
 console.log('AP CareerPilot static checks passed (JS syntax, modules, unique IDs, privacy and PWA update safeguards).');
