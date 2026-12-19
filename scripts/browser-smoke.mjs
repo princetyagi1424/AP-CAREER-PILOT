@@ -192,7 +192,8 @@ export function createClient() {
   await page.reload({ waitUntil: 'domcontentloaded' });
   const saved = await page.evaluate(() => JSON.parse(localStorage.getItem('ap-career-pilot-v1') || '{}'));
   assert.equal(saved.profile.name, 'CareerPilot Smoke Test');
-  assert.equal(saved.jobs[0].company, 'Example Corp');
+  assert.ok(saved.jobs.some(job => job.company === 'Example Corp'));
+  assert.ok(saved.jobs.some(job => job.source === 'Jobicy' && job.sourceId === '987654'));
   assert.ok(saved.practice.length > 0);
 
   // Malformed imported backup must be normalized; javascript: links must not render.
