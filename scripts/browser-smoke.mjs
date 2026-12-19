@@ -78,6 +78,12 @@ export function createClient() {
       }]
     })
   }));
+  await page.route('https://jobicy.com/api/jobs/status**', route => route.fulfill({
+    status: 200,
+    contentType: 'application/json',
+    headers: { 'access-control-allow-origin': '*' },
+    body: JSON.stringify({ success: true, jobs: [{ id: 987654, status: 'closed' }] })
+  }));
   const pageErrors = [];
   page.on('pageerror', error => pageErrors.push(error.message));
   await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
@@ -148,9 +154,16 @@ export function createClient() {
   assert.ok((await page.locator('#jobsTable').innerText()).includes('Software Engineer'));
   assert.ok((await page.locator('#jobsTable').innerText()).includes('2026-12-25'));
   await page.locator('#jobsTable [data-edit-job]').click();
+  const originalManualDate = await page.evaluate(() => JSON.parse(localStorage.getItem('ap-career-pilot-v1') || '{}').jobs.find(job => job.company === 'Example Corp').date);
   await page.locator('#jNotes').fill('Updated placement officer follow-up.');
   await page.locator('#saveJob').click();
   assert.ok((await page.locator('#jobsTable').innerText()).includes('2026-12-25'));
+  assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('ap-career-pilot-v1') || '{}').jobs.find(job => job.company === 'Example Corp').date), originalManualDate, 'Editing must preserve the original saved date');
+  await page.locator('#addJobBtn').click();
+  assert.equal(await page.locator('#jTitle').inputValue(), '', 'New opportunity form must not retain the previous title');
+  assert.equal(await page.locator('#jCompany').inputValue(), '', 'New opportunity form must not retain the previous company');
+  assert.equal(await page.locator('#jStatus').inputValue(), 'Interested', 'New opportunity form must reset the application stage');
+  await page.locator('#closeJob').click();
   await page.locator('#nav [data-page="overview"]').click();
   assert.ok((await page.locator('#upcomingActions').innerText()).includes('Deadline'));
   assert.ok((await page.locator('#upcomingActions').innerText()).includes('Follow-up'));
@@ -166,6 +179,12 @@ export function createClient() {
   const editedFeedJob = await page.evaluate(() => JSON.parse(localStorage.getItem('ap-career-pilot-v1') || '{}').jobs.find(job => job.sourceId === '987654'));
   assert.equal(editedFeedJob.source, 'Jobicy', 'Editing an imported listing must preserve source attribution');
   assert.equal(editedFeedJob.sourceId, '987654', 'Editing an imported listing must preserve its deduplication ID');
+  await page.locator('#checkJobicyStatus').click();
+  await page.locator('#feedStatus').getByText('1 closed', { exact: false }).waitFor();
+  assert.ok((await page.locator('#jobsTable tr').filter({ hasText: 'Example Remote' }).innerText()).includes('Closed'), 'Provider closure status must be shown separately from application stage');
+  const checkedFeedJob = await page.evaluate(() => JSON.parse(localStorage.getItem('ap-career-pilot-v1') || '{}').jobs.find(job => job.sourceId === '987654'));
+  assert.equal(checkedFeedJob.availabilityStatus, 'closed');
+  assert.ok(checkedFeedJob.statusCheckedAt, 'Provider status check timestamp must persist');
   await page.locator('#fetchRemoteJobs').click();
   assert.equal(await page.locator('#jobsTable tr').count(), 2, 'Repeated feed imports must deduplicate by source listing ID');
   await page.locator('#jobTypeFilter').selectOption('internship');
