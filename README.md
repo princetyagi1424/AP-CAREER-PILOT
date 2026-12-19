@@ -36,6 +36,6 @@ Run `python -m http.server 4173` and open http://localhost:4173.
 See [docs/cloudflare-pages-deploy.md](docs/cloudflare-pages-deploy.md). For the Git-connected static deployment use production branch `main`, Framework preset **None**, no build command, and repository root as the output directory. Keep the Cloudflare account on Free; if the dashboard asks for a paid upgrade or payment method, stop.
 
 ## Validation
-Run `node scripts/check-app.mjs`. This static check validates embedded JavaScript syntax, required modules, selected research-integrity text, unique HTML IDs and key offline/privacy safeguards. It is not a browser end-to-end test. Mobile QA, browser interaction tests and exported-document inspection are still required before calling the product fully production-tested.
+Run `node scripts/check-app.mjs` and `node scripts/test-analysis.mjs`. This static check validates embedded JavaScript syntax, required modules, selected research-integrity text, unique HTML IDs and key offline/privacy safeguards. The JD analyzer also has focused regression tests for skill boundaries and requirement extraction. It is not a browser end-to-end test. Mobile QA, browser interaction tests and exported-document inspection are still required before calling the product fully production-tested.
 
 See [docs/mnc-resume-research.md](docs/mnc-resume-research.md), [docs/research-and-decisions.md](docs/research-and-decisions.md), and [docs/implementation-status.md](docs/implementation-status.md).
