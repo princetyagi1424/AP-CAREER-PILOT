@@ -1,5 +1,5 @@
-const CACHE = 'ap-careerpilot-static-v3';
-const CORE = ['./', './index.html', './manifest.webmanifest'];
+const CACHE = 'ap-careerpilot-static-v4';
+const CORE = ['./', './index.html', './manifest.webmanifest', './favicon.svg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE)));
