@@ -69,7 +69,7 @@ export function createClient() {
         jobGeo: 'APAC',
         jobType: ['Internship'],
         jobLevel: 'Entry-level',
-        jobExcerpt: 'B.Tech internship for graduating in 2029 with minimum CGPA 7.0 and no active backlogs.',
+        jobExcerpt: 'B.Tech internship for graduating in 2029 with minimum CGPA 7.0 and no active backlogs. Skills: Java, Data Structures, SQL.',
         pubDate: '2026-12-19T07:00:00Z',
         salaryMin: 1000,
         salaryMax: 1500,
@@ -159,6 +159,7 @@ export function createClient() {
   await page.locator('#jobsTable').getByText('Software Engineering Intern', { exact: false }).waitFor();
   assert.ok((await page.locator('#jobsTable').innerText()).includes('Example Remote'));
   assert.ok((await page.locator('#jobsTable').innerText()).includes('Likely eligible'));
+  assert.ok((await page.locator('#jobsTable').innerText()).includes('67% match'), 'Opportunity skill coverage must compare the profile evidence with detected job skills');
   await page.locator('#jobsTable tr').filter({ hasText: 'Example Remote' }).locator('[data-edit-job]').click();
   await page.locator('#jNotes').fill('Check original Jobicy listing before applying.');
   await page.locator('#saveJob').click();
