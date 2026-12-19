@@ -146,6 +146,7 @@ export function createClient() {
     jobs: [{ id: 'unsafe', title: 'Unsafe link', company: 'Test', url: 'javascript:alert(1)', status: 'Unknown' }]
   };
   await page.locator('[data-page="settings"]').click();
+  await page.locator('#page-settings.active').waitFor();
   await page.locator('#importFile').setInputFiles({
     name: 'unsafe-backup.json',
     mimeType: 'application/json',
@@ -170,6 +171,7 @@ export function createClient() {
 
   // Supabase auth and manual cloud backup/restore use the user's RLS-protected row.
   await page.locator('[data-page="settings"]').click();
+  await page.locator('#page-settings.active').waitFor();
   await page.waitForFunction(() => !!window.__mockSupabase);
   await page.locator('#googleLogin').click();
   await page.locator('#cloudPush').waitFor({ state: 'visible' });
@@ -177,6 +179,7 @@ export function createClient() {
   await page.locator('#pName').fill('Cloud Backup Source');
   await page.locator('#saveProfile').click();
   await page.locator('[data-page="settings"]').click();
+  await page.locator('#page-settings.active').waitFor();
   assert.ok((await page.locator('#syncStatus').innerText()).includes('not uploaded yet'));
   await page.locator('#cloudPush').click();
   await page.waitForFunction(() => !!window.__mockSupabase?.row);
@@ -190,11 +193,13 @@ export function createClient() {
   await page.locator('#pName').fill('Local Overwrite');
   await page.locator('#saveProfile').click();
   await page.locator('[data-page="settings"]').click();
+  await page.locator('#page-settings.active').waitFor();
   page.once('dialog', dialog => dialog.accept());
   await page.locator('#cloudRestore').click();
   await page.locator('[data-page="profile"]').click();
   assert.equal(await page.locator('#pName').inputValue(), 'Cloud Backup Source');
   await page.locator('[data-page="settings"]').click();
+  await page.locator('#page-settings.active').waitFor();
   await page.locator('#googleLogout').click();
   await page.locator('#googleLogin').waitFor({ state: 'visible' });
   assert.deepEqual(pageErrors, [], 'No uncaught browser errors should occur during smoke flows');
