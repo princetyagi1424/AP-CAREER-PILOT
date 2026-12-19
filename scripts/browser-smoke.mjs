@@ -129,6 +129,9 @@ try {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.locator('#menuBtn').click();
   assert.ok(await page.locator('#sidebar.open').count() === 1);
+  assert.equal(await page.locator('#menuBtn').getAttribute('aria-expanded'), 'true');
+  await page.locator('#themeBtn').click();
+  assert.equal(await page.locator('#themeBtn').getAttribute('aria-pressed'), 'true');
   console.log('AP CareerPilot browser smoke tests passed (profile, resume, ATS, jobs, tracker, cover letter, interview, roadmap, portfolio, persistence, import safety and mobile navigation).');
 } finally {
   if (browser) await browser.close();
