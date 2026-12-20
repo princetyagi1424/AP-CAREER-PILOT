@@ -1,4 +1,4 @@
-const CACHE = 'ap-careerpilot-static-v5';
+const CACHE = 'ap-careerpilot-static-v6';
 const CORE = ['./', './index.html', './manifest.webmanifest', './favicon.svg'];
 self.addEventListener('install', event => { event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(CORE))); self.skipWaiting(); });
 self.addEventListener('activate', event => {
