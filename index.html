@@ -1,296 +1,144 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<meta name="description" content="AP CareerPilot — free local-first selective resume builder for Indian students.">
-<title>AP CareerPilot</title>
-<link rel="icon" href="./favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="./css/design-system.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="Build and analyze an honest, job-specific resume with AP CareerPilot. Free and private by default.">
+  <title>AP CareerPilot — Job-specific resume studio</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/design-system.css">
 </head>
 <body>
-<div class="app">
-  <header class="topbar">
-    <button class="icon-btn mobile-btn" id="menuBtn" type="button" aria-label="Menu">☰</button>
-    <div class="brand"><div class="brand-mark">AP</div> CareerPilot</div>
-    <nav class="tabs" aria-label="Main">
-      <button class="tab active" data-page="resume" type="button">Resume</button>
-      <button class="tab" data-page="profile" type="button">Profile</button>
-      <button class="tab" data-page="home" type="button">Home</button>
-      <button class="tab" data-page="prep" type="button">Prep</button>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="AP CareerPilot home">
+      <span class="brand-mark">AP</span><span><strong>CareerPilot</strong><small>RESUME STUDIO</small></span>
+    </a>
+    <div class="sidebar-label">WORKSPACE</div>
+    <nav class="side-nav" aria-label="Workspace">
+      <button class="nav-item active" type="button" data-page="builder"><span class="nav-icon">▤</span><span>Resume builder</span></button>
+      <button class="nav-item" type="button" data-page="profile"><span class="nav-icon">◉</span><span>Master profile</span></button>
     </nav>
-    <div class="top-right">
-      <span class="save-dot" id="saveDot"></span>
-      <button class="icon-btn" data-page="settings" type="button" title="Settings">⚙</button>
+    <div class="sidebar-bottom">
+      <div class="privacy-card"><span class="privacy-icon">⌑</span><div><strong>Your data stays yours</strong><p>Saved on this device. No AI API or paid account required.</p></div></div>
+      <button class="nav-item utility-item" type="button" id="exportBackup"><span class="nav-icon">⇩</span><span>Export profile backup</span></button>
+      <label class="nav-item utility-item file-label"><span class="nav-icon">⇧</span><span>Import backup</span><input id="importBackup" type="file" accept=".json,application/json" hidden></label>
+      <div class="sidebar-foot">AP CAREERPILOT <span>•</span> FREE</div>
     </div>
-  </header>
-  <nav class="mobile-nav" id="mobileNav">
-    <button data-page="resume" type="button">Resume</button>
-    <button data-page="profile" type="button">Profile</button>
-    <button data-page="home" type="button">Home</button>
-    <button data-page="prep" type="button">Prep</button>
-    <button data-page="settings" type="button">Settings</button>
-  </nav>
-  <main class="main">
-    <section class="page active" data-page="resume">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px;flex-wrap:wrap">
-        <div>
-          <h2 style="font-size:18px;font-weight:600">Resume for a company and role</h2>
-          <p class="muted" style="margin-top:2px">Only verified profile data. Zero fabrication.</p>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button class="btn btn-outline btn-sm" id="btnSample" type="button">Load sample</button>
-          <button class="btn btn-outline btn-sm" id="btnSaveSnap" type="button">Save version</button>
-          <button class="btn btn-outline btn-sm" id="btnCopyText" type="button">Copy text</button>
-          <button class="btn btn-dark btn-sm" id="btnPrint" type="button">Print / PDF</button>
-        </div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" type="button" aria-label="Open navigation">☰</button>
+      <div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="pageTitle">Resume builder</strong></div>
+      <div class="topbar-right"><span class="save-status" id="saveStatus"><i></i> Saved locally</span><span class="avatar">AP</span></div>
+    </header>
+
+    <section class="page active" data-page="builder">
+      <div class="page-heading">
+        <div><div class="eyebrow">JOB-SPECIFIC RESUME WORKSPACE</div><h1>Build a resume that fits <em>the role.</em></h1><p>Use your verified profile to create a focused resume for each company and position.</p></div>
+        <div class="heading-note"><span class="note-dot"></span> Private by default · No paid AI</div>
       </div>
-      <div class="split">
-        <div>
-          <div class="card" style="margin-bottom:12px">
-            <div class="field"><label for="rsCompany">Company</label>
-              <input id="rsCompany" list="companies" placeholder="Google, TCS, or any name">
-              <datalist id="companies">
-                <option value="Google"><option value="Microsoft"><option value="Amazon">
-                <option value="Adobe"><option value="Meta"><option value="Apple">
-                <option value="NVIDIA"><option value="Salesforce"><option value="Atlassian">
-                <option value="Flipkart"><option value="Zomato"><option value="Swiggy">
-                <option value="TCS"><option value="TCS Digital"><option value="TCS Ninja">
-                <option value="Infosys"><option value="Wipro"><option value="Accenture">
-                <option value="Cognizant"><option value="Capgemini"><option value="Deloitte">
-              </datalist>
+
+      <div class="workflow-steps" aria-label="Resume workflow">
+        <div class="workflow-step current"><span>01</span><b>Target job</b></div><div class="step-line"></div>
+        <div class="workflow-step"><span>02</span><b>Analyze match</b></div><div class="step-line"></div>
+        <div class="workflow-step"><span>03</span><b>Build resume</b></div>
+      </div>
+
+      <div class="builder-grid">
+        <div class="builder-column">
+          <section class="panel target-panel">
+            <div class="panel-heading"><div><span class="step-kicker">STEP 01</span><h2>Tell us about the job</h2><p>Paste the actual job description for the most useful analysis.</p></div><span class="panel-icon">↗</span></div>
+            <div class="field-row">
+              <div class="field"><label for="company">Company name <span>OPTIONAL</span></label><input id="company" type="text" placeholder="e.g. Google, Microsoft, TCS"></div>
+              <div class="field"><label for="role">Target job title <span>REQUIRED</span></label><input id="role" type="text" placeholder="e.g. Software Engineer Intern"></div>
             </div>
-            <div class="field"><label for="rsRole">Role</label>
-              <input id="rsRole" list="roles" placeholder="Software Development Engineer">
-              <datalist id="roles">
-                <option value="Software Development Engineer"><option value="SDE Intern">
-                <option value="Frontend Developer"><option value="Backend Developer">
-                <option value="Full Stack Developer"><option value="Data Analyst">
-                <option value="Data Scientist"><option value="Java / Enterprise Developer">
-                <option value="Core Engineering / GET"><option value="Campus Fresher / Graduate">
-              </datalist>
+            <div class="field"><label for="jobDescription">Job description <span>RECOMMENDED</span></label><textarea id="jobDescription" rows="9" placeholder="Paste the job responsibilities, required qualifications, preferred skills and experience here..."></textarea><div class="field-foot"><span>We analyze this text in your browser.</span><span id="jdCount">0 characters</span></div></div>
+            <button class="btn btn-primary btn-full" id="analyzeBtn" type="button"><span>Analyze job fit</span><span>→</span></button>
+            <p class="privacy-note"><span>⌑</span> Your job description and profile are not sent to an AI service.</p>
+          </section>
+
+          <section class="panel analysis-panel" id="analysisPanel" aria-live="polite">
+            <div class="panel-heading"><div><span class="step-kicker">STEP 02</span><h2>Job match analysis</h2><p>Evidence-based comparison with your profile.</p></div><span class="status-pill" id="analysisState">Not analyzed</span></div>
+            <div class="analysis-empty" id="analysisEmpty"><div class="empty-icon">⌕</div><strong>Your analysis will appear here</strong><p>Add a job title and description, then select “Analyze job fit”.</p></div>
+            <div id="analysisResults" hidden>
+              <div class="match-summary"><div class="match-ring" id="matchRing"><div><strong id="matchPercent">—</strong><small>coverage</small></div></div><div class="match-copy"><strong id="matchHeadline">Profile evidence coverage</strong><p id="matchDescription">Keyword coverage is a guide, not an employer ATS score or hiring prediction.</p></div></div>
+              <div class="analysis-stats"><div><strong id="matchedCount">0</strong><span>Found in profile</span></div><div><strong id="missingCount">0</strong><span>Not found</span></div><div><strong id="requiredCount">0</strong><span>Required terms</span></div></div>
+              <div class="keyword-group"><div class="keyword-title"><strong>Supported by your profile</strong><span class="legend found">● Supported</span></div><div class="keyword-list" id="matchedKeywords"></div></div>
+              <div class="keyword-group"><div class="keyword-title"><strong>Review these requirements</strong><span class="legend missing">● Not found</span></div><div class="keyword-list" id="missingKeywords"></div><p class="micro-copy">Only add a missing skill to your profile if you genuinely have that skill. The analyzer will never add it automatically.</p></div>
+              <div class="analysis-advice" id="analysisAdvice"></div>
             </div>
-            <div class="field"><label for="rsJD">Job description (optional)</label>
-              <textarea id="rsJD" rows="5" placeholder="Paste JD. Matching runs only in your browser."></textarea>
-            </div>
-            <label class="tiny" style="display:flex;align-items:center;gap:6px;margin-bottom:12px">
-              <input type="checkbox" id="rsCompact"> Compact 1-page density
-            </label>
-            <button class="btn btn-dark" id="btnBuild" type="button" style="width:100%">Build resume</button>
-          </div>
-          <div class="card" id="matchPanel" style="margin-bottom:12px">
-            <div class="score-box">
-              <div class="score-num" id="matchScore">—</div>
-              <div><div style="font-weight:550;font-size:13px">Keyword match</div>
-              <div class="tiny" id="matchNote">Build resume to score</div></div>
-            </div>
-            <div class="tiny" style="margin-bottom:4px">Matched</div>
-            <div class="tag-list" id="matchedTags"></div>
-            <div class="tiny" style="margin:10px 0 4px">Missing (click only if you know it)</div>
-            <div class="tag-list" id="missingTags"></div>
-          </div>
-          <div class="card" style="margin-bottom:12px">
-            <div style="font-weight:550;font-size:13px;margin-bottom:8px">Campus eligibility</div>
-            <div id="eligBox" class="tiny">Add academics in Profile</div>
-          </div>
-          <div class="card" style="margin-bottom:12px">
-            <div style="font-weight:550;font-size:13px;margin-bottom:8px">Resume linter</div>
-            <div id="lintBox" class="tiny">Build resume to run checks</div>
-          </div>
-          <div class="card">
-            <div style="font-weight:550;font-size:13px;margin-bottom:8px">Saved company versions</div>
-            <div id="snapList"></div>
-          </div>
+          </section>
         </div>
-        <div>
-          <div class="tiny" style="margin-bottom:8px">Live A4 preview · ATS-safe · single column</div>
-          <div class="resume-sheet" id="preview">
-            <p style="color:#999;text-align:center;margin-top:60px;font-family:var(--font);font-size:13px">
-              Load sample or fill Profile, set company & role, then Build resume.
-            </p>
-          </div>
+
+        <div class="preview-column">
+          <section class="panel preview-panel">
+            <div class="preview-top"><div><span class="step-kicker">STEP 03</span><h2>Resume preview</h2><p>Single-column · Standard headings · ATS-conscious</p></div><span class="live-indicator"><i></i> LIVE PREVIEW</span></div>
+            <div class="preview-toolbar">
+              <label for="resumeFontSize">Body font</label><select id="resumeFontSize"><option value="10">10 pt</option><option value="10.5">10.5 pt</option><option value="11" selected>11 pt</option><option value="11.5">11.5 pt</option><option value="12">12 pt</option></select>
+              <label for="resumeDensity">Spacing</label><select id="resumeDensity"><option value="comfortable" selected>Comfortable</option><option value="compact">Compact</option></select>
+              <button class="btn btn-soft" id="saveVersion" type="button">Save version</button>
+            </div>
+            <div class="resume-canvas"><article class="resume-document" id="resumePreview"><div class="resume-placeholder"><div class="placeholder-mark">AP</div><h3>Your resume will appear here</h3><p>Complete your Master Profile, add a target role and generate your first tailored resume.</p><button class="btn btn-primary" type="button" data-page="profile">Complete master profile →</button></div></article></div>
+            <div class="preview-actions"><button class="btn btn-primary" id="generateBtn" type="button">Generate tailored resume <span>→</span></button><button class="btn btn-outline" id="printBtn" type="button">Download PDF</button></div>
+            <p class="export-hint">PDF opens your browser's print dialog. Choose “Save as PDF”. Follow the employer's requested file format.</p>
+          </section>
+          <section class="panel versions-panel"><div class="versions-heading"><div><h3>Saved resume versions</h3><p>Keep a separate version for every role you target.</p></div><span class="version-count" id="versionCount">0</span></div><div id="versionList" class="version-list"><div class="versions-empty">Your saved job-specific resumes will appear here.</div></div></section>
         </div>
       </div>
     </section>
 
     <section class="page" data-page="profile">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
-        <div>
-          <h2 style="font-size:18px;font-weight:600">Your profile</h2>
-          <p class="muted">Single source of truth. Auto-saves on this device.</p>
+      <div class="page-heading profile-heading"><div><div class="eyebrow">YOUR SINGLE SOURCE OF TRUTH</div><h1>Master <em>career profile.</em></h1><p>Add accurate details once. Every job-specific resume is built from this information.</p></div><div class="profile-completion"><div><strong id="profilePercent">0%</strong><span>PROFILE COMPLETE</span></div><div class="completion-track"><i id="profileProgress"></i></div></div></div>
+      <div class="profile-layout">
+        <div class="profile-main">
+          <section class="panel profile-section"><div class="section-title"><span class="section-number">01</span><div><h2>Personal information</h2><p>Contact details that recruiters can use.</p></div></div>
+            <div class="field-grid">
+              <div class="field"><label for="pName">Full name</label><input id="pName" data-profile="name" placeholder="Your full name"></div>
+              <div class="field"><label for="pEmail">Email address</label><input id="pEmail" data-profile="email" type="email" placeholder="you@example.com"></div>
+              <div class="field"><label for="pPhone">Phone number</label><input id="pPhone" data-profile="phone" placeholder="+91 ..."></div>
+              <div class="field"><label for="pLocation">City, country</label><input id="pLocation" data-profile="location" placeholder="City, India"></div>
+              <div class="field"><label for="pLinkedin">LinkedIn URL</label><input id="pLinkedin" data-profile="linkedin" placeholder="https://linkedin.com/in/..."></div>
+              <div class="field"><label for="pGithub">GitHub URL</label><input id="pGithub" data-profile="github" placeholder="https://github.com/..."></div>
+              <div class="field"><label for="pPortfolio">Portfolio / website</label><input id="pPortfolio" data-profile="portfolio" placeholder="https://..."></div>
+            </div>
+          </section>
+          <section class="panel profile-section"><div class="section-title"><span class="section-number">02</span><div><h2>Education</h2><p>Degree, institution and academic details.</p></div></div>
+            <div class="field-grid">
+              <div class="field"><label for="pCollege">College / university</label><input id="pCollege" data-profile="university" placeholder="Institution name"></div>
+              <div class="field"><label for="pDegree">Degree</label><input id="pDegree" data-profile="course" placeholder="B.Tech, BCA, MCA..."></div>
+              <div class="field"><label for="pBranch">Branch / specialization</label><input id="pBranch" data-profile="branch" placeholder="Computer Science"></div>
+              <div class="field"><label for="pGraduation">Expected graduation year</label><input id="pGraduation" data-profile="graduationYear" placeholder="2029"></div>
+              <div class="field"><label for="pCgpa">CGPA / GPA</label><input id="pCgpa" data-profile="cgpa" placeholder="e.g. 7.76"></div>
+              <div class="field"><label for="pScale">CGPA scale</label><select id="pScale" data-profile="cgpaScale"><option value="10">Out of 10</option><option value="4">Out of 4</option><option value="100">Percentage</option></select></div>
+            </div>
+            <div class="field"><label for="pEducationExtra">Additional education (optional)</label><textarea id="pEducationExtra" data-profile="educationExtra" rows="3" placeholder="Class XII, school, board, year and score. Add only what you want on your resume."></textarea></div>
+          </section>
+          <section class="panel profile-section"><div class="section-title"><span class="section-number">03</span><div><h2>Skills & professional summary</h2><p>Use skills you can confidently demonstrate.</p></div></div>
+            <div class="field"><label for="pSkills">Technical and relevant skills</label><textarea id="pSkills" data-profile="skills" rows="4" placeholder="Java, Data Structures, React, SQL, Git... Separate skills with commas."></textarea><div class="field-foot"><span>Tip: include tools, languages, frameworks and relevant concepts.</span></div></div>
+            <div class="field"><label for="pSummary">Professional summary <span>OPTIONAL</span></label><textarea id="pSummary" data-profile="summary" rows="4" placeholder="2–4 concise lines about your education, strongest skills and relevant direction. Keep every statement factual."></textarea></div>
+          </section>
+          <section class="panel profile-section"><div class="section-title"><span class="section-number">04</span><div><h2>Projects</h2><p>Show what you built, the technology used and your contribution.</p></div></div>
+            <div id="projectEditor" class="project-editor"></div><button class="btn btn-outline add-project" id="addProject" type="button">＋ Add project</button>
+          </section>
+          <section class="panel profile-section"><div class="section-title"><span class="section-number">05</span><div><h2>Experience & certifications</h2><p>Internships, work, volunteering and verified credentials.</p></div></div>
+            <div class="field"><label for="pExperience">Work / internship / volunteering experience</label><textarea id="pExperience" data-profile="experience" rows="6" placeholder="Role — Organization | Month Year – Month Year&#10;• What you did, tools used and real outcome&#10;• Add measurable results only when you can verify them"></textarea></div>
+            <div class="field"><label for="pCertifications">Certifications & achievements</label><textarea id="pCertifications" data-profile="certs" rows="4" placeholder="Certification — Issuer, Year&#10;Achievement — Organization, Year"></textarea></div>
+          </section>
+          <div class="profile-footer"><p>Changes save automatically in this browser.</p><button class="btn btn-primary" type="button" data-page="builder">Back to resume builder →</button></div>
         </div>
-        <span class="tiny" id="readyBadge">0% filled</span>
-      </div>
-      <div class="acc">
-        <div class="acc-item open">
-          <button class="acc-head" type="button"><span style="display:flex;align-items:center"><span class="acc-num">1</span> Personal</span><span>▾</span></button>
-          <div class="acc-body">
-            <div class="row-2"><div class="field"><label>Full name</label><input data-k="name"></div><div class="field"><label>Email</label><input data-k="email" type="email"></div></div>
-            <div class="row-2"><div class="field"><label>Phone</label><input data-k="phone"></div><div class="field"><label>City / State</label><input data-k="location"></div></div>
-            <div class="row-2"><div class="field"><label>LinkedIn URL</label><input data-k="linkedin"></div><div class="field"><label>GitHub URL</label><input data-k="github"></div></div>
-            <div class="row-2"><div class="field"><label>Portfolio / LeetCode</label><input data-k="portfolio"></div><div class="field"><label>Target role</label><input data-k="target" placeholder="SDE, Data Analyst…"></div></div>
-          </div>
-        </div>
-        <div class="acc-item">
-          <button class="acc-head" type="button"><span style="display:flex;align-items:center"><span class="acc-num">2</span> Academics</span><span>▾</span></button>
-          <div class="acc-body">
-            <div class="row-2"><div class="field"><label>University / College</label><input data-k="university"></div><div class="field"><label>Degree</label><input data-k="course" placeholder="B.Tech / BCA / MCA…"></div></div>
-            <div class="row-2"><div class="field"><label>Branch</label><input data-k="branch"></div>
-              <div class="field"><label>Current year</label><select data-k="currentYear"><option value="">—</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>Graduated</option></select></div></div>
-            <div class="row-3"><div class="field"><label>Graduation year</label><input data-k="graduationYear"></div><div class="field"><label>10th %</label><input data-k="tenth" type="number" step="0.1"></div><div class="field"><label>12th / Diploma %</label><input data-k="twelfth" type="number" step="0.1"></div></div>
-            <div class="row-3"><div class="field"><label>CGPA</label><input id="pfCgpa" data-k="cgpa" type="number" step="0.01"></div>
-              <div class="field"><label>Scale</label><select id="pfScale" data-k="cgpaScale"><option value="10">Out of 10</option><option value="4">Out of 4</option></select></div>
-              <div class="field"><label>Approx %</label><input id="pfPct" data-k="percentage" readonly placeholder="× 9.5"></div></div>
-            <div class="field" style="max-width:160px"><label>Active backlogs</label><input data-k="backlogs" placeholder="0"></div>
-          </div>
-        </div>
-        <div class="acc-item">
-          <button class="acc-head" type="button"><span style="display:flex;align-items:center"><span class="acc-num">3</span> Skills & summary</span><span>▾</span></button>
-          <div class="acc-body">
-            <div class="field"><label>Skills (comma-separated)</label><textarea data-k="skills" rows="3" placeholder="Java, Python, React, SQL, DSA…"></textarea></div>
-            <div id="skillChips" class="tag-list" style="margin-bottom:12px"></div>
-            <div class="field"><label>Master summary</label><textarea data-k="summary" rows="3" placeholder="2–4 honest lines only"></textarea></div>
-          </div>
-        </div>
-        <div class="acc-item">
-          <button class="acc-head" type="button"><span style="display:flex;align-items:center"><span class="acc-num">4</span> Projects</span><span>▾</span></button>
-          <div class="acc-body">
-            <div id="projList"></div>
-            <button class="btn btn-outline btn-sm" id="addProj" type="button" style="margin-top:8px">+ Project</button>
-            <p class="tiny" style="margin-top:8px">STAR rewrites weak verbs only. Never invents metrics.</p>
-          </div>
-        </div>
-        <div class="acc-item">
-          <button class="acc-head" type="button"><span style="display:flex;align-items:center"><span class="acc-num">5</span> Experience, education, certs</span><span>▾</span></button>
-          <div class="acc-body">
-            <div class="field"><label>Internships / experience</label><textarea data-k="experience" rows="4"></textarea></div>
-            <div class="field"><label>Certifications</label><textarea data-k="certs" rows="2"></textarea></div>
-            <div id="eduList" style="margin-top:8px"></div>
-            <button class="btn btn-outline btn-sm" id="addEdu" type="button" style="margin-top:8px">+ Education row</button>
-          </div>
-        </div>
+        <aside class="profile-aside"><div class="aside-card"><span class="aside-icon">✳</span><h3>Keep it accurate.</h3><p>Your profile is the source for every resume. Add only skills, projects, dates and results you can explain in an interview.</p></div><div class="aside-card"><h3>What makes a useful profile?</h3><ul><li>Clear contact details</li><li>Education and graduation date</li><li>Specific, verifiable skills</li><li>Project descriptions with your contribution</li><li>Real outcomes, not invented metrics</li></ul></div><div class="aside-card"><h3>Privacy by default</h3><p>Profile data stays in your browser's local storage. Export a backup before clearing site data or changing devices.</p></div></aside>
       </div>
     </section>
-
-    <section class="page" data-page="home">
-      <h2 style="font-size:18px;font-weight:600;margin-bottom:6px">Home</h2>
-      <p class="muted" style="margin-bottom:16px">Free · local-first · no paid APIs · data stays in this browser</p>
-      <div class="card" style="margin-bottom:12px">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-          <span style="font-weight:550">Profile filled</span>
-          <span id="homeScore" style="font-weight:700;font-size:20px">0%</span>
-        </div>
-        <div class="bar"><i id="homeBar" style="width:0%"></i></div>
-      </div>
-      <div class="grid-actions" style="margin-bottom:16px">
-        <button class="action-tile" data-page="resume" type="button"><b>Build resume</b><span>Company + role selective</span></button>
-        <button class="action-tile" data-page="profile" type="button"><b>Edit profile</b><span>Source of truth</span></button>
-        <button class="action-tile" id="btnSample2" type="button"><b>Load sample</b><span>Try full flow in 10s</span></button>
-        <button class="action-tile" data-page="prep" type="button"><b>Prep tools</b><span>Email, pitch, tracker</span></button>
-      </div>
-      <div class="card" style="margin-bottom:12px">
-        <div style="font-weight:550;margin-bottom:8px">Next steps checklist</div>
-        <div id="homeChecklist"></div>
-      </div>
-      <div class="card" id="homeSnap"></div>
-    </section>
-
-    <section class="page" data-page="prep">
-      <h2 style="font-size:18px;font-weight:600;margin-bottom:6px">Placement prep</h2>
-      <p class="muted" style="margin-bottom:12px">All client-side. Templates use only your profile facts.</p>
-      <div class="subtabs" id="prepTabs">
-        <button class="subtab active" data-prep="email" type="button">Email</button>
-        <button class="subtab" data-prep="pitch" type="button">Pitch</button>
-        <button class="subtab" data-prep="cover" type="button">Cover letter</button>
-        <button class="subtab" data-prep="interview" type="button">Interview</button>
-        <button class="subtab" data-prep="dsa" type="button">DSA list</button>
-        <button class="subtab" data-prep="tracker" type="button">Tracker</button>
-        <button class="subtab" data-prep="companies" type="button">Companies</button>
-        <button class="subtab" data-prep="portfolio" type="button">Portfolio</button>
-      </div>
-      <div data-prep-panel="email">
-        <div class="card">
-          <div style="font-weight:550;margin-bottom:8px">Cold email / referral</div>
-          <div class="field"><label>Company</label><input id="outCompany" placeholder="Company name"></div>
-          <button class="btn btn-outline btn-sm" id="btnOutreach" type="button">Generate</button>
-          <button class="btn btn-ghost btn-sm" id="btnCopyOutreach" type="button">Copy</button>
-          <textarea id="outDraft" rows="8" style="margin-top:10px;width:100%;padding:10px;border:1px solid var(--border2);border-radius:6px"></textarea>
-        </div>
-      </div>
-      <div data-prep-panel="pitch" style="display:none">
-        <div class="card">
-          <div style="font-weight:550;margin-bottom:8px">60-second intro</div>
-          <button class="btn btn-outline btn-sm" id="btnPitch" type="button">Build from profile</button>
-          <button class="btn btn-ghost btn-sm" id="btnCopyPitch" type="button">Copy</button>
-          <textarea id="pitchDraft" rows="12" style="margin-top:10px;width:100%;padding:10px;border:1px solid var(--border2);border-radius:6px"></textarea>
-        </div>
-      </div>
-      <div data-prep-panel="cover" style="display:none">
-        <div class="card">
-          <div style="font-weight:550;margin-bottom:8px">Cover letter draft</div>
-          <div class="row-2">
-            <div class="field"><label>Company</label><input id="coverCompany" placeholder="Company"></div>
-            <div class="field"><label>Role</label><input id="coverRole" placeholder="Role"></div>
-          </div>
-          <button class="btn btn-outline btn-sm" id="btnCover" type="button">Generate</button>
-          <button class="btn btn-ghost btn-sm" id="btnCopyCover" type="button">Copy</button>
-          <textarea id="coverDraft" rows="14" style="margin-top:10px;width:100%;padding:10px;border:1px solid var(--border2);border-radius:6px"></textarea>
-          <p class="tiny" style="margin-top:8px">Template only. Edit before sending. No invented claims.</p>
-        </div>
-      </div>
-      <div data-prep-panel="interview" style="display:none">
-        <div class="card">
-          <div style="font-weight:550;margin-bottom:10px">Common questions (tap to expand)</div>
-          <div id="interviewBank"></div>
-        </div>
-      </div>
-      <div data-prep-panel="dsa" style="display:none">
-        <div class="card">
-          <div style="font-weight:550;margin-bottom:8px">Core DSA checklist for campus / SDE</div>
-          <p class="tiny" style="margin-bottom:10px">Tick topics as you revise. Saved locally.</p>
-          <div id="dsaList"></div>
-        </div>
-      </div>
-      <div data-prep-panel="tracker" style="display:none">
-        <div class="card">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
-            <div style="font-weight:550">Application tracker</div>
-            <button class="btn btn-outline btn-sm" id="btnAddJob" type="button">+ Application</button>
-          </div>
-          <div class="kanban" id="jobBoard"></div>
-        </div>
-      </div>
-      <div data-prep-panel="companies" style="display:none">
-        <div class="card">
-          <div style="font-weight:550;margin-bottom:10px">Company notes (static, free)</div>
-          <div id="companyTips"></div>
-        </div>
-      </div>
-      <div data-prep-panel="portfolio" style="display:none">
-        <div class="card">
-          <div style="font-weight:550;margin-bottom:8px">Portfolio HTML</div>
-          <p class="tiny" style="margin-bottom:10px">One file from your profile. Host free on GitHub Pages.</p>
-          <button class="btn btn-outline btn-sm" id="btnPortfolio" type="button">Download portfolio.html</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="page" data-page="settings">
-      <h2 style="font-size:18px;font-weight:600;margin-bottom:6px">Settings</h2>
-      <p class="muted" style="margin-bottom:14px">Export before clearing browser data.</p>
-      <div class="card">
-        <div style="display:flex;flex-wrap:wrap;gap:8px">
-          <button class="btn btn-dark btn-sm" id="btnExport" type="button">Export JSON</button>
-          <label class="btn btn-outline btn-sm" style="cursor:pointer">Import JSON<input type="file" id="importFile" accept=".json,application/json" hidden></label>
-          <button class="btn btn-ghost btn-sm" id="btnClear" type="button" style="color:var(--bad)">Clear all local data</button>
-        </div>
-      </div>
-    </section>
+    <footer class="app-footer"><span>AP CareerPilot</span><span>Built for truthful, role-specific resumes.</span><a href="https://github.com/princetyagi1424/AP-CAREER-PILOT" target="_blank" rel="noopener noreferrer">GitHub ↗</a></footer>
   </main>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="./js/resume-app.js"></script>
-<script src="./js/resume-extra.js"></script>
 </body>
 </html>
