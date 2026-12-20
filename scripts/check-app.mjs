@@ -10,6 +10,6 @@ for(const token of ['Master Profile','Resume builder','Download PDF','Saved resu
 for(const token of ['resume-document','@media print','font-family'])if(!css.includes(token))throw Error('Missing styling: '+token);
 for(const token of ['localStorage','ap-career-pilot-v1','extract','priority','safeUrl','saveVersion','importBackup','exportBackup'])if(!js.includes(token))throw Error('Missing behavior: '+token);
 if(html.includes('data-page="prep"')||html.includes('Application tracker')||html.includes('Interview practice'))throw Error('Out-of-scope module found.');
-if(!sw.includes('ap-careerpilot-static-v5'))throw Error('Service worker cache was not bumped.');
+if(!sw.includes('ap-careerpilot-static-v6'))throw Error('Service worker cache was not bumped.');
 if(html.includes('service_role')||html.includes('api.openai.com'))throw Error('Unexpected secret/API integration.');
 console.log('AP CareerPilot checks passed.');
