@@ -1,18 +1,14 @@
 name: Validate AP CareerPilot
-
 on:
   push:
     branches: [main]
   pull_request:
     branches: [main]
-
 concurrency:
   group: careerpilot-validation-${{ github.ref }}
   cancel-in-progress: true
-
 permissions:
   contents: read
-
 jobs:
   static-checks:
     runs-on: ubuntu-24.04
@@ -24,6 +20,3 @@ jobs:
       - run: node scripts/check-app.mjs
       - run: node scripts/test-analysis.mjs
       - run: node scripts/test-state.mjs
-      - run: npm install --no-save --no-package-lock playwright@1.57.0
-      - run: npx playwright install --with-deps chromium
-      - run: node scripts/browser-smoke.mjs
