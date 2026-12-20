@@ -8,7 +8,7 @@ new vm.Script(js,{filename:'js/resume-app.js'});
 for(const id of ['company','role','jobDescription','analyzeBtn','analysisPanel','analysisResults','generateBtn','resumePreview','printBtn','saveVersion','versionList','pName','pEmail','pSkills','projectEditor','addProject','pExperience','pCertifications','exportBackup','importBackup'])if(!html.includes('id="'+id+'"'))throw Error('Missing UI element: '+id);
 for(const token of ['Master Profile','Resume builder','Download PDF','Saved resume versions','Profile evidence coverage','data-profile','data-project-field'])if(!html.includes(token)&&!js.includes(token))throw Error('Missing feature: '+token);
 for(const token of ['resume-document','@media print','font-family'])if(!css.includes(token))throw Error('Missing styling: '+token);
-for(const token of ['localStorage','ap-career-pilot-v1','extract','priority','safeUrl','saveVersion','importBackup','exportBackup'])if(!js.includes(token))throw Error('Missing behavior: '+token);
+for(const token of ['localStorage','ap-career-pilot-v1','extract','priority','safeUrl','sanitizeResumeHtml','saveVersion','importBackup','exportBackup'])if(!js.includes(token))throw Error('Missing behavior: '+token);
 if(html.includes('data-page="prep"')||html.includes('Application tracker')||html.includes('Interview practice'))throw Error('Out-of-scope module found.');
 if(!sw.includes('ap-careerpilot-static-v6'))throw Error('Service worker cache was not bumped.');
 if(html.includes('service_role')||html.includes('api.openai.com'))throw Error('Unexpected secret/API integration.');
