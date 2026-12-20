@@ -1,45 +1,56 @@
 # AP CareerPilot
 
-A zero-required-spend, local-first career workspace for students and early-career applicants.
+**One Profile. Every Job. The Right Resume.**
 
-## Features
-- Master profile for contact details, education, skills, experience and projects
-- Resume Studio with a text-first preview, job-specific metadata and local named versions
-- Browser print-to-PDF, plain-text and Word-compatible RTF export
-- Resume content-quality checklist (not an ATS score)
-- Free public Jobicy remote-jobs feed with APAC/region filters, source attribution, checked timestamps, duplicate prevention and explainable eligibility heuristics
-- Job-description comparison using a curated technical-skill list and simple required/preferred/eligibility phrase detection
-- Transparent ATS-readiness checklist and keyword-overlap heuristic
-- Timed aptitude, DSA and core-CS practice tests with 5 questions per 10-minute attempt, answer explanations and local score history
-- Public-source MNC playbook for Google, Microsoft, Amazon, Meta, Apple, NVIDIA, Adobe, Salesforce, IBM and Atlassian
-- Manual job/opportunity capture and application pipeline
-- Evidence-grounded cover-letter draft, interview practice, roadmap and portfolio-copy generator
-- Local JSON backup/restore, optional Google sign-in and manual Supabase cloud backup/restore with user-scoped Row Level Security
+AP CareerPilot is a free, local-first workspace focused on one task: create and review a truthful, job-specific resume for each company and position.
+
+## Product scope
+
+1. **Master Profile** — enter contact details, education, skills, professional summary, projects, experience and certifications once.
+2. **Target Job** — enter the company, target role and paste the job description.
+3. **Job Fit Analysis** — compare recognized job-description skills with evidence in the profile. Separate supported terms from terms not found, and identify wording that appears required or preferred.
+4. **Tailored Resume** — reorder relevant skills and projects, choose a student-friendly section order, preview a clean single-column resume and adjust body font size.
+5. **Save & Export** — save separate versions for different companies/roles and print to PDF.
+
+## Research and integrity
+
+The layout follows common university career-service guidance: readable standard fonts, a single-column structure, conventional headings, concise factual bullets, and natural use of job-description keywords. Employers and ATS products vary, so no layout can guarantee parsing or selection.
+
+The analysis is a transparent keyword-evidence heuristic, **not** a proprietary ATS score, ATS simulation, qualification decision or hiring prediction. The recognized-skill dictionary is finite; always review the job description manually.
+
+Generated resumes use only facts entered by the applicant. The application does not invent skills, employers, dates, metrics, certifications or project outcomes. Missing skills are never added automatically. Verify every claim before applying.
+
+Research references:
+- Harvard College Mignone Center for Career Success: https://careerservices.fas.harvard.edu/resources/create-a-strong-resume/
+- UT Dallas University Career Center: https://career.utdallas.edu/career-resource-library/building-a-resume/
+- Concordia University Student Success Centre: https://www.concordia.ca/students/success/career-planning/job-search/understanding-applicant-tracking-systems-ats.html
+- Virginia Tech Career and Professional Development: https://career.vt.edu/resources/applicant-tracking-systems-ats-friendly-resumes/
+- Georgetown University Cawley Career Education Center: https://careercenter.georgetown.edu/major-career-guides/resumes-cover-letters/resume-formatting-tips/
 
 ## Privacy and cost
-- Core features run in the browser and do not require an AI API, paid service, billing upgrade or account.
-- Resume and profile content stays in browser local storage unless the user explicitly configures an external service.
-- Job descriptions and resume text are analysed locally in the browser; no third-party AI request is made by these features.
-- Local storage is device/browser-specific. Export a JSON backup before clearing browser data or changing devices. Cloud backup is a separate manual copy and does not replace local export.
-- Supabase cloud backup is optional and manual: sign in, upload this device's full workspace, or restore the account's backup on another device. Local edits are not auto-synced, and upload/restore require explicit user action.
-- The AP CareerPilot Supabase project is preconfigured with its public project URL and publishable key. Google OAuth must be enabled in Supabase Auth and the deployed site origin added to the redirect allowlist before sign-in works.
-- Cloud backups use the career_profiles table with user_id ownership and RLS. The publishable key is safe for browser use only because RLS is enabled; never expose a service-role/secret key.
-- No paid AI API, auto-apply service or unauthorized job scraping is used. Jobicy's public remote feed is accessed only on user request; no paid API key is used.
 
-## Research integrity
-- Company playbook uses public career/interview guidance, not private successful-candidate resumes or unpublished recruiter scorecards.
-- Hiring processes vary by role, location, level and date. The live job description and recruiter instructions take precedence.
-- JD matching and ATS readiness are deterministic heuristics, not commercial ATS parsing, ranking, qualification checks or hiring predictions.
-- Missing keywords must never be added unless the applicant can substantiate them.
-- Do not fabricate skills, internships, awards, certifications, metrics, users or project impact.
+- Core features run in the browser; no account, paid AI API, API key or billing is required.
+- Profile and resume information is stored in this browser's local storage.
+- No resume or job-description content is sent to an AI vendor.
+- Export a JSON backup before clearing browser data or changing devices.
+- The PDF action opens the browser print dialog. Choose **Save as PDF** and follow the employer's requested file format.
+- Google Fonts are loaded for the application interface; the resume document itself uses standard Arial/Helvetica fonts.
 
 ## Run locally
-Run `python -m http.server 4173` and open http://localhost:4173.
+
+Run: python -m http.server 4173
+
+Open: http://localhost:4173
 
 ## Cloudflare Pages Free deployment
-See [docs/cloudflare-pages-deploy.md](docs/cloudflare-pages-deploy.md). For the Git-connected static deployment use production branch `main`, Framework preset **None**, no build command, and repository root as the output directory. Keep the Cloudflare account on Free; if the dashboard asks for a paid upgrade or payment method, stop.
+
+Use the repository root as the output directory, Framework preset **None**, and no build command. Keep the Cloudflare account on Free. Do not enable billing or upgrade to a paid service.
 
 ## Validation
-Run `node scripts/check-app.mjs`, `node scripts/test-analysis.mjs`, and `node scripts/test-state.mjs`. GitHub Actions also runs `scripts/browser-smoke.mjs` with Playwright/Chromium to exercise profile, resume, ATS, job tracking, cover letter, interview practice, roadmap, portfolio, persistence, backup import, mocked Supabase sign-in/upload/restore, storage quota handling and mobile navigation. The cloud flow is tested with a mock client; real Google OAuth still requires provider setup. This is a smoke suite, not exhaustive cross-browser, accessibility or document-rendering certification. Inspect generated RTF/PDF output in Word/LibreOffice and complete manual mobile/accessibility review before describing the release as fully production-tested.
 
-See the [five-phase master platform roadmap](docs/master-platform-roadmap.md), [opportunity feed integration notes](docs/opportunity-feed.md), [Google OAuth setup](docs/google-oauth-setup.md), [MNC interview research](docs/mnc-resume-research.md), [research decisions](docs/research-and-decisions.md), and [implementation status](docs/implementation-status.md).
+Run these commands:
+- node scripts/check-app.mjs
+- node scripts/test-analysis.mjs
+- node scripts/test-state.mjs
+
+The checks validate JavaScript syntax, the focused resume workflow, keyword matching boundaries, local storage migration, backups and saved versions.
