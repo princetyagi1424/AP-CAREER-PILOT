@@ -7,5 +7,6 @@ assert.ok(js.includes('localStorage.getItem(KEY)')&&js.includes('localStorage.se
 assert.ok(js.includes('function importBackup(file)')&&js.includes('function exportBackup()'),'Backup import/export exists');
 assert.ok(js.includes('Array.isArray(old.projects)')&&js.includes('old.resume.targetRole'),'Old project and target-role data migration exists');
 assert.ok(js.includes('state.versions.unshift(v)'),'Job-specific versions can be saved');
+assert.ok(js.includes('function sanitizeResumeHtml(html)'),'Imported saved resume markup is sanitized before rendering');
 assert.ok(html.includes('Your data stays yours'),'Local-first privacy is explained');
 console.log('AP CareerPilot state tests passed.');
